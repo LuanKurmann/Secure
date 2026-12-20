@@ -5,7 +5,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.hardware.usb.UsbConstants
 import android.hardware.usb.UsbManager
 import android.net.Uri
 import android.os.Build
@@ -48,6 +47,7 @@ class StickPlugin(
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
+            log("Broadcast ${intent.action?.substringAfterLast('.')}")
             when (intent.action) {
                 // Physisch abgezogen: sofort melden, nicht erst auf das Aushängen warten.
                 UsbManager.ACTION_USB_DEVICE_DETACHED -> {
@@ -67,28 +67,61 @@ class StickPlugin(
 
     // ---- Erkennung ------------------------------------------------------
 
-    private fun hasUsbMassStorage(): Boolean = usb.deviceList.values.any { dev ->
-        (0 until dev.interfaceCount).any {
-            dev.getInterface(it).interfaceClass == UsbConstants.USB_CLASS_MASS_STORAGE
-        }
-    }
-
     private fun removableVolumes(): List<StorageVolume> = storage.storageVolumes.filter {
         it.isRemovable && it.uuid != null && it.state == Environment.MEDIA_MOUNTED
     }
 
-    /** Liste der gesteckten Sticks: nur, wenn ein USB-Massenspeicher dranhängt (keine SD-Karten). */
-    private fun scan(): List<Map<String, String>> {
-        if (!hasUsbMassStorage()) return emptyList()
-        return removableVolumes().map {
-            mapOf("id" to it.uuid!!, "label" to (it.getDescription(activity) ?: "USB-Stick"))
-        }
+    /**
+     * Liste der gesteckten Sticks = eingehängte, entfernbare Volumes.
+     *
+     * Test 1 hat zusätzlich einen USB-Massenspeicher in `UsbManager` verlangt – auf dem Pixel
+     * wurde der Stick damit nicht erkannt. Die USB-Info wird nur noch protokolliert.
+     */
+    private fun scan(): List<Map<String, String>> = removableVolumes().map {
+        mapOf("id" to it.uuid!!, "label" to (it.getDescription(activity) ?: "USB-Stick"))
     }
 
     private fun send(list: List<Map<String, String>>) {
         if (list == lastSent) return
+        log("melde ${list.size} Stick(s): ${list.joinToString { it["label"] + " " + it["id"] }}")
         lastSent = list
         sink?.success(list)
+    }
+
+    // ---- Diagnose --------------------------------------------------------
+
+    private val eventLog = ArrayDeque<String>()
+    private val started = System.currentTimeMillis()
+
+    private fun log(msg: String) {
+        val t = (System.currentTimeMillis() - started) / 100 / 10.0
+        eventLog.addLast("+${t}s $msg")
+        while (eventLog.size > 40) eventLog.removeFirst()
+    }
+
+    private fun diagnose(): String = buildString {
+        appendLine("Minta-Diagnose")
+        appendLine("Gerät: ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
+        appendLine()
+        appendLine("USB-Geräte (${usb.deviceList.size}):")
+        for (dev in usb.deviceList.values) {
+            val classes = (0 until dev.interfaceCount).map { dev.getInterface(it).interfaceClass }
+            appendLine("- ${dev.productName ?: "?"} vid=${dev.vendorId} pid=${dev.productId} klassen=$classes")
+        }
+        appendLine()
+        appendLine("Laufwerke (${storage.storageVolumes.size}):")
+        for (v in storage.storageVolumes) {
+            appendLine(
+                "- ${v.getDescription(activity)} | entfernbar=${v.isRemovable} primär=${v.isPrimary} " +
+                    "uuid=${v.uuid} status=${v.state}",
+            )
+        }
+        appendLine()
+        appendLine("Freigaben: ${activity.contentResolver.persistedUriPermissions.size}")
+        appendLine("Gemeldet: ${lastSent?.size ?: "noch nichts"}")
+        appendLine()
+        appendLine("Ereignisse:")
+        eventLog.forEach { appendLine(it) }
     }
 
     /** Nach dem Anstecken braucht Android einige Sekunden zum Einhängen. */
@@ -98,7 +131,23 @@ class StickPlugin(
         }
     }
 
-    fun onResume() = send(scan())
+    private val volumeCallback: Any? = if (Build.VERSION.SDK_INT >= 30) {
+        object : StorageManager.StorageVolumeCallback() {
+            override fun onStateChanged(volume: StorageVolume) {
+                main.post {
+                    log("Volume ${volume.uuid} → ${volume.state}")
+                    send(scan())
+                }
+            }
+        }
+    } else {
+        null
+    }
+
+    fun onResume() {
+        log("App im Vordergrund")
+        send(scan())
+    }
 
     override fun onListen(arguments: Any?, events: EventChannel.EventSink) {
         sink = events
@@ -117,6 +166,13 @@ class StickPlugin(
         }
         register(filter)
         register(media)
+        if (Build.VERSION.SDK_INT >= 30) {
+            storage.registerStorageVolumeCallback(
+                activity.mainExecutor,
+                volumeCallback as StorageManager.StorageVolumeCallback,
+            )
+        }
+        log("Überwachung gestartet")
         send(scan())
     }
 
@@ -131,6 +187,11 @@ class StickPlugin(
     override fun onCancel(arguments: Any?) {
         sink = null
         runCatching { activity.unregisterReceiver(receiver) }
+        if (Build.VERSION.SDK_INT >= 30) {
+            runCatching {
+                storage.unregisterStorageVolumeCallback(volumeCallback as StorageManager.StorageVolumeCallback)
+            }
+        }
     }
 
     fun dispose() {
@@ -263,6 +324,7 @@ class StickPlugin(
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         val id = call.argument<String>("id")
         when (call.method) {
+            "diagnose" -> result.success(diagnose())
             "hasAccess" -> result.success(id != null && treeUri(id) != null)
             "requestAccess" -> if (id == null) result.error("args", "id fehlt", null) else requestAccess(id, result)
             "read" -> background(result) { read(id!!, call.argument<String>("path")!!) }

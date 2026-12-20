@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
@@ -58,6 +59,17 @@ class _ConnectScreenState extends State<ConnectScreen> {
     } else {
       monitor.insert(const StickInfo(id: 'sim-empty', label: 'SanDisk 64 GB'));
     }
+  }
+
+  Future<void> _showDiagnostics(StickDiagnostics diagnostics) async {
+    final report = await diagnostics.diagnose();
+    if (!mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => _DiagnosticsSheet(report: report),
+    );
   }
 
   @override
@@ -136,6 +148,13 @@ class _ConnectScreenState extends State<ConnectScreen> {
                       icon: const Icon(Icons.usb_rounded),
                       label: const Text('Stick auswählen'),
                     ),
+                  ] else if (state == VaultLockState.noStick &&
+                      services.monitor is StickDiagnostics) ...[
+                    TextButton.icon(
+                      onPressed: () => _showDiagnostics(services.monitor as StickDiagnostics),
+                      icon: const Icon(Icons.bug_report_outlined, size: 18),
+                      label: const Text('Stick wird nicht erkannt? Diagnose'),
+                    ),
                   ] else if (state == VaultLockState.noStick && services.simulation != null) ...[
                     FilledButton.icon(
                       onPressed: () => _simulate(withVault: true),
@@ -159,6 +178,47 @@ class _ConnectScreenState extends State<ConnectScreen> {
           ),
         );
       },
+    );
+  }
+}
+
+/// Technischer Bericht; enthält keine Tresor-Daten und darf kopiert werden.
+class _DiagnosticsSheet extends StatelessWidget {
+  const _DiagnosticsSheet({required this.report});
+
+  final String report;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = MintaColors.of(context);
+    return SafeArea(
+      child: SizedBox(
+        height: MediaQuery.sizeOf(context).height * 0.75,
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                child: SelectableText(
+                  report,
+                  style: TextStyle(fontFamily: 'JetBrainsMono', fontSize: 12, color: c.text),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+              child: FilledButton.icon(
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: report));
+                  if (context.mounted) Navigator.pop(context);
+                },
+                icon: const Icon(Icons.copy_rounded),
+                label: const Text('Bericht kopieren'),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

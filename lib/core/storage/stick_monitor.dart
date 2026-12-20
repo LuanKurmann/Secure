@@ -50,3 +50,8 @@ final class FakeStickMonitor implements StickMonitor {
   @override
   Future<void> dispose() => _controller.close();
 }
+
+/// Optional: technischer Bericht für Test-Builds (was das System sieht).
+abstract interface class StickDiagnostics {
+  Future<String> diagnose();
+}

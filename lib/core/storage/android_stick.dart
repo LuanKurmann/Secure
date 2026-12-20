@@ -6,7 +6,7 @@ import 'stick_monitor.dart';
 import 'stick_storage.dart';
 
 /// Android-Anbindung über `StickPlugin.kt` (USB-Erkennung + SAF).
-final class AndroidStick implements StickMonitor, StickStorage {
+final class AndroidStick implements StickMonitor, StickStorage, StickDiagnostics {
   AndroidStick() {
     _sub = _events.receiveBroadcastStream().listen(_onVolumes);
   }
@@ -35,6 +35,10 @@ final class AndroidStick implements StickMonitor, StickStorage {
 
   @override
   Stream<StickInfo?> get changes => _controller.stream;
+
+  @override
+  Future<String> diagnose() async =>
+      await _methods.invokeMethod<String>('diagnose') ?? 'Keine Antwort vom System.';
 
   @override
   Future<bool> hasAccess(StickInfo stick) async =>
