@@ -6,9 +6,9 @@ offline: keine Cloud, keine INTERNET-Berechtigung und nichts Gespeichertes auf d
 - **Plattformen:** zuerst Android, danach Desktop, später iOS (Flutter)
 - **Krypto:** Argon2id → XChaCha20-Poly1305, 24 Notfall-Wörter (BIP-39); Details und Grenzen in
   [`docs/ARCHITEKTUR.md`](docs/ARCHITEKTUR.md)
-- **Stand:** 0.2.0, erster Test-Build für Android. Der echte Stick wird erkannt und freigegeben, die
-  Einrichtung legt `MINTA/vault.hdr` an, und Entsperren läuft mit Argon2id (256 MiB). Formatieren
-  und Einträge fehlen noch.
+- **Stand:** 0.3.0, Test-Build für Android. Echter Stick, Einrichtung, Entsperren (Argon2id,
+  256 MiB) und Passwörter und Notizen mit Generator, Suche und geschützter Zwischenablage.
+  Formatieren, Karten, 2FA und Dokumente fehlen noch.
 
 ## Entwickeln
 

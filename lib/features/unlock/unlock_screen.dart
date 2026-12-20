@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
 import '../../core/security/lock_controller.dart';
+import '../../core/crypto/vault_crypto.dart';
 import '../../core/vault/vault.dart';
+import '../../core/vault/vault_contents.dart';
 import '../../theme/minta_colors.dart';
 
 enum _Step { read, derive, open }
@@ -55,13 +57,26 @@ class _UnlockScreenState extends State<UnlockScreen> with SingleTickerProviderSt
         return;
       }
       setState(() => _step = _Step.open);
-      await Future<void>.delayed(const Duration(milliseconds: 280));
+      final VaultContents contents;
+      try {
+        contents = await VaultContents.load(vault, services.repository, stick);
+      } on Object {
+        vault.lock();
+        rethrow;
+      }
+      if (!mounted) {
+        contents.close();
+        vault.lock();
+        return;
+      }
       _password.clear();
-      services.lock.unlocked(vault, kdfDuration: watch.elapsed);
+      services.lock.unlocked(vault, contents, kdfDuration: watch.elapsed);
     } on WrongCredentials {
       _fail('Passwort stimmt nicht.');
     } on FormatException catch (e) {
       _fail(e.message);
+    } on DecryptionFailed {
+      _fail('Die Einträge auf dem Stick sind beschädigt oder wurden verändert.');
     } on Exception catch (e) {
       _fail('Stick konnte nicht gelesen werden: $e');
     }
@@ -213,7 +228,7 @@ class _Steps extends StatelessWidget {
   static const _labels = {
     _Step.read: 'Tresor-Kopf vom Stick lesen',
     _Step.derive: 'Schlüssel ableiten (Argon2id)',
-    _Step.open: 'Tresor öffnen (XChaCha20-Poly1305)',
+    _Step.open: 'Einträge entschlüsseln (XChaCha20-Poly1305)',
   };
 
   @override
@@ -252,11 +267,13 @@ class _Steps extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                Text(
-                  _labels[step]!,
-                  style: TextStyle(
-                    color: step.index <= current.index ? c.text : c.textMuted,
-                    fontWeight: step == current ? FontWeight.w600 : FontWeight.w400,
+                Expanded(
+                  child: Text(
+                    _labels[step]!,
+                    style: TextStyle(
+                      color: step.index <= current.index ? c.text : c.textMuted,
+                      fontWeight: step == current ? FontWeight.w600 : FontWeight.w400,
+                    ),
                   ),
                 ),
               ],

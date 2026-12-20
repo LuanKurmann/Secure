@@ -109,6 +109,27 @@ ThemeData buildMintaTheme(Brightness brightness) {
         borderSide: BorderSide(color: c.mintStrong, width: 2),
       ),
     ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: c.mint,
+      foregroundColor: c.onMint,
+      focusColor: c.mintStrong,
+      elevation: 2,
+      focusElevation: 2,
+      hoverElevation: 3,
+      highlightElevation: 4,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+    ),
+    appBarTheme: AppBarTheme(
+      backgroundColor: c.background,
+      surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 0,
+      titleTextStyle: TextStyle(
+        fontFamily: MintaFonts.display,
+        fontWeight: FontWeight.w700,
+        fontSize: 20,
+        color: c.text,
+      ),
+    ),
     cardTheme: CardThemeData(
       color: c.surface,
       elevation: 0,

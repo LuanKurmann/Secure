@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:minta/app.dart';
@@ -139,5 +140,96 @@ void main() {
     await tester.tap(find.text('Tresor öffnen'));
     await tester.pumpAndSettle();
     expect(find.text('Passwörter'), findsOneWidget);
+  });
+
+  testWidgets('Einträge: anlegen → ansehen → kopieren → sperren → wieder da', (tester) async {
+    final e = _env();
+    addTearDown(e.services.dispose);
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    String? clipboard;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (
+      call,
+    ) async {
+      if (call.method == 'Clipboard.setData') {
+        clipboard = (call.arguments as Map)['text'] as String?;
+      }
+      return null;
+    });
+
+    await tester.pumpWidget(MintaApp(services: e.services));
+    await _tapAndWait(tester, 'Tresor-Stick simulieren');
+    await tester.pumpAndSettle();
+
+    Future<void> unlock() async {
+      await tester.enterText(find.byType(TextField), SimulatedStickStorage.demoPassword);
+      await tester.pump();
+      await _tapAndWait(tester, 'Entsperren', ms: 300);
+      await _waitFor(
+        tester,
+        find.text('Zuletzt geändert').hitTestable().evaluate().isEmpty
+            ? find.text('Alles durchsuchen')
+            : find.text('Zuletzt geändert'),
+      );
+    }
+
+    await unlock();
+    expect(find.text('0 Einträge'), findsNWidgets(2));
+
+    // Anlegen über +
+    await tester.tap(find.byTooltip('Neu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Passwort'));
+    await tester.pumpAndSettle();
+    expect(find.text('Neues Passwort'), findsOneWidget);
+
+    final fields = find.byType(TextField);
+    await tester.enterText(fields.at(0), 'Hausbank');
+    await tester.enterText(fields.at(1), 'luan@example.org');
+    await tester.enterText(fields.at(2), 'Korrekt-Pferd-Batterie-42');
+    await tester.enterText(fields.at(3), 'www.hausbank.example');
+    await tester.pump();
+    await _tapAndWait(tester, 'Speichern', ms: 300);
+    await _waitFor(tester, find.byTooltip('Bearbeiten'));
+
+    // Detail: Passwort verdeckt, Kopieren geht in die Zwischenablage.
+    expect(find.text('Hausbank'), findsOneWidget);
+    expect(find.text('Korrekt-Pferd-Batterie-42'), findsNothing);
+    await tester.tap(find.byTooltip('Anzeigen'));
+    await tester.pumpAndSettle();
+    expect(find.text('Korrekt-Pferd-Batterie-42'), findsOneWidget);
+    await tester.tap(find.byTooltip('Kopieren').last);
+    await tester.pump();
+    expect(clipboard, 'Korrekt-Pferd-Batterie-42');
+
+    // Zurück zur Startseite: Zähler und „Zuletzt geändert“.
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('1 Eintrag'), findsOneWidget);
+    expect(find.text('Zuletzt geändert'), findsOneWidget);
+
+    // Suche
+    await tester.enterText(find.byType(TextField), 'haus');
+    await tester.pumpAndSettle();
+    expect(find.text('luan@example.org · hausbank.example'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Korrekt');
+    await tester.pumpAndSettle();
+    expect(find.text('Nichts gefunden'), findsOneWidget);
+
+    // Sperren und wieder entsperren: Eintrag liegt auf dem Stick.
+    await tester.tap(find.byTooltip('Sperren'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tresor entsperren'), findsOneWidget);
+    expect(find.text('Hausbank'), findsNothing);
+
+    await unlock();
+    expect(find.text('1 Eintrag'), findsOneWidget);
+    expect(find.text('Hausbank'), findsOneWidget);
+
+    // Zwischenablage wird nach 30 s geleert.
+    await tester.pump(const Duration(seconds: 31));
+    expect(clipboard, '');
   });
 }

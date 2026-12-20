@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app.dart';
 import '../../core/vault/recovery_phrase.dart';
 import '../../core/vault/vault.dart';
+import '../../core/vault/vault_contents.dart';
 import '../../theme/minta_colors.dart';
 import 'password_strength.dart';
 
@@ -137,8 +138,12 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
     return true;
   }
 
-  void _finish() {
-    MintaScope.of(context).lock.unlocked(_created!.vault, kdfDuration: _kdfTime);
+  Future<void> _finish() async {
+    final services = MintaScope.of(context);
+    final stick = services.lock.stick;
+    if (stick == null) return;
+    final contents = await VaultContents.load(_created!.vault, services.repository, stick);
+    services.lock.unlocked(_created!.vault, contents, kdfDuration: _kdfTime);
   }
 
   @override

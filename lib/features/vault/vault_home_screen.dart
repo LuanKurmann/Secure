@@ -1,167 +1,257 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import '../../core/vault/entry.dart';
 import '../../theme/minta_colors.dart';
+import 'entry_list_screen.dart';
+import 'widgets.dart';
 
 class _Category {
-  const _Category(this.label, this.icon);
+  const _Category(this.label, this.icon, [this.kind]);
   final String label;
   final IconData icon;
+
+  /// `null` = kommt in einem späteren Build.
+  final EntryKind? kind;
 }
 
 const _categories = [
-  _Category('Passwörter', Icons.key_rounded),
-  _Category('Notizen', Icons.sticky_note_2_rounded),
+  _Category('Passwörter', Icons.key_rounded, EntryKind.password),
+  _Category('Notizen', Icons.sticky_note_2_rounded, EntryKind.note),
   _Category('Karten & Ausweise', Icons.credit_card_rounded),
   _Category('Dokumente', Icons.description_rounded),
   _Category('Dateien', Icons.folder_rounded),
   _Category('2FA', Icons.timer_rounded),
 ];
 
-/// Startseite des offenen Tresors: Status + Kategorien.
-/// Inhalte folgen mit dem Tresor-Kern (M2).
-class VaultHomeScreen extends StatelessWidget {
+/// Startseite des offenen Tresors: Suche, Status, Kategorien, zuletzt geändert.
+class VaultHomeScreen extends StatefulWidget {
   const VaultHomeScreen({super.key});
+
+  @override
+  State<VaultHomeScreen> createState() => _VaultHomeScreenState();
+}
+
+class _VaultHomeScreenState extends State<VaultHomeScreen> {
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final lock = MintaScope.of(context).lock;
+    final contents = lock.contents;
+    if (contents == null) return const SizedBox.shrink();
+
+    return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        tooltip: 'Neu',
+        onPressed: () => showAddSheet(context),
+        child: const Icon(Icons.add_rounded),
+      ),
+      body: SafeArea(
+        child: ListenableBuilder(
+          listenable: Listenable.merge([contents, _search]),
+          builder: (context, _) {
+            final query = _search.text.trim();
+            final entries = contents.entries;
+            return CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(24, 16, 16, 0),
+                  sliver: SliverToBoxAdapter(
+                    child: Row(
+                      children: [
+                        Text('Tresor', style: text.headlineMedium),
+                        const Spacer(),
+                        IconButton.filledTonal(
+                          tooltip: 'Sperren',
+                          onPressed: lock.lock,
+                          icon: const Icon(Icons.lock_rounded),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+                  sliver: SliverToBoxAdapter(
+                    child: SearchField(controller: _search, hint: 'Alles durchsuchen'),
+                  ),
+                ),
+                if (query.isNotEmpty)
+                  ..._results(entries.where((e) => e.matches(query)).toList())
+                else ...[
+                  const SliverPadding(
+                    padding: EdgeInsets.fromLTRB(24, 16, 24, 8),
+                    sliver: SliverToBoxAdapter(child: _StatusCard()),
+                  ),
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 8),
+                    sliver: SliverGrid.count(
+                      crossAxisCount: 2,
+                      mainAxisSpacing: 12,
+                      crossAxisSpacing: 12,
+                      childAspectRatio: 1.25,
+                      children: [
+                        for (final (i, cat) in _categories.indexed)
+                          _AppearIn(
+                            index: i,
+                            child: _Tile(
+                              category: cat,
+                              count: cat.kind == null
+                                  ? null
+                                  : entries.where((e) => e.kind == cat.kind).length,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  if (entries.isNotEmpty) ...[
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(28, 20, 24, 4),
+                      sliver: SliverToBoxAdapter(
+                        child: Text('Zuletzt geändert', style: text.titleMedium),
+                      ),
+                    ),
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
+                      sliver: SliverList.list(
+                        children: [
+                          for (final e in entries.take(5))
+                            EntryTile(entry: e, onTap: () => openEntry(context, e)),
+                        ],
+                      ),
+                    ),
+                  ] else
+                    const SliverToBoxAdapter(child: SizedBox(height: 96)),
+                ],
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _results(List<VaultEntry> found) => [
+    if (found.isEmpty)
+      const SliverToBoxAdapter(
+        child: EmptyState(
+          icon: Icons.search_off_rounded,
+          title: 'Nichts gefunden',
+          body: 'Gesucht wird in Titel, Benutzer, Webseite und Notiz.',
+        ),
+      )
+    else
+      SliverPadding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+        sliver: SliverList.list(
+          children: [
+            for (final e in found) EntryTile(entry: e, onTap: () => openEntry(context, e)),
+          ],
+        ),
+      ),
+  ];
+}
+
+class _StatusCard extends StatelessWidget {
+  const _StatusCard();
 
   @override
   Widget build(BuildContext context) {
     final c = MintaColors.of(context);
-    final text = Theme.of(context).textTheme;
     final lock = MintaScope.of(context).lock;
-
-    return Scaffold(
-      body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(24, 16, 16, 0),
-              sliver: SliverToBoxAdapter(
-                child: Row(
-                  children: [
-                    Text('Tresor', style: text.headlineMedium),
-                    const Spacer(),
-                    IconButton.filledTonal(
-                      tooltip: 'Sperren',
-                      onPressed: lock.lock,
-                      icon: const Icon(Icons.lock_rounded),
-                    ),
-                  ],
+    final sub = TextStyle(color: c.onInverse.withValues(alpha: 0.7), fontSize: 13);
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(color: c.inverse, borderRadius: BorderRadius.circular(22)),
+      child: Row(
+        children: [
+          Icon(Icons.verified_user_rounded, color: c.mint, size: 28),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  lock.stick?.label ?? 'Stick',
+                  style: TextStyle(color: c.onInverse, fontWeight: FontWeight.w600, fontSize: 16),
                 ),
-              ),
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
-              sliver: SliverToBoxAdapter(
-                child: Container(
-                  padding: const EdgeInsets.all(18),
-                  decoration: BoxDecoration(
-                    color: c.inverse,
-                    borderRadius: BorderRadius.circular(22),
+                const SizedBox(height: 2),
+                Text('Entsperrt · sperrt beim Abziehen', style: sub),
+                if (lock.lastKdfDuration case final d?)
+                  Text(
+                    'Argon2id: ${(d.inMilliseconds / 1000).toStringAsFixed(1)} s',
+                    style: sub.copyWith(fontFamily: 'JetBrainsMono'),
                   ),
-                  child: Row(
-                    children: [
-                      Icon(Icons.verified_user_rounded, color: c.mint, size: 28),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              lock.stick?.label ?? 'Stick',
-                              style: TextStyle(
-                                color: c.onInverse,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              'Entsperrt · sperrt beim Abziehen',
-                              style: TextStyle(
-                                color: c.onInverse.withValues(alpha: 0.7),
-                                fontSize: 13,
-                              ),
-                            ),
-                            if (lock.lastKdfDuration case final d?)
-                              Text(
-                                'Argon2id: ${(d.inMilliseconds / 1000).toStringAsFixed(1)} s',
-                                style: TextStyle(
-                                  color: c.onInverse.withValues(alpha: 0.7),
-                                  fontSize: 13,
-                                  fontFamily: 'JetBrainsMono',
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+              ],
             ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-              sliver: SliverGrid.count(
-                crossAxisCount: 2,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                childAspectRatio: 1.25,
-                children: [
-                  for (final (i, cat) in _categories.indexed)
-                    _AppearIn(
-                      index: i,
-                      child: _Tile(category: cat),
-                    ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 }
 
 class _Tile extends StatelessWidget {
-  const _Tile({required this.category});
+  const _Tile({required this.category, required this.count});
 
   final _Category category;
+  final int? count;
 
   @override
   Widget build(BuildContext context) {
     final c = MintaColors.of(context);
-    return Material(
-      color: c.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: c.border),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () {},
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: c.mintTint,
-                  borderRadius: BorderRadius.circular(12),
+    final soon = category.kind == null;
+    return Opacity(
+      opacity: soon ? 0.55 : 1,
+      child: Material(
+        color: c.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: c.border),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: soon
+              ? () => showToast(context, '${category.label} kommen in einem späteren Build.')
+              : () => Navigator.push<void>(
+                  context,
+                  MaterialPageRoute(builder: (_) => EntryListScreen(kind: category.kind!)),
                 ),
-                child: Icon(category.icon, color: c.accentText, size: 22),
-              ),
-              const Spacer(),
-              Text(
-                category.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
-              Text('0 Einträge', style: TextStyle(color: c.textMuted, fontSize: 13)),
-            ],
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: c.mintTint,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(category.icon, color: c.accentText, size: 22),
+                ),
+                const Spacer(),
+                Text(
+                  category.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                Text(
+                  soon ? 'Bald' : '$count ${count == 1 ? 'Eintrag' : 'Einträge'}',
+                  style: TextStyle(color: c.textMuted, fontSize: 13),
+                ),
+              ],
+            ),
           ),
         ),
       ),

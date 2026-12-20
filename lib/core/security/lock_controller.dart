@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../storage/stick_monitor.dart';
 import '../storage/stick_storage.dart';
 import '../vault/vault.dart';
+import '../vault/vault_contents.dart';
 import '../vault/vault_repository.dart';
 
 enum VaultLockState {
@@ -43,6 +44,7 @@ final class LockController extends ChangeNotifier with WidgetsBindingObserver {
   final VaultRepository repository;
   late final StreamSubscription<StickInfo?> _sub;
   UnlockedVault? _vault;
+  VaultContents? _contents;
   VaultLockState _state = VaultLockState.noStick;
   int _generation = 0;
 
@@ -56,6 +58,9 @@ final class LockController extends ChangeNotifier with WidgetsBindingObserver {
 
   StickInfo? get stick => _monitor.current;
   UnlockedVault? get vault => _vault;
+
+  /// Einträge des offenen Tresors (nur im Zustand `unlocked`).
+  VaultContents? get contents => _contents;
   VaultLockState get state => _monitor.current == null ? VaultLockState.noStick : _state;
 
   /// Android: Dateiauswahl öffnen und den Stick freigeben lassen.
@@ -67,12 +72,14 @@ final class LockController extends ChangeNotifier with WidgetsBindingObserver {
     return result;
   }
 
-  void unlocked(UnlockedVault vault, {Duration? kdfDuration}) {
+  void unlocked(UnlockedVault vault, VaultContents contents, {Duration? kdfDuration}) {
     if (_monitor.current == null) {
+      contents.close();
       vault.lock();
       return;
     }
     _vault = vault;
+    _contents = contents;
     _state = VaultLockState.unlocked;
     lastReason = null;
     if (kdfDuration != null) lastKdfDuration = kdfDuration;
@@ -82,6 +89,8 @@ final class LockController extends ChangeNotifier with WidgetsBindingObserver {
   void lock([LockReason reason = LockReason.manual]) {
     final v = _vault;
     _vault = null;
+    _contents?.close();
+    _contents = null;
     v?.lock();
     if (v != null) {
       lastReason = reason;
@@ -119,7 +128,8 @@ final class LockController extends ChangeNotifier with WidgetsBindingObserver {
       stickError = '$e';
       next = VaultLockState.needsAccess;
     }
-    if (gen != _generation || stick != s) return;
+    // Veraltet (Stick gewechselt) oder inzwischen entsperrt → nichts ändern.
+    if (gen != _generation || stick != s || _vault != null) return;
     _state = next;
     notifyListeners();
   }
@@ -135,6 +145,7 @@ final class LockController extends ChangeNotifier with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _sub.cancel();
+    _contents?.close();
     _vault?.lock();
     super.dispose();
   }

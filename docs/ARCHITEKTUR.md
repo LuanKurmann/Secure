@@ -157,12 +157,18 @@ Die UI spricht nur mit `VaultCrypto`. Der Wechsel auf Rust ändert keine UI-Zeil
     (ML-DSA + Ed25519) folgt mit dem Rust-Kern (M1/M2).
   - `MINTA/objects/<zufällige ID>.bin` – verschlüsselte Objekte, auf Größenklassen aufgefüllt
     (4 KiB, 64 KiB, 1 MiB …), damit Dateigrößen wenig verraten.
-  - `MINTA/index.bin` – verschlüsselter Index: Namen, Typen, Ordner, Suchbegriffe (inkl. OCR-Text),
-    Hashliste, Versionszähler.
+  - `MINTA/index.bin` (umgesetzt) – `MINTAIX1` ‖ Version (u64) ‖ versiegelter Inhalt. Der Inhalt
+    ist JSON mit allen Passwörtern und Notizen, vor dem Verschlüsseln aufgefüllt auf 16 KiB, 64 KiB,
+    256 KiB oder 1 MiB, darüber auf ganze MiB. Die Version steht im Klartext, ist aber über die
+    AAD gebunden. Kleine Einträge liegen bewusst vollständig im Index: Eine Datei ist einfacher
+    absturzsicher zu halten als viele. Dokumente und Dateien kommen später als eigene Objekte.
 - **Von außen sichtbar:** ein Ordner mit gleichförmigen Zufallsdateien. Namen, Typen und Anzahl der
   Passwörter bleiben verborgen. Ungefähre Datenmenge und Änderungszeitpunkte sind sichtbar.
-- Schreiben ist absturzsicher: erst neue Objekte schreiben, dann den Index atomar ersetzen
-  (`index.bin.new` → umbenennen). Der Versionszähler wird erhöht.
+- Schreiben ist absturzsicher: erst neue Objekte schreiben, dann den Index ersetzen
+  (`index.bin.tmp` → fsync → umbenennen). Der Versionszähler wird erhöht. Eine Änderung gilt
+  erst, wenn sie auf dem Stick steht; schlägt das Schreiben fehl, bleibt die App beim alten Stand.
+- **Grenze:** Wer eine ältere `index.bin` zurückkopiert, setzt den Tresor auf einen alten Stand
+  zurück. Erkennbar wird das erst mit einem zweiten Ort, dem Backup-Stick.
 
 **Später (v2, optional):** Rohzugriff auf den Stick ohne Dateisystem über libaums. Dann sieht
 der Stick überall wie reines Rauschen aus. Das funktioniert aber nicht mehr mit iOS und dem
@@ -173,9 +179,9 @@ Desktop-Dateisystem.
 ## 6. Plattform-Integration
 
 ### Android (Priorität 1)
-- **Stick-Erkennung** (`StickPlugin.kt`): Gemeldet werden nur eingehängte, entfernbare Volumes,
-  und nur dann, wenn ein USB-Massenspeicher angeschlossen ist. SD-Karten zählen so nicht als
-  Stick. `USB_DEVICE_DETACHED` meldet „abgezogen“ sofort, noch bevor Android das Volume aushängt,
+- **Stick-Erkennung** (`StickPlugin.kt`): Gemeldet werden eingehängte, entfernbare Volumes
+  (Broadcasts + `StorageVolumeCallback`). Auf Handys mit SD-Karte zählt diese vorerst auch als
+  „Stick“. Das ist ein offener Punkt. `USB_DEVICE_DETACHED` meldet „abgezogen“ sofort, noch bevor Android das Volume aushängt,
   und `LockController.lock()` sperrt.
 - **Zugriff:** Lesen und Schreiben laufen über das Storage Access Framework. Der Zugriff wird einmal
   pro Stick erteilt (`OPEN_DOCUMENT_TREE`), und zwar nur für die oberste Ebene des Sticks.
@@ -184,8 +190,8 @@ Desktop-Dateisystem.
   über `name.tmp` → fsync → umbenennen. Nach dem Schreiben des Tresor-Kopfs wird zur Gegenprobe
   zurückgelesen. **Formatieren** geht über SAF nicht.
   Dafür ist libaums (USB-Mass-Storage im Userspace, kein Root nötig) vorgesehen → **Spike**.
-- **Schutz:** `FLAG_SECURE` (bereits im Grundgerüst), Tastatur ohne Lernen
-  (`enableIMEPersonalizedLearning: false`), Zwischenablage mit `EXTRA_IS_SENSITIVE` (Android 13+).
+- **Schutz:** `FLAG_SECURE`, Tastatur ohne Lernen (`enableIMEPersonalizedLearning: false`),
+  Zwischenablage mit `EXTRA_IS_SENSITIVE` (Android 13+), die nach 30 s geleert wird (umgesetzt).
 - **Autofill:** eigener `AutofillService`. Die Zuordnung prüft Paketname + Signatur-Hash bzw. die
   Domain (Digital Asset Links). Das Einfüllen öffnet eine Minta-Activity (Passwort + Stick).
 - **Scanner/OCR:** CameraX + Kantenerkennung (OpenCV) + ML Kit Text Recognition im

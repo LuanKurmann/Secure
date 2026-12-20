@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import '../storage/stick_monitor.dart';
 import '../storage/stick_storage.dart';
 import 'vault_header.dart';
@@ -7,6 +9,7 @@ final class VaultRepository {
   VaultRepository(this.storage);
 
   static const headerPath = 'MINTA/vault.hdr';
+  static const indexPath = 'MINTA/index.bin';
 
   final StickStorage storage;
 
@@ -20,4 +23,10 @@ final class VaultRepository {
 
   Future<void> writeHeader(StickInfo stick, VaultHeader header) =>
       storage.write(stick, headerPath, header.serialize());
+
+  /// `null` = noch keine Einträge gespeichert.
+  Future<Uint8List?> readIndex(StickInfo stick) => storage.read(stick, indexPath);
+
+  Future<void> writeIndex(StickInfo stick, Uint8List bytes) =>
+      storage.write(stick, indexPath, bytes);
 }

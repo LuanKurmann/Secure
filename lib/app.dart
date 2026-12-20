@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/crypto/vault_crypto.dart';
+import 'core/security/clipboard_guard.dart';
 import 'core/security/lock_controller.dart';
 import 'core/storage/stick_monitor.dart';
 import 'core/storage/stick_storage.dart';
@@ -9,7 +10,7 @@ import 'core/vault/vault_repository.dart';
 import 'features/connect/connect_screen.dart';
 import 'features/setup/setup_screen.dart';
 import 'features/unlock/unlock_screen.dart';
-import 'features/vault/vault_home_screen.dart';
+import 'features/vault/vault_shell.dart';
 import 'theme/minta_theme.dart';
 
 /// Alles, was die Bildschirme brauchen. Bewusst ohne DI-Paket.
@@ -20,11 +21,14 @@ final class MintaServices {
     required this.keys,
     this.kdf = KdfParams.mobile,
     this.simulation,
-  }) : lock = LockController(monitor, VaultRepository(storage));
+    ClipboardGuard? clipboard,
+  }) : lock = LockController(monitor, VaultRepository(storage)),
+       clipboard = clipboard ?? ClipboardGuard();
 
   final StickMonitor monitor;
   final VaultKeys keys;
   final LockController lock;
+  final ClipboardGuard clipboard;
 
   /// Argon2id-Stärke für neue Tresore.
   final KdfParams kdf;
@@ -88,7 +92,7 @@ class _Root extends StatelessWidget {
           VaultLockState.needsAccess => const ConnectScreen(key: ValueKey('connect')),
           VaultLockState.needsSetup => SetupScreen(key: ValueKey('setup-${lock.stick?.id}')),
           VaultLockState.locked => UnlockScreen(key: ValueKey('unlock-${lock.stick?.id}')),
-          VaultLockState.unlocked => const VaultHomeScreen(key: ValueKey('vault')),
+          VaultLockState.unlocked => const VaultShell(key: ValueKey('vault')),
         };
         return AnimatedSwitcher(
           duration: const Duration(milliseconds: 420),
