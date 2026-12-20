@@ -1,0 +1,237 @@
+# Minta – Architektur & Sicherheitskonzept
+
+Stand: 20.12.2026 · Status: Entwurf v0.1 (vor dem technischen Spike)
+
+Minta ist ein lokaler Passwort-, Dokumenten- und Datei-Tresor. Alle Daten liegen
+ausschließlich verschlüsselt auf einem USB-Stick. Das Handy (später auch Desktop)
+ist nur das „Lesegerät“: Es speichert weder Daten noch Schlüssel.
+
+Der klickbare Design-Prototyp liegt als Claude-Artefakt vor (Android hell/dunkel,
+Logo-Varianten). Dieses Dokument beschreibt, wie er technisch umgesetzt wird.
+
+---
+
+## 1. Produktentscheidungen (aus der Design-Phase)
+
+| Thema | Entscheidung |
+|---|---|
+| Plattformen | Android zuerst, danach Desktop (Windows/macOS/Linux) und iOS – eine Codebasis mit Flutter |
+| Entsperren | Master-Passwort bei **jedem** Öffnen, keine Biometrie, kein gespeicherter Schlüssel auf dem Gerät |
+| Sperren | Sofort beim Abziehen des Sticks **und** beim Verlassen der App |
+| Backup | Zweiter Backup-Stick; Sync per Stick-Tausch in einem ausdrücklichen Sync-Modus (60-s-Fenster) |
+| Notfall | 24 Notfall-Wörter **nur zum Abschreiben** (kein Druck, kein Export, keine Kopie) |
+| Autofill | Android-Autofill-Dienst, jedes Einfüllen mit Master-Passwort + Stick, Prüfung von App-Signatur/Domain |
+| Inhalte | Passwörter, 2FA (TOTP), Notizen, Karten & Ausweise, Dokumente (Scan + OCR), beliebige Dateien |
+| Scanner | Mehrseitig, Kantenerkennung, OCR lokal, durchsuchbares PDF |
+| Stick | Wird bei der Einrichtung **komplett formatiert** |
+| Name / Look | „Minta“, Logo C (M im Schild), hell + Mint, dunkle Variante nach Systemeinstellung |
+
+---
+
+## 2. Bedrohungsmodell
+
+**Wir schützen gegen:**
+
+1. **Verlorener oder gestohlener Stick** – ohne Master-Passwort (oder Notfall-Wörter) nicht lesbar.
+   Argon2id macht Offline-Raten teuer.
+2. **Verlorenes oder gestohlenes Handy** – auf dem Handy liegt nichts Verwertbares.
+3. **Andere Apps auf dem Handy** – Screenshots blockiert (`FLAG_SECURE`), Zwischenablage als
+   „sensitiv“ markiert und nach 20 s geleert, Autofill nur an verifizierte Apps.
+4. **Manipulierter Stick** – jeder Block ist authentifiziert verschlüsselt (AEAD); veränderte
+   Daten werden erkannt, nicht stillschweigend gelesen.
+5. **Zukünftige Quantencomputer** – siehe Abschnitt 4.3.
+
+**Wir schützen ausdrücklich nicht gegen** (ehrliche Grenzen):
+
+- Ein bereits kompromittiertes Handy (Root-Malware, Keylogger, Bildschirm-Mitschnitt über
+  Bedienungshilfen). Minta erkennt Root/Hooking-Indizien und warnt, kann aber nichts garantieren.
+- Zwang („Gib mir dein Passwort“).
+- **Rollback**: Wer eine alte Kopie des Sticks zurückspielt, erzeugt einen gültigen, älteren
+  Tresor. Da das Handy bewusst nichts speichert, kann es das nicht sicher erkennen. Der
+  Backup-Stick dient als zweiter Zeuge (Versionszähler wird verglichen).
+
+---
+
+## 3. Systemübersicht
+
+```
+┌──────────────────────── Flutter-App (Dart) ────────────────────────┐
+│  UI (features/*)   ←→   LockController   ←→   VaultSession          │
+│                               │                   │                 │
+│                        StickMonitor          VaultCrypto            │
+│                     (Plattform-Kanal)     (Krypto-Kern, s. 4.5)     │
+└───────────────────────────────┼───────────────────┼─────────────────┘
+                                │                   │
+        Android: USB-Host-API (libaums) / SAF       │
+        iOS:     Dateien-App (Security-scoped URL)  │
+        Desktop: Dateisystem                        │
+                                ▼                   ▼
+                     ┌────── USB-Stick (formatiert) ──────┐
+                     │  MINTA/vault.hdr   (Header, öffentl.)│
+                     │  MINTA/objects/*.bin (verschlüsselt) │
+                     └──────────────────────────────────────┘
+```
+
+---
+
+## 4. Kryptografie
+
+### 4.1 Schlüsselhierarchie
+
+```
+Master-Passwort ──Argon2id(salt_pw)──► KEK_pw ─┐
+                                                ├─ entschlüsseln ─► VMK (Vault Master Key, 256 Bit, zufällig)
+24 Notfall-Wörter ─Argon2id(salt_rec)─► KEK_rec ┘                       │
+                                                                         ├─► Index-Schlüssel (HKDF)
+                                                                         └─► je Objekt ein zufälliger DEK,
+                                                                             mit VMK verpackt
+```
+
+- **VMK** wird bei der Einrichtung zufällig erzeugt und nie aus dem Passwort abgeleitet.
+  Passwortwechsel = VMK neu verpacken, keine Neuverschlüsselung aller Daten.
+- Der Header enthält zwei **Schlüssel-Slots** (Passwort, Notfall-Wörter); jeder enthält die
+  mit dem jeweiligen KEK verschlüsselte VMK.
+- Jedes Objekt (Eintrag, Dokument, Datei) hat einen eigenen **DEK**. So lässt sich später
+  einzelnes Teilen umsetzen, ohne den Tresor offenzulegen.
+
+### 4.2 Verfahren
+
+| Zweck | Verfahren | Begründung |
+|---|---|---|
+| Passwort → Schlüssel | **Argon2id**, Ziel ≈ 1 s; Startwert 256 MiB · t=3 · p=1 auf dem Handy, 1 GiB auf dem Desktop; Parameter stehen im Header | Speicherhart, Stand der Technik (RFC 9106) |
+| Verschlüsselung | **XChaCha20-Poly1305** (256 Bit, 192-Bit-Nonce) | Zufällige Nonces ohne Kollisionsrisiko, schnell ohne AES-Hardware |
+| Schlüsselableitung | HKDF-SHA-512 | Getrennte Schlüssel für Index, Suche usw. |
+| Integrität | AEAD-Tag pro Block + **BLAKE2b**-Hashliste im Index | BLAKE2b ist in der gewählten Bibliothek verfügbar (der Prototyp zeigt noch BLAKE3) |
+| Post-Quanten | **ML-KEM-1024 + X25519** (hybrid), **ML-DSA-87 + Ed25519** (hybrid) | NIST FIPS 203/204, siehe 4.3 |
+
+Jede Verschlüsselung bindet Zusatzdaten (AAD) an: Kontext mit Formatversion (z. B.
+`minta/v1/object`), Tresor-ID, Objekt-ID und Objekt-Version. Damit lassen sich Blöcke nicht
+zwischen Objekten oder Tresoren vertauschen, und eine alte Version kann nicht unbemerkt
+zurückgespielt werden. Umgesetzt in `lib/core/vault/vault.dart`.
+
+### 4.3 Was „post-quantum-sicher“ hier ehrlich bedeutet
+
+- Die **gespeicherten Daten** sind symmetrisch mit 256-Bit-Schlüsseln verschlüsselt. Das gilt
+  bereits als quantenresistent: Grovers Algorithmus halbiert die effektive Stärke höchstens auf 128 Bit.
+- **Asymmetrische Verfahren** werden nur gebraucht, wo zwei Parteien Schlüssel austauschen:
+  - Kopplung Haupt-Stick ↔ Backup-Stick und später Handy ↔ Desktop,
+  - späteres Teilen von Einträgen mit anderen Personen,
+  - Signatur des Tresor-Headers (Echtheit des Sticks).
+  Genau dort setzen wir **hybrid** ML-KEM + X25519 bzw. ML-DSA + Ed25519 ein. Bricht eines der
+  beiden Verfahren, schützt das andere weiter.
+- **Folge für das Design:** Der Entsperr-Bildschirm zeigt im Prototyp „Schlüssel entkapseln
+  (ML-KEM)“. Beim reinen Entsperren passiert das technisch nicht. Der Schritt wird ersetzt durch
+  „Header-Signatur prüfen (ML-DSA + Ed25519)“.
+
+### 4.4 Notfall-Wörter
+
+- 24 Wörter, 256 Bit Zufall plus 8 Bit Prüfsumme (BIP-39-Verfahren). Die Prüfsumme erkennt Tippfehler.
+- Wortliste: zunächst die offizielle englische BIP-39-Liste (2048 Wörter). Eine eigene
+  **deutsche Liste** (2048 eindeutige, gut schreibbare Wörter, ersten 4 Buchstaben eindeutig)
+  ist offen, der Prototyp zeigt deutsche Wörter.
+- Die Wörter werden nur einmal angezeigt (Screenshots gesperrt, unscharf bis zum Aufdecken) und
+  danach mit drei Stichproben geprüft. Es gibt keinen Druck, keinen Export und keine Kopie.
+
+### 4.5 Krypto-Kern: Dart jetzt, Rust als Ziel
+
+| | Jetzt (Grundgerüst) | Ziel (vor Release) |
+|---|---|---|
+| Implementierung | `package:cryptography` (reines Dart) hinter der Schnittstelle `VaultCrypto` | Rust-Kern (RustCrypto: `argon2`, `chacha20poly1305`, `ml-kem`, `ml-dsa`, `x25519-dalek`, `ed25519-dalek`) über `flutter_rust_bridge` |
+| Argon2id mit 256 MiB+ | zu langsam in Dart | nativ ≈ 1 s |
+| Speicherschutz | Dart-GC kann Kopien anlegen, Löschen ist best effort | `zeroize`, `mlock`, Schlüssel verlassen den Rust-Speicher nie |
+| ML-KEM / ML-DSA | nicht verfügbar (Schnittstelle vorbereitet) | verfügbar |
+
+Die UI spricht nur mit `VaultCrypto`. Der Wechsel auf Rust ändert keine UI-Zeile.
+
+---
+
+## 5. Stick-Format v1
+
+- Bei der Einrichtung wird der Stick sicher gelöscht (mit Zufallsdaten überschrieben) und als
+  **FAT32** mit dem Label `MINTA` formatiert. FAT32 können alle Zielplattformen ohne
+  Zusatztreiber lesen.
+- Struktur:
+  - `MINTA/vault.hdr` – Header: Magic `MINTAHD1`, danach JSON mit Format, Tresor-ID,
+    KDF-Parameter und Schlüssel-Slots (Passwort, Notfall-Wörter), jeweils mit Salt. Er ist nicht
+    geheim, und jeder Slot ist per AEAD authentifiziert. Die Header-Signatur
+    (ML-DSA + Ed25519) folgt mit dem Rust-Kern (M1/M2).
+  - `MINTA/objects/<zufällige ID>.bin` – verschlüsselte Objekte, auf Größenklassen aufgefüllt
+    (4 KiB, 64 KiB, 1 MiB …), damit Dateigrößen wenig verraten.
+  - `MINTA/index.bin` – verschlüsselter Index: Namen, Typen, Ordner, Suchbegriffe (inkl. OCR-Text),
+    Hashliste, Versionszähler.
+- **Von außen sichtbar:** ein Ordner mit gleichförmigen Zufallsdateien. Namen, Typen und Anzahl der
+  Passwörter bleiben verborgen. Ungefähre Datenmenge und Änderungszeitpunkte sind sichtbar.
+- Schreiben ist absturzsicher: erst neue Objekte schreiben, dann den Index atomar ersetzen
+  (`index.bin.new` → umbenennen). Der Versionszähler wird erhöht.
+
+**Später (v2, optional):** Rohzugriff auf den Stick ohne Dateisystem über libaums. Dann sieht
+der Stick überall wie reines Rauschen aus. Das funktioniert aber nicht mehr mit iOS und dem
+Desktop-Dateisystem.
+
+---
+
+## 6. Plattform-Integration
+
+### Android (Priorität 1)
+- **Stick-Erkennung:** `UsbManager.ACTION_USB_DEVICE_ATTACHED/DETACHED` und `StorageManager`-Volumes.
+  Beim Abziehen wird sofort `LockController.lock()` aufgerufen.
+- **Zugriff:** Lesen und Schreiben über das Storage Access Framework. Der Zugriff auf den Ordner
+  wird einmal pro Stick erteilt (`OPEN_DOCUMENT_TREE`). **Formatieren** geht über SAF nicht.
+  Dafür ist libaums (USB-Mass-Storage im Userspace, kein Root nötig) vorgesehen → **Spike**.
+- **Schutz:** `FLAG_SECURE` (bereits im Grundgerüst), Tastatur ohne Lernen
+  (`enableIMEPersonalizedLearning: false`), Zwischenablage mit `EXTRA_IS_SENSITIVE` (Android 13+).
+- **Autofill:** eigener `AutofillService`. Die Zuordnung prüft Paketname + Signatur-Hash bzw. die
+  Domain (Digital Asset Links). Das Einfüllen öffnet eine Minta-Activity (Passwort + Stick).
+- **Scanner/OCR:** CameraX + Kantenerkennung (OpenCV) + ML Kit Text Recognition im
+  „bundled“-Modus (Modell in der App, kein Netz). Bilder bleiben nur im RAM.
+- **Netzwerk:** Die App fordert **keine** `INTERNET`-Berechtigung an. Damit ist technisch
+  ausgeschlossen, dass Daten abfließen.
+
+### iOS (später)
+- Kein automatisches Erkennen eines Sticks. Der Nutzer wählt den Ordner einmal in der Dateien-App
+  (Security-scoped Bookmark). Formatieren ist in der App nicht möglich, der Stick muss an Android
+  oder am Desktop eingerichtet werden.
+- Autofill über die AutoFill-Credential-Provider-Extension.
+
+### Desktop (später)
+- Direkter Dateisystemzugriff, Erkennung über Laufwerksereignisse. Argon2id mit 1 GiB.
+
+---
+
+## 7. App-Architektur (Flutter)
+
+```
+lib/
+  main.dart, app.dart          Einstieg, Theme, Bildschirmwechsel
+  theme/                       Design-Tokens aus dem Prototyp (hell/dunkel), Schriften
+  core/crypto/                 VaultCrypto-Schnittstelle + Dart-Implementierung, SecretBytes
+  core/vault/                  Header-Format, Einrichten/Entsperren, Notfall-Wörter
+  core/security/               LockController (Sperren bei App-Wechsel/Stick ab)
+  core/storage/                StickMonitor (Plattform-Schnittstelle + Simulation)
+  features/connect|unlock|vault  Bildschirme
+test/                          Unit- und Widget-Tests
+```
+
+- Die Zustandsverwaltung ist bewusst schlicht (`ChangeNotifier`, ohne Zusatzpaket), damit es
+  wenig Abhängigkeiten gibt. Jede Abhängigkeit ist Angriffsfläche.
+- Abhängigkeiten im Grundgerüst: nur `cryptography`. Neue Pakete nur nach Prüfung
+  (Maintainer, Berechtigungen, keine Netzwerkzugriffe).
+
+---
+
+## 8. Roadmap
+
+| Meilenstein | Inhalt | Ergebnis |
+|---|---|---|
+| **M0 Grundgerüst** ✅ | Flutter-Projekt, Theme, Header-Format, Krypto-Schnittstelle, Tests, `FLAG_SECURE` | dieser Stand |
+| **M1 Spike** | Auf echtem Android-Gerät: Stick erkennen, lesen/schreiben (SAF), formatieren (libaums), Argon2id-Benchmark, Rust-Kern mit ML-KEM/ML-DSA | Go/No-go der Technik |
+| **M2 Tresor-Kern** | Objekte, Index, Passwortwechsel, Notfall-Wörter, Backup-Sync, Rust-Kern produktiv | lauffähiger Tresor |
+| **M3 Android-App** | Alle Prototyp-Bildschirme, Scanner + OCR, 2FA, Autofill | interne Beta |
+| **M4 Härtung** | Externes Sicherheits-Review, Fuzzing des Formats, Reproducible Builds | Release Android |
+| **M5** | Desktop, danach iOS | |
+
+## 9. Offene Fragen
+
+1. Deutsche Notfall-Wortliste erstellen oder Englisch (BIP-39) belassen?
+2. Argon2id-Parameter auf schwachen Handys: Mindestwert 256 MiB ok, oder 128 MiB erlauben?
+3. Lizenz des Projekts (Open Source würde ein externes Review stark erleichtern).
