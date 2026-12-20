@@ -81,6 +81,15 @@ final class VaultContents extends ChangeNotifier {
     return done.future;
   }
 
+  /// Nach einem Abgleich: Stand des anderen Sticks übernehmen, nachdem er
+  /// bereits auf den eigenen Stick geschrieben wurde.
+  void adoptSynced(int version, List<VaultEntry> entries) {
+    if (_closed) return;
+    _entries = [...entries];
+    _version = version;
+    notifyListeners();
+  }
+
   /// Beim Sperren: alle Referenzen auf Klartexte fallen lassen.
   void close() {
     _closed = true;

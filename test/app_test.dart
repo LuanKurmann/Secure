@@ -232,4 +232,69 @@ void main() {
     await tester.pump(const Duration(seconds: 31));
     expect(clipboard, '');
   });
+
+  testWidgets('Passwort vergessen: Notfall-Wörter → neues Passwort → offen', (tester) async {
+    final e = _env();
+    addTearDown(e.services.dispose);
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    const stick = StickInfo(id: 'r', label: 'Mein Stick');
+    final created = (await tester.runAsync(
+      () => e.services.keys.create(password: 'vergessen', kdf: KdfParams.insecureTestOnly),
+    ))!;
+    e.storage.preload(stick.id, {VaultRepository.headerPath: created.header.serialize()});
+
+    await tester.pumpWidget(MintaApp(services: e.services));
+    await tester.runAsync(() async {
+      e.monitor.insert(stick);
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('Tresor entsperren'), findsOneWidget);
+
+    await tester.tap(find.text('Passwort vergessen? Notfall-Wörter verwenden'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mit Notfall-Wörtern öffnen'), findsOneWidget);
+
+    // Tippfehler wird markiert, Vorschlag ergänzt das Wort.
+    final words = created.recovery.words;
+    await tester.enterText(find.byType(TextField), 'xyzq ');
+    await tester.pump();
+    expect(find.textContaining('Unbekannt: Wort 1'), findsOneWidget);
+
+    final partial = words.first.substring(0, 3);
+    await tester.enterText(find.byType(TextField), partial);
+    await tester.pump();
+    expect(find.widgetWithText(ActionChip, words.first), findsOneWidget);
+    await tester.tap(find.widgetWithText(ActionChip, words.first));
+    await tester.pump();
+
+    await tester.enterText(find.byType(TextField), '${words.first} ${words.skip(1).join(' ')}');
+    await tester.pump();
+    expect(find.text('24 / 24 Wörter'), findsOneWidget);
+    await tester.ensureVisible(find.text('Tresor öffnen'));
+    await _tapAndWait(tester, 'Tresor öffnen', ms: 300);
+    await _waitFor(tester, find.text('Neues Master-Passwort'));
+
+    const pw = 'Neues Mint Passwort 2026!';
+    final fields = find.byType(TextField);
+    await tester.enterText(fields.at(0), pw);
+    await tester.enterText(fields.at(1), pw);
+    await tester.pump();
+    await tester.ensureVisible(find.text('Speichern und öffnen'));
+    await _tapAndWait(tester, 'Speichern und öffnen', ms: 500);
+    await _waitFor(tester, find.text('Passwörter'));
+
+    // Altes Passwort gilt nicht mehr, neues schon.
+    final header = await e.services.repository.readHeader(stick);
+    await tester.runAsync(() async {
+      await expectLater(
+        e.services.keys.unlockWithPassword(header, 'vergessen'),
+        throwsA(isA<WrongCredentials>()),
+      );
+      await e.services.keys.unlockWithPassword(header, pw);
+    });
+  });
 }

@@ -8,6 +8,7 @@ import '../../core/crypto/vault_crypto.dart';
 import '../../core/vault/vault.dart';
 import '../../core/vault/vault_contents.dart';
 import '../../theme/minta_colors.dart';
+import 'recovery_panel.dart';
 
 enum _Step { read, derive, open }
 
@@ -26,6 +27,7 @@ class _UnlockScreenState extends State<UnlockScreen> with SingleTickerProviderSt
   bool _busy = false;
   _Step? _step;
   String? _error;
+  bool _recovery = false;
 
   @override
   void dispose() {
@@ -100,6 +102,7 @@ class _UnlockScreenState extends State<UnlockScreen> with SingleTickerProviderSt
     final reason = switch (lock.lastReason) {
       LockReason.appLeft => 'Gesperrt, weil du die App verlassen hast.',
       LockReason.manual => 'Tresor gesperrt.',
+      LockReason.syncTimeout => 'Abgleich-Zeit abgelaufen – gesperrt.',
       _ => null,
     };
 
@@ -110,48 +113,78 @@ class _UnlockScreenState extends State<UnlockScreen> with SingleTickerProviderSt
           children: [
             _StickBadge(label: lock.stick?.label ?? 'Stick'),
             const SizedBox(height: 48),
-            Text('Tresor entsperren', style: text.headlineMedium),
-            const SizedBox(height: 8),
-            Text(reason ?? 'Gib dein Master-Passwort ein.', style: text.bodyMedium),
-            const SizedBox(height: 28),
-            AnimatedBuilder(
-              animation: _shake,
-              builder: (context, child) => Transform.translate(
-                offset: Offset(math.sin(_shake.value * math.pi * 6) * 10 * (1 - _shake.value), 0),
-                child: child,
-              ),
-              child: TextField(
-                controller: _password,
-                enabled: !_busy,
-                obscureText: _obscure,
-                autocorrect: false,
-                enableSuggestions: false,
-                enableIMEPersonalizedLearning: false,
-                keyboardType: TextInputType.visiblePassword,
-                autofillHints: const <String>[],
-                textInputAction: TextInputAction.go,
-                onSubmitted: (_) => _unlock(),
-                decoration: InputDecoration(
-                  hintText: 'Master-Passwort',
-                  errorText: _error,
-                  prefixIcon: const Icon(Icons.key_rounded),
-                  suffixIcon: IconButton(
-                    tooltip: _obscure ? 'Anzeigen' : 'Verbergen',
-                    icon: Icon(_obscure ? Icons.visibility_rounded : Icons.visibility_off_rounded),
-                    onPressed: () => setState(() => _obscure = !_obscure),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            FilledButton(onPressed: _busy ? null : _unlock, child: const Text('Entsperren')),
-            const SizedBox(height: 28),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeOutCubic,
-              child: _step == null
-                  ? const SizedBox(width: double.infinity)
-                  : _Steps(current: _step!),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 320),
+              child: _recovery
+                  ? RecoveryPanel(
+                      key: const ValueKey('recovery'),
+                      onCancel: () => setState(() => _recovery = false),
+                    )
+                  : Column(
+                      key: const ValueKey('password'),
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text('Tresor entsperren', style: text.headlineMedium),
+                        const SizedBox(height: 8),
+                        Text(reason ?? 'Gib dein Master-Passwort ein.', style: text.bodyMedium),
+                        const SizedBox(height: 28),
+                        AnimatedBuilder(
+                          animation: _shake,
+                          builder: (context, child) => Transform.translate(
+                            offset: Offset(
+                              math.sin(_shake.value * math.pi * 6) * 10 * (1 - _shake.value),
+                              0,
+                            ),
+                            child: child,
+                          ),
+                          child: TextField(
+                            controller: _password,
+                            enabled: !_busy,
+                            obscureText: _obscure,
+                            autocorrect: false,
+                            enableSuggestions: false,
+                            enableIMEPersonalizedLearning: false,
+                            keyboardType: TextInputType.visiblePassword,
+                            autofillHints: const <String>[],
+                            textInputAction: TextInputAction.go,
+                            onSubmitted: (_) => _unlock(),
+                            decoration: InputDecoration(
+                              hintText: 'Master-Passwort',
+                              errorText: _error,
+                              prefixIcon: const Icon(Icons.key_rounded),
+                              suffixIcon: IconButton(
+                                tooltip: _obscure ? 'Anzeigen' : 'Verbergen',
+                                icon: Icon(
+                                  _obscure
+                                      ? Icons.visibility_rounded
+                                      : Icons.visibility_off_rounded,
+                                ),
+                                onPressed: () => setState(() => _obscure = !_obscure),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        FilledButton(
+                          onPressed: _busy ? null : _unlock,
+                          child: const Text('Entsperren'),
+                        ),
+                        const SizedBox(height: 28),
+                        AnimatedSize(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeOutCubic,
+                          child: _step == null
+                              ? const SizedBox(width: double.infinity)
+                              : _Steps(current: _step!),
+                        ),
+                        Center(
+                          child: TextButton(
+                            onPressed: _busy ? null : () => setState(() => _recovery = true),
+                            child: const Text('Passwort vergessen? Notfall-Wörter verwenden'),
+                          ),
+                        ),
+                      ],
+                    ),
             ),
             const SizedBox(height: 12),
             Row(

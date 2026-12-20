@@ -6,8 +6,9 @@ offline: keine Cloud, keine INTERNET-Berechtigung und nichts Gespeichertes auf d
 - **Plattformen:** zuerst Android, danach Desktop, später iOS (Flutter)
 - **Krypto:** Argon2id → XChaCha20-Poly1305, 24 Notfall-Wörter (BIP-39); Details und Grenzen in
   [`docs/ARCHITEKTUR.md`](docs/ARCHITEKTUR.md)
-- **Stand:** 0.3.0, Test-Build für Android. Echter Stick, Einrichtung, Entsperren (Argon2id,
+- **Stand:** 0.4.0, Test-Build für Android. Echter Stick, Einrichtung, Entsperren (Argon2id,
   256 MiB) und Passwörter und Notizen mit Generator, Suche und geschützter Zwischenablage.
+  Sicherheitsnetz: Entsperren mit den Notfall-Wörtern, Passwort ändern, Backup-Stick abgleichen.
   Formatieren, Karten, 2FA und Dokumente fehlen noch.
 
 ## Entwickeln

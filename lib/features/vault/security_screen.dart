@@ -1,0 +1,234 @@
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app.dart';
+import '../../core/vault/vault.dart';
+import '../../theme/minta_colors.dart';
+import '../../widgets/new_password_form.dart';
+import 'widgets.dart';
+
+/// Sicherheit: Backup-Stick, Master-Passwort, Technik.
+class SecurityScreen extends StatelessWidget {
+  const SecurityScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = MintaColors.of(context);
+    final text = Theme.of(context).textTheme;
+    final services = MintaScope.of(context);
+    final lock = services.lock;
+    final kdf = services.kdf;
+    final contents = lock.contents;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Sicherheit')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+        children: [
+          _Section(
+            icon: Icons.sync_rounded,
+            title: 'Backup-Stick',
+            body:
+                'Gleicht diesen Tresor mit einem zweiten Stick ab. Ein leerer Stick wird zur '
+                'Kopie. Du hast 60 Sekunden für jeden Stick-Wechsel.',
+            child: FilledButton.icon(
+              onPressed: lock.startSync,
+              icon: const Icon(Icons.sync_rounded),
+              label: const Text('Jetzt abgleichen'),
+            ),
+          ),
+          const SizedBox(height: 12),
+          _Section(
+            icon: Icons.key_rounded,
+            title: 'Master-Passwort',
+            body:
+                'Neues Passwort festlegen. Die Einträge bleiben, wie sie sind; die 24 '
+                'Notfall-Wörter gelten weiter.',
+            child: OutlinedButton(
+              onPressed: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute(builder: (_) => const ChangePasswordScreen()),
+              ),
+              child: const Text('Passwort ändern'),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Text('Technik', style: text.titleMedium),
+          const SizedBox(height: 8),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: c.surface,
+              border: Border.all(color: c.border),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: DefaultTextStyle.merge(
+              style: const TextStyle(fontFamily: 'JetBrainsMono', fontSize: 12.5, height: 1.7),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Schlüssel   Argon2id · ${kdf.memoryKiB ~/ 1024} MiB · t=${kdf.iterations}'),
+                  const Text('Daten       XChaCha20-Poly1305'),
+                  const Text('Notfall     24 Wörter (BIP-39, 256 Bit)'),
+                  if (lock.lastKdfDuration case final d?)
+                    Text('Entsperren  ${(d.inMilliseconds / 1000).toStringAsFixed(1)} s'),
+                  if (contents != null)
+                    Text(
+                      'Index       Version ${contents.version} · '
+                      '${contents.entries.length} Einträge',
+                    ),
+                  const Text('Netzwerk    keine Berechtigung'),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section({
+    required this.icon,
+    required this.title,
+    required this.body,
+    required this.child,
+  });
+
+  final IconData icon;
+  final String title;
+  final String body;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = MintaColors.of(context);
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: c.surface,
+        border: Border.all(color: c.border),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: c.mintTint,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: c.accentText, size: 22),
+              ),
+              const SizedBox(width: 12),
+              Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(body, style: TextStyle(color: c.textSecondary, height: 1.45)),
+          const SizedBox(height: 14),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+/// Master-Passwort ändern (aktuelles Passwort zur Bestätigung).
+class ChangePasswordScreen extends StatefulWidget {
+  const ChangePasswordScreen({super.key});
+
+  @override
+  State<ChangePasswordScreen> createState() => _ChangePasswordScreenState();
+}
+
+class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
+  final _current = TextEditingController();
+  bool _busy = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _current
+      ..clear()
+      ..dispose();
+    super.dispose();
+  }
+
+  Future<void> _change(String newPassword) async {
+    final services = MintaScope.of(context);
+    final lock = services.lock;
+    final stick = lock.stick;
+    final vault = lock.vault;
+    if (stick == null || vault == null) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final header = await services.repository.readHeader(stick);
+      // Aktuelles Passwort prüfen (eigener, kurzlebiger Schlüssel).
+      final check = await services.keys.unlockWithPassword(header, _current.text);
+      check.lock();
+      final next = await services.keys.changePassword(header, vault, newPassword);
+      await services.repository.writeHeader(stick, next);
+      // Gegenprobe ohne weitere Argon2id-Runde: Bytes vergleichen.
+      final back = await services.repository.readHeader(stick);
+      if (!listEquals(back.serialize(), next.serialize())) {
+        throw StateError('Gegenprobe fehlgeschlagen – bitte erneut versuchen.');
+      }
+      if (!mounted) return;
+      showToast(context, 'Passwort geändert. Backup-Stick abgleichen nicht vergessen.');
+      Navigator.pop(context);
+    } on WrongCredentials {
+      if (mounted) setState(() => _error = 'Aktuelles Passwort stimmt nicht.');
+    } on Object catch (e) {
+      if (mounted) setState(() => _error = 'Ändern fehlgeschlagen: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = MintaColors.of(context);
+    return Scaffold(
+      appBar: AppBar(title: const Text('Passwort ändern')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        children: [
+          NewPasswordForm(
+            busy: _busy,
+            submitLabel: 'Passwort ändern',
+            onSubmit: _change,
+            leading: [
+              TextField(
+                controller: _current,
+                obscureText: true,
+                autocorrect: false,
+                enableSuggestions: false,
+                enableIMEPersonalizedLearning: false,
+                keyboardType: TextInputType.visiblePassword,
+                decoration: InputDecoration(
+                  hintText: 'Aktuelles Passwort',
+                  errorText: _error,
+                  prefixIcon: const Icon(Icons.lock_outline_rounded),
+                ),
+              ),
+              const SizedBox(height: 20),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Auf dem Backup-Stick gilt das alte Passwort, bis du ihn abgleichst.',
+            style: TextStyle(color: c.textMuted, fontSize: 13),
+          ),
+        ],
+      ),
+    );
+  }
+}

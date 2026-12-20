@@ -84,6 +84,50 @@ final class VaultKeys {
     return _unwrap(header, slot, kek);
   }
 
+  /// Neues Master-Passwort: Der Tresor-Schlüssel bleibt gleich, nur der
+  /// Passwort-Slot wird mit neuem Salt neu verpackt. Einträge müssen nicht
+  /// neu verschlüsselt werden; der Notfall-Slot bleibt unverändert.
+  Future<VaultHeader> changePassword(
+    VaultHeader header,
+    UnlockedVault vault,
+    String newPassword, {
+    KdfParams? kdf,
+  }) async {
+    if (!_bytesEqual(header.vaultId, vault.vaultId)) {
+      throw ArgumentError('Kopf und Tresor passen nicht zusammen.');
+    }
+    final params = kdf ?? header.kdf;
+    final salt = crypto.randomBytes(_saltLength);
+    final kek = await _passwordKek(newPassword, salt, params);
+    try {
+      final slot = KeySlot(
+        kind: SlotKind.password,
+        salt: salt,
+        wrappedKey: await crypto.seal(
+          kek,
+          vault._vmk.unsafeBytes,
+          aad: _slotAad(SlotKind.password, header.vaultId),
+        ),
+      );
+      return VaultHeader(
+        vaultId: header.vaultId,
+        kdf: params,
+        slots: [slot, ...header.slots.where((s) => s.kind != SlotKind.password)],
+      );
+    } finally {
+      kek.wipe();
+    }
+  }
+
+  static bool _bytesEqual(List<int> a, List<int> b) {
+    if (a.length != b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) {
+      diff |= a[i] ^ b[i];
+    }
+    return diff == 0;
+  }
+
   Future<UnlockedVault> _unwrap(VaultHeader header, KeySlot slot, SecretBytes kek) async {
     try {
       final vmk = await crypto.open(kek, slot.wrappedKey, aad: _slotAad(slot.kind, header.vaultId));

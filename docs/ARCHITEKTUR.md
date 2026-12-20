@@ -131,6 +131,18 @@ zurückgespielt werden. Umgesetzt in `lib/core/vault/vault.dart`.
   ist offen, der Prototyp zeigt deutsche Wörter.
 - Die Wörter werden nur einmal angezeigt (Screenshots gesperrt, unscharf bis zum Aufdecken) und
   danach mit drei Stichproben geprüft. Es gibt keinen Druck, keinen Export und keine Kopie.
+- **Passwort vergessen:** Die Wörter öffnen den Notfall-Slot. Danach muss sofort ein neues
+  Master-Passwort gesetzt werden: Der Tresor-Schlüssel (VMK) wird mit neuem Salz neu verpackt,
+  der Notfall-Slot bleibt unverändert. Die Eingabe prüft jedes Wort gegen die Liste und schlägt
+  Wörter vor; die Tastatur lernt nichts (kein Autokorrektur-, kein Personalisierungs-Speicher).
+
+### 4.5a Passwort ändern
+
+- Nur der Passwort-Slot im Kopf ändert sich (neues Salz, neu verpackte VMK). Daten, DEKs und
+  Notfall-Wörter bleiben gleich; es wird nichts umverschlüsselt.
+- Ablauf: altes Passwort prüfen → neuen Kopf schreiben (tmp → fsync → umbenennen) → Kopf
+  zurücklesen und Byte für Byte vergleichen. Kostet zwei Argon2id-Runden.
+- Auf dem Backup-Stick gilt das alte Passwort, bis er abgeglichen wird.
 
 ### 4.5 Krypto-Kern: Dart jetzt, Rust als Ziel
 
@@ -169,6 +181,22 @@ Die UI spricht nur mit `VaultCrypto`. Der Wechsel auf Rust ändert keine UI-Zeil
   erst, wenn sie auf dem Stick steht; schlägt das Schreiben fehl, bleibt die App beim alten Stand.
 - **Grenze:** Wer eine ältere `index.bin` zurückkopiert, setzt den Tresor auf einen alten Stand
   zurück. Erkennbar wird das erst mit einem zweiten Ort, dem Backup-Stick.
+
+### 5.1 Backup-Stick (Sync-Modus)
+
+- Start aus „Sicherheit → Jetzt abgleichen“ bei offenem Tresor. Der Schlüssel bleibt im
+  Speicher, während der Haupt-Stick abgezogen ist. Jeder Stick-Wechsel hat **60 Sekunden**;
+  läuft die Zeit ab, sperrt die App. Während der Android-Freigabe pausiert die Sperre beim
+  Verlassen der App.
+- Ablauf: Haupt-Stick ab → Backup-Stick an → prüfen:
+  - leer oder kaputter Index → Kopf + Index des Haupt-Sticks werden geschrieben und gegengelesen;
+  - anderer Tresor (fremde `vaultId`) → Abbruch, nichts wird überschrieben;
+  - gleicher Tresor, älter oder gleich → wird überschrieben;
+  - gleicher Tresor, **neuer** → Nachfrage. „Neueren Stand übernehmen“: Haupt-Stick wieder
+    anstecken, sein Index wird ersetzt. „Diesen Stand behalten“: der Backup-Stick wird überschrieben.
+- Der Kopf wird 1:1 kopiert, also gelten auf beiden Sticks dasselbe Passwort und dieselben Wörter.
+- **Grenze:** Auf beiden Sticks getrennt gemachte Änderungen werden nicht zusammengeführt; die
+  höhere Version gewinnt bzw. der Mensch entscheidet. Zusammenführen pro Eintrag ist offen.
 
 **Später (v2, optional):** Rohzugriff auf den Stick ohne Dateisystem über libaums. Dann sieht
 der Stick überall wie reines Rauschen aus. Das funktioniert aber nicht mehr mit iOS und dem

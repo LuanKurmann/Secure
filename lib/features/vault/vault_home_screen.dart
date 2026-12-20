@@ -4,6 +4,7 @@ import '../../app.dart';
 import '../../core/vault/entry.dart';
 import '../../theme/minta_colors.dart';
 import 'entry_list_screen.dart';
+import 'security_screen.dart';
 import 'widgets.dart';
 
 class _Category {
@@ -69,6 +70,15 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> {
                       children: [
                         Text('Tresor', style: text.headlineMedium),
                         const Spacer(),
+                        IconButton(
+                          tooltip: 'Sicherheit',
+                          onPressed: () => Navigator.push<void>(
+                            context,
+                            MaterialPageRoute(builder: (_) => const SecurityScreen()),
+                          ),
+                          icon: const Icon(Icons.shield_outlined),
+                        ),
+                        const SizedBox(width: 4),
                         IconButton.filledTonal(
                           tooltip: 'Sperren',
                           onPressed: lock.lock,

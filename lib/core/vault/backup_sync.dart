@@ -1,0 +1,255 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../storage/stick_monitor.dart';
+import '../storage/stick_storage.dart';
+import 'entry.dart';
+import 'vault.dart';
+import 'vault_contents.dart';
+import 'vault_header.dart';
+import 'vault_index.dart';
+import 'vault_repository.dart';
+
+enum SyncStep {
+  /// Den offenen Stick abziehen.
+  removeOrigin,
+
+  /// Zweiten Stick anstecken.
+  insertOther,
+
+  /// Android braucht für den zweiten Stick eine Freigabe.
+  otherNeedsAccess,
+
+  /// Der zweite Stick ist neuer – welcher Stand gilt?
+  confirmDirection,
+
+  /// Neueren Stand auch auf den ersten Stick bringen: ihn wieder anstecken.
+  reinsertOrigin,
+
+  /// Liest oder schreibt gerade.
+  working,
+
+  /// Fertig. Ersten Stick wieder anstecken, um weiterzuarbeiten.
+  done,
+
+  /// Abgebrochen mit Fehler.
+  failed,
+}
+
+/// Abgleich mit dem Backup-Stick (Sync-Modus, 60-Sekunden-Fenster).
+///
+/// Regel: Der neuere Stand (höhere Index-Version) gewinnt; ist der andere
+/// Stick neuer, entscheidet der Mensch. Getrennt auf beiden Sticks gemachte
+/// Änderungen werden noch nicht zusammengeführt (siehe ARCHITEKTUR.md).
+final class BackupSync extends ChangeNotifier {
+  BackupSync({
+    required this.origin,
+    required this._originHeader,
+    required this._vault,
+    required this._contents,
+    required this._repo,
+    required this.onTimeout,
+    required this.onExternalActivity,
+    this.window = const Duration(seconds: 60),
+  }) {
+    _restartWindow();
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+  }
+
+  final StickInfo origin;
+  final Uint8List _originHeader;
+  final UnlockedVault _vault;
+  final VaultContents _contents;
+  final VaultRepository _repo;
+  final Duration window;
+
+  /// Zeit abgelaufen → sperren.
+  final VoidCallback onTimeout;
+
+  /// Für den Android-Auswahldialog: App verlässt kurz den Vordergrund.
+  final void Function(bool active) onExternalActivity;
+
+  SyncStep step = SyncStep.removeOrigin;
+  StickInfo? other;
+  String? message;
+  int? ourVersion;
+  int? theirVersion;
+  int? theirCount;
+
+  late DateTime _deadline;
+  late final Timer _ticker;
+  List<VaultEntry>? _theirEntries;
+  bool _closed = false;
+
+  Duration get remaining {
+    final d = _deadline.difference(DateTime.now());
+    return d.isNegative ? Duration.zero : d;
+  }
+
+  void _restartWindow() => _deadline = DateTime.now().add(window);
+
+  void _tick() {
+    if (_closed) return;
+    final waiting = switch (step) {
+      SyncStep.working || SyncStep.otherNeedsAccess || SyncStep.confirmDirection => false,
+      _ => true,
+    };
+    if (waiting && remaining == Duration.zero) {
+      onTimeout();
+      return;
+    }
+    notifyListeners();
+  }
+
+  void _go(SyncStep next, {String? msg}) {
+    if (_closed) return;
+    step = next;
+    message = msg;
+    notifyListeners();
+  }
+
+  /// Vom LockController bei jeder Stick-Änderung aufgerufen.
+  void onStick(StickInfo? stick) {
+    switch (step) {
+      case SyncStep.removeOrigin:
+        if (stick == null) {
+          _restartWindow();
+          _go(SyncStep.insertOther);
+        }
+      case SyncStep.insertOther:
+        if (stick == null) return;
+        if (stick == origin) {
+          _go(SyncStep.removeOrigin, msg: 'Das ist derselbe Stick. Bitte den zweiten anstecken.');
+          return;
+        }
+        other = stick;
+        _checkOther();
+      case SyncStep.reinsertOrigin:
+        if (stick == origin) _writeBackToOrigin();
+      case SyncStep.done:
+      case SyncStep.failed:
+        notifyListeners();
+      case SyncStep.otherNeedsAccess:
+      case SyncStep.confirmDirection:
+      case SyncStep.working:
+        if (stick == null) {
+          _restartWindow();
+          _go(SyncStep.insertOther, msg: 'Stick wurde abgezogen. Bitte erneut anstecken.');
+        }
+    }
+  }
+
+  Future<void> _checkOther() async {
+    final o = other!;
+    _go(SyncStep.working, msg: 'Zweiten Stick prüfen …');
+    try {
+      if (!await _repo.storage.hasAccess(o)) {
+        _go(SyncStep.otherNeedsAccess);
+        return;
+      }
+      final headerBytes = await _repo.storage.read(o, VaultRepository.headerPath);
+      if (headerBytes != null) {
+        final header = VaultHeader.parse(headerBytes);
+        if (!listEquals(header.vaultId, _vault.vaultId)) {
+          _go(
+            SyncStep.failed,
+            msg: 'Auf diesem Stick liegt ein anderer Minta-Tresor. Er wird nicht überschrieben.',
+          );
+          return;
+        }
+      }
+      ourVersion = _contents.version;
+      theirVersion = null;
+      final indexBytes = await _repo.readIndex(o);
+      if (indexBytes != null) {
+        try {
+          final theirs = await VaultIndexCodec.decode(_vault, indexBytes);
+          theirVersion = theirs.version;
+          theirCount = theirs.entries.length;
+          _theirEntries = theirs.entries;
+        } on Object {
+          // Beschädigt → wird mit dem guten Stand überschrieben.
+          theirVersion = null;
+        }
+      }
+      if (theirVersion != null && theirVersion! > ourVersion!) {
+        _go(SyncStep.confirmDirection);
+      } else {
+        await _writeOursToOther();
+      }
+    } on Object catch (e) {
+      _go(SyncStep.failed, msg: 'Zweiter Stick konnte nicht gelesen werden: $e');
+    }
+  }
+
+  /// Freigabe für den zweiten Stick (Android-Dialog).
+  Future<AccessResult> requestOtherAccess() async {
+    final o = other;
+    if (o == null) return AccessResult.cancelled;
+    onExternalActivity(true);
+    try {
+      final r = await _repo.storage.requestAccess(o);
+      if (r == AccessResult.granted) await _checkOther();
+      return r;
+    } finally {
+      onExternalActivity(false);
+    }
+  }
+
+  /// Entscheidung bei neuerem zweiten Stick.
+  Future<void> chooseTheirs(bool useTheirs) async {
+    if (step != SyncStep.confirmDirection) return;
+    if (useTheirs) {
+      _restartWindow();
+      _go(SyncStep.reinsertOrigin);
+    } else {
+      await _writeOursToOther();
+    }
+  }
+
+  Future<void> _writeOursToOther() async {
+    final o = other!;
+    _go(SyncStep.working, msg: 'Wird auf den zweiten Stick geschrieben …');
+    try {
+      final version = _contents.version;
+      await _repo.storage.write(o, VaultRepository.headerPath, _originHeader);
+      final bytes = await VaultIndexCodec.encode(_vault, version, _contents.entries);
+      await _repo.writeIndex(o, bytes);
+      // Gegenprobe
+      final back = await VaultIndexCodec.decode(_vault, (await _repo.readIndex(o))!);
+      if (back.version != version) throw StateError('Gegenprobe fehlgeschlagen');
+      _finish('Backup-Stick ist aktuell (Version $version, ${back.entries.length} Einträge).');
+    } on Object catch (e) {
+      _go(SyncStep.failed, msg: 'Schreiben fehlgeschlagen: $e');
+    }
+  }
+
+  Future<void> _writeBackToOrigin() async {
+    _go(SyncStep.working, msg: 'Neueren Stand auf den ersten Stick schreiben …');
+    try {
+      final version = theirVersion!;
+      final entries = _theirEntries!;
+      final bytes = await VaultIndexCodec.encode(_vault, version, entries);
+      await _repo.writeIndex(origin, bytes);
+      _contents.adoptSynced(version, entries);
+      _finish('Beide Sticks sind aktuell (Version $version, ${entries.length} Einträge).');
+    } on Object catch (e) {
+      _go(SyncStep.failed, msg: 'Schreiben fehlgeschlagen: $e');
+    }
+  }
+
+  void _finish(String msg) {
+    _theirEntries = null;
+    _restartWindow();
+    _go(SyncStep.done, msg: msg);
+  }
+
+  @override
+  void dispose() {
+    _closed = true;
+    _ticker.cancel();
+    _theirEntries = null;
+    super.dispose();
+  }
+}

@@ -9,6 +9,7 @@ import 'core/vault/vault.dart';
 import 'core/vault/vault_repository.dart';
 import 'features/connect/connect_screen.dart';
 import 'features/setup/setup_screen.dart';
+import 'features/sync/sync_screen.dart';
 import 'features/unlock/unlock_screen.dart';
 import 'features/vault/vault_shell.dart';
 import 'theme/minta_theme.dart';
@@ -93,6 +94,7 @@ class _Root extends StatelessWidget {
           VaultLockState.needsSetup => SetupScreen(key: ValueKey('setup-${lock.stick?.id}')),
           VaultLockState.locked => UnlockScreen(key: ValueKey('unlock-${lock.stick?.id}')),
           VaultLockState.unlocked => const VaultShell(key: ValueKey('vault')),
+          VaultLockState.syncing => const SyncScreen(key: ValueKey('sync')),
         };
         return AnimatedSwitcher(
           duration: const Duration(milliseconds: 420),
