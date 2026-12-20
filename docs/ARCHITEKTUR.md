@@ -173,10 +173,16 @@ Desktop-Dateisystem.
 ## 6. Plattform-Integration
 
 ### Android (Priorität 1)
-- **Stick-Erkennung:** `UsbManager.ACTION_USB_DEVICE_ATTACHED/DETACHED` und `StorageManager`-Volumes.
-  Beim Abziehen wird sofort `LockController.lock()` aufgerufen.
-- **Zugriff:** Lesen und Schreiben über das Storage Access Framework. Der Zugriff auf den Ordner
-  wird einmal pro Stick erteilt (`OPEN_DOCUMENT_TREE`). **Formatieren** geht über SAF nicht.
+- **Stick-Erkennung** (`StickPlugin.kt`): Gemeldet werden nur eingehängte, entfernbare Volumes,
+  und nur dann, wenn ein USB-Massenspeicher angeschlossen ist. SD-Karten zählen so nicht als
+  Stick. `USB_DEVICE_DETACHED` meldet „abgezogen“ sofort, noch bevor Android das Volume aushängt,
+  und `LockController.lock()` sperrt.
+- **Zugriff:** Lesen und Schreiben laufen über das Storage Access Framework. Der Zugriff wird einmal
+  pro Stick erteilt (`OPEN_DOCUMENT_TREE`), und zwar nur für die oberste Ebene des Sticks.
+  Android merkt sich diese Freigabe (persistierte URI-Berechtigung). Das ist das Einzige, was auf
+  dem Handy bleibt: die Volume-ID des Sticks, keine Inhalte und keine Schlüssel. Geschrieben wird
+  über `name.tmp` → fsync → umbenennen. Nach dem Schreiben des Tresor-Kopfs wird zur Gegenprobe
+  zurückgelesen. **Formatieren** geht über SAF nicht.
   Dafür ist libaums (USB-Mass-Storage im Userspace, kein Root nötig) vorgesehen → **Spike**.
 - **Schutz:** `FLAG_SECURE` (bereits im Grundgerüst), Tastatur ohne Lernen
   (`enableIMEPersonalizedLearning: false`), Zwischenablage mit `EXTRA_IS_SENSITIVE` (Android 13+).
@@ -224,7 +230,7 @@ test/                          Unit- und Widget-Tests
 | Meilenstein | Inhalt | Ergebnis |
 |---|---|---|
 | **M0 Grundgerüst** ✅ | Flutter-Projekt, Theme, Header-Format, Krypto-Schnittstelle, Tests, `FLAG_SECURE` | dieser Stand |
-| **M1 Spike** | Auf echtem Android-Gerät: Stick erkennen, lesen/schreiben (SAF), formatieren (libaums), Argon2id-Benchmark, Rust-Kern mit ML-KEM/ML-DSA | Go/No-go der Technik |
+| **M1 Spike** 🔄 | Auf echtem Android-Gerät: Stick erkennen, lesen/schreiben (SAF), formatieren (libaums), Argon2id-Benchmark, Rust-Kern mit ML-KEM/ML-DSA | Go/No-go der Technik |
 | **M2 Tresor-Kern** | Objekte, Index, Passwortwechsel, Notfall-Wörter, Backup-Sync, Rust-Kern produktiv | lauffähiger Tresor |
 | **M3 Android-App** | Alle Prototyp-Bildschirme, Scanner + OCR, 2FA, Autofill | interne Beta |
 | **M4 Härtung** | Externes Sicherheits-Review, Fuzzing des Formats, Reproducible Builds | Release Android |

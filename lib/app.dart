@@ -1,23 +1,38 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'core/crypto/vault_crypto.dart';
 import 'core/security/lock_controller.dart';
 import 'core/storage/stick_monitor.dart';
-import 'core/storage/vault_source.dart';
+import 'core/storage/stick_storage.dart';
 import 'core/vault/vault.dart';
+import 'core/vault/vault_repository.dart';
 import 'features/connect/connect_screen.dart';
+import 'features/setup/setup_screen.dart';
 import 'features/unlock/unlock_screen.dart';
 import 'features/vault/vault_home_screen.dart';
 import 'theme/minta_theme.dart';
 
 /// Alles, was die Bildschirme brauchen. Bewusst ohne DI-Paket.
 final class MintaServices {
-  MintaServices({required this.monitor, required this.source, required this.keys})
-    : lock = LockController(monitor);
+  MintaServices({
+    required this.monitor,
+    required StickStorage storage,
+    required this.keys,
+    this.kdf = KdfParams.mobile,
+    this.simulation,
+  }) : lock = LockController(monitor, VaultRepository(storage));
 
   final StickMonitor monitor;
-  final VaultSource source;
   final VaultKeys keys;
   final LockController lock;
+
+  /// Argon2id-Stärke für neue Tresore.
+  final KdfParams kdf;
+
+  /// Nur gesetzt, wenn der Stick simuliert wird (Debug/Tests).
+  final SimulatedStickStorage? simulation;
+
+  VaultRepository get repository => lock.repository;
 
   void dispose() {
     lock.dispose();
@@ -68,7 +83,10 @@ class _Root extends StatelessWidget {
       listenable: lock,
       builder: (context, _) {
         final child = switch (lock.state) {
-          VaultLockState.noStick => const ConnectScreen(key: ValueKey('connect')),
+          VaultLockState.noStick ||
+          VaultLockState.checking ||
+          VaultLockState.needsAccess => const ConnectScreen(key: ValueKey('connect')),
+          VaultLockState.needsSetup => SetupScreen(key: ValueKey('setup-${lock.stick?.id}')),
           VaultLockState.locked => UnlockScreen(key: ValueKey('unlock-${lock.stick?.id}')),
           VaultLockState.unlocked => const VaultHomeScreen(key: ValueKey('vault')),
         };

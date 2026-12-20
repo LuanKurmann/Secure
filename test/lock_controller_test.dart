@@ -4,42 +4,63 @@ import 'package:minta/core/crypto/dart_vault_crypto.dart';
 import 'package:minta/core/crypto/vault_crypto.dart';
 import 'package:minta/core/security/lock_controller.dart';
 import 'package:minta/core/storage/stick_monitor.dart';
+import 'package:minta/core/storage/stick_storage.dart';
 import 'package:minta/core/vault/vault.dart';
+import 'package:minta/core/vault/vault_repository.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final keys = VaultKeys(DartVaultCrypto());
-  const stick = StickInfo(id: 's', label: 'MINTA-VAULT', hasVault: true);
+  const stick = StickInfo(id: 's', label: 'MINTA-VAULT');
 
   late FakeStickMonitor monitor;
+  late SimulatedStickStorage storage;
   late LockController lock;
 
   setUp(() {
     monitor = FakeStickMonitor();
-    lock = LockController(monitor);
+    storage = SimulatedStickStorage();
+    lock = LockController(monitor, VaultRepository(storage));
   });
 
   tearDown(() => lock.dispose());
 
-  Future<UnlockedVault> openVault() async =>
-      (await keys.create(password: 'x', kdf: KdfParams.insecureTestOnly)).vault;
+  Future<void> settle() => Future<void>.delayed(Duration.zero);
 
-  test('Zustände: kein Stick → gesperrt → offen', () async {
+  Future<UnlockedVault> vaultOnStick() async {
+    final created = await keys.create(password: 'x', kdf: KdfParams.insecureTestOnly);
+    storage.preload(stick.id, {VaultRepository.headerPath: created.header.serialize()});
+    return created.vault;
+  }
+
+  test('neuer Stick: erst Freigabe, dann Einrichtung', () async {
     expect(lock.state, VaultLockState.noStick);
     monitor.insert(stick);
-    await Future<void>.delayed(Duration.zero);
+    await settle();
+    expect(lock.state, VaultLockState.needsAccess);
+
+    expect(await lock.requestAccess(), AccessResult.granted);
+    expect(lock.state, VaultLockState.needsSetup);
+  });
+
+  test('Stick mit Tresor: gesperrt → offen', () async {
+    final vault = await vaultOnStick();
+    monitor.insert(stick);
+    await settle();
     expect(lock.state, VaultLockState.locked);
-    lock.unlocked(await openVault());
+    lock.unlocked(vault, kdfDuration: const Duration(seconds: 2));
     expect(lock.state, VaultLockState.unlocked);
+    expect(lock.lastKdfDuration, const Duration(seconds: 2));
   });
 
   test('Stick ab → sofort gesperrt und Schlüssel gelöscht', () async {
+    final vault = await vaultOnStick();
     monitor.insert(stick);
-    final vault = await openVault();
+    await settle();
     lock.unlocked(vault);
 
     monitor.remove();
-    await Future<void>.delayed(Duration.zero);
+    await settle();
 
     expect(lock.state, VaultLockState.noStick);
     expect(vault.isLocked, isTrue);
@@ -47,8 +68,9 @@ void main() {
   });
 
   test('App verlassen → gesperrt', () async {
+    final vault = await vaultOnStick();
     monitor.insert(stick);
-    final vault = await openVault();
+    await settle();
     lock.unlocked(vault);
 
     lock.didChangeAppLifecycleState(AppLifecycleState.hidden);
@@ -59,7 +81,7 @@ void main() {
   });
 
   test('Entsperren ohne Stick wird verworfen', () async {
-    final vault = await openVault();
+    final vault = await vaultOnStick();
     lock.unlocked(vault);
     expect(lock.state, VaultLockState.noStick);
     expect(vault.isLocked, isTrue);

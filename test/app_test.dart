@@ -4,60 +4,140 @@ import 'package:minta/app.dart';
 import 'package:minta/core/crypto/dart_vault_crypto.dart';
 import 'package:minta/core/crypto/vault_crypto.dart';
 import 'package:minta/core/storage/stick_monitor.dart';
-import 'package:minta/core/storage/vault_source.dart';
+import 'package:minta/core/storage/stick_storage.dart';
 import 'package:minta/core/vault/vault.dart';
-import 'package:minta/core/vault/vault_header.dart';
+import 'package:minta/core/vault/vault_repository.dart';
 
-/// Wie die Simulation, aber mit Test-KDF (schnell).
-final class _TestSource implements VaultSource {
-  _TestSource(this.keys);
-  final VaultKeys keys;
-  VaultHeader? header;
+typedef _Env = ({MintaServices services, FakeStickMonitor monitor, SimulatedStickStorage storage});
 
-  @override
-  Future<VaultHeader> readHeader(StickInfo stick) async => header ??= (await keys.create(
-    password: 'minta-demo',
+_Env _env() {
+  final keys = VaultKeys(DartVaultCrypto());
+  final monitor = FakeStickMonitor();
+  final storage = SimulatedStickStorage();
+  final services = MintaServices(
+    monitor: monitor,
+    storage: storage,
+    keys: keys,
     kdf: KdfParams.insecureTestOnly,
-  )).header;
+    simulation: storage,
+  );
+  return (services: services, monitor: monitor, storage: storage);
+}
+
+/// Echte Krypto läuft asynchron außerhalb der Fake-Zeit des Tests.
+Future<void> _tapAndWait(WidgetTester tester, String label, {int ms = 600}) async {
+  await tester.runAsync(() async {
+    await tester.tap(find.text(label));
+    await Future<void>.delayed(Duration(milliseconds: ms));
+  });
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
+}
+
+/// Wartet (echte Zeit), bis [finder] etwas findet – max. 10 s.
+Future<void> _waitFor(WidgetTester tester, Finder finder) async {
+  for (var i = 0; i < 100; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+    if (finder.evaluate().isNotEmpty) {
+      await tester.pumpAndSettle();
+      return;
+    }
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+  }
+  expect(finder, findsOneWidget);
 }
 
 void main() {
-  testWidgets('Ablauf: Stick anstecken → entsperren → Stick ab', (tester) async {
-    final keys = VaultKeys(DartVaultCrypto());
-    final monitor = FakeStickMonitor();
-    final services = MintaServices(monitor: monitor, source: _TestSource(keys), keys: keys);
-    addTearDown(services.dispose);
+  testWidgets('Tresor-Stick: anstecken → entsperren → Stick ab', (tester) async {
+    final e = _env();
+    addTearDown(e.services.dispose);
 
-    await tester.pumpWidget(MintaApp(services: services));
+    await tester.pumpWidget(MintaApp(services: e.services));
     expect(find.text('USB-C-Stick anstecken'), findsOneWidget);
 
-    await tester.tap(find.text('Tresor-Stick simulieren'));
+    await _tapAndWait(tester, 'Tresor-Stick simulieren');
     await tester.pumpAndSettle();
     expect(find.text('Tresor entsperren'), findsOneWidget);
 
-    // Falsches Passwort.
     await tester.enterText(find.byType(TextField), 'falsch');
-    await tester.runAsync(() async {
-      await tester.tap(find.text('Entsperren'));
-      await Future<void>.delayed(const Duration(milliseconds: 500));
-    });
+    await _tapAndWait(tester, 'Entsperren');
     await tester.pumpAndSettle();
     expect(find.text('Passwort stimmt nicht.'), findsOneWidget);
 
-    // Richtiges Passwort.
-    await tester.enterText(find.byType(TextField), 'minta-demo');
-    await tester.runAsync(() async {
-      await tester.tap(find.text('Entsperren'));
-      await Future<void>.delayed(const Duration(milliseconds: 900));
-    });
+    await tester.enterText(find.byType(TextField), SimulatedStickStorage.demoPassword);
+    await _tapAndWait(tester, 'Entsperren', ms: 900);
     await tester.pumpAndSettle();
     expect(find.text('Passwörter'), findsOneWidget);
 
-    // Stick ab → zurück zum Warte-Bildschirm.
-    monitor.remove();
+    e.monitor.remove();
     // Kein pumpAndSettle: die Ringe auf dem Warte-Bildschirm pulsieren endlos.
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('USB-C-Stick anstecken'), findsOneWidget);
+  });
+
+  testWidgets('Neuer Stick: freigeben → einrichten → Wörter prüfen → offen', (tester) async {
+    final e = _env();
+    addTearDown(e.services.dispose);
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MintaApp(services: e.services));
+
+    await _tapAndWait(tester, 'Neuen Stick simulieren', ms: 100);
+    expect(find.text('Stick freigeben'), findsWidgets);
+
+    await _tapAndWait(tester, 'Stick auswählen', ms: 100);
+    await tester.pumpAndSettle();
+    expect(find.text('Neuen Tresor einrichten'), findsOneWidget);
+
+    await tester.tap(find.text('Einrichten'));
+    await tester.pumpAndSettle();
+
+    final fields = find.byType(TextField);
+    await tester.enterText(fields.at(0), 'kurz');
+    await tester.pump();
+    expect(find.textContaining('Zu kurz'), findsOneWidget);
+
+    const pw = 'Mint Tee am Morgen 2026!';
+    await tester.enterText(fields.at(0), pw);
+    await tester.enterText(fields.at(1), pw);
+    await tester.pump(); // Button wird erst nach dem nächsten Frame aktiv.
+    await _tapAndWait(tester, 'Weiter', ms: 100);
+    await _waitFor(tester, find.text('24 Notfall-Wörter'));
+
+    await tester.ensureVisible(find.text('Wörter anzeigen'));
+    await tester.tap(find.text('Wörter anzeigen'));
+    await tester.pump();
+
+    // Wörter vom Bildschirm „abschreiben“.
+    final words = <int, String>{};
+    final mono = find.byWidgetPredicate((w) => w is Text && w.style?.fontFamily == 'JetBrainsMono');
+    for (final (i, el) in mono.evaluate().indexed) {
+      words[i + 1] = (el.widget as Text).data!;
+    }
+    expect(words.length, 24);
+
+    await tester.ensureVisible(find.text('Alle 24 abgeschrieben'));
+    await tester.tap(find.text('Alle 24 abgeschrieben'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kurz prüfen'), findsOneWidget);
+
+    final hints = find.byType(TextField);
+    for (var i = 0; i < 3; i++) {
+      final field = tester.widget<TextField>(hints.at(i));
+      final pos = int.parse(field.decoration!.hintText!.split(' ').last);
+      await tester.enterText(hints.at(i), words[pos]!);
+    }
+    await tester.pump();
+    await _tapAndWait(tester, 'Prüfen und speichern', ms: 100);
+    await _waitFor(tester, find.text('Tresor bereit'));
+
+    final header = await e.storage.read(e.services.lock.stick!, VaultRepository.headerPath);
+    expect(header, isNotNull);
+
+    await tester.tap(find.text('Tresor öffnen'));
+    await tester.pumpAndSettle();
+    expect(find.text('Passwörter'), findsOneWidget);
   });
 }

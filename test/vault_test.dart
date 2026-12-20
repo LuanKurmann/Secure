@@ -29,9 +29,10 @@ void main() {
     final created = await create();
     final json = utf8.decode(created.header.serialize().sublist(8));
     expect(json, isNot(contains('richtig')));
-    for (final w in created.recovery.words) {
-      expect(json, isNot(contains('"$w"')));
-    }
+    // Weder die Wörter noch die Entropie dahinter dürfen im Kopf stehen.
+    // (Einzelne Wörter wie „salt“ sind zufällig auch JSON-Feldnamen.)
+    expect(json, isNot(contains(created.recovery.words.join(' '))));
+    expect(json, isNot(contains(base64Encode(created.recovery.entropy))));
   });
 
   test('Entsperren mit Passwort und mit Notfall-Wörtern', () async {

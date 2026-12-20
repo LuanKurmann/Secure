@@ -3,13 +3,24 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../storage/stick_monitor.dart';
+import '../storage/stick_storage.dart';
 import '../vault/vault.dart';
+import '../vault/vault_repository.dart';
 
 enum VaultLockState {
   /// Kein Stick gesteckt.
   noStick,
 
-  /// Stick da, Tresor gesperrt.
+  /// Stick erkannt, wird geprüft.
+  checking,
+
+  /// Stick erkannt, Android braucht noch die Freigabe.
+  needsAccess,
+
+  /// Stick ohne Tresor → Einrichtung.
+  needsSetup,
+
+  /// Tresor vorhanden, gesperrt.
   locked,
 
   /// Tresor offen.
@@ -22,31 +33,49 @@ enum LockReason { manual, stickRemoved, appLeft }
 /// Zentrale Regel: Stick ab oder App verlassen → sofort sperren und den
 /// Schlüssel im Speicher überschreiben. Keine Ausnahmen, kein Timer.
 final class LockController extends ChangeNotifier with WidgetsBindingObserver {
-  LockController(this._monitor) {
+  LockController(this._monitor, this.repository) {
     _sub = _monitor.changes.listen(_onStick);
     WidgetsBinding.instance.addObserver(this);
+    if (_monitor.current != null) _resolve();
   }
 
   final StickMonitor _monitor;
+  final VaultRepository repository;
   late final StreamSubscription<StickInfo?> _sub;
   UnlockedVault? _vault;
+  VaultLockState _state = VaultLockState.noStick;
+  int _generation = 0;
+
   LockReason? lastReason;
+
+  /// Fehler beim Prüfen des Sticks (z. B. Zugriff verloren).
+  String? stickError;
+
+  /// Dauer der letzten Schlüssel-Ableitung – Benchmark im Test-Build.
+  Duration? lastKdfDuration;
 
   StickInfo? get stick => _monitor.current;
   UnlockedVault? get vault => _vault;
+  VaultLockState get state => _monitor.current == null ? VaultLockState.noStick : _state;
 
-  VaultLockState get state {
-    if (_monitor.current == null) return VaultLockState.noStick;
-    return _vault == null ? VaultLockState.locked : VaultLockState.unlocked;
+  /// Android: Dateiauswahl öffnen und den Stick freigeben lassen.
+  Future<AccessResult> requestAccess() async {
+    final s = stick;
+    if (s == null) return AccessResult.cancelled;
+    final result = await repository.storage.requestAccess(s);
+    if (result == AccessResult.granted) await _resolve();
+    return result;
   }
 
-  void unlocked(UnlockedVault vault) {
+  void unlocked(UnlockedVault vault, {Duration? kdfDuration}) {
     if (_monitor.current == null) {
       vault.lock();
       return;
     }
     _vault = vault;
+    _state = VaultLockState.unlocked;
     lastReason = null;
+    if (kdfDuration != null) lastKdfDuration = kdfDuration;
     notifyListeners();
   }
 
@@ -54,16 +83,45 @@ final class LockController extends ChangeNotifier with WidgetsBindingObserver {
     final v = _vault;
     _vault = null;
     v?.lock();
-    if (v != null) lastReason = reason;
+    if (v != null) {
+      lastReason = reason;
+      if (_state == VaultLockState.unlocked) _state = VaultLockState.locked;
+    }
     notifyListeners();
   }
 
   void _onStick(StickInfo? stick) {
     if (stick == null) {
+      _generation++;
+      _state = VaultLockState.noStick;
       lock(LockReason.stickRemoved);
-    } else {
-      notifyListeners();
+    } else if (_vault == null) {
+      _resolve();
     }
+  }
+
+  Future<void> _resolve() async {
+    final s = stick;
+    if (s == null) return;
+    final gen = ++_generation;
+    _state = VaultLockState.checking;
+    stickError = null;
+    notifyListeners();
+
+    VaultLockState next;
+    try {
+      if (!await repository.storage.hasAccess(s)) {
+        next = VaultLockState.needsAccess;
+      } else {
+        next = await repository.hasVault(s) ? VaultLockState.locked : VaultLockState.needsSetup;
+      }
+    } on Exception catch (e) {
+      stickError = '$e';
+      next = VaultLockState.needsAccess;
+    }
+    if (gen != _generation || stick != s) return;
+    _state = next;
+    notifyListeners();
   }
 
   @override

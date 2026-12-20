@@ -2,19 +2,20 @@ import 'dart:async';
 
 /// Ein erkannter USB-Stick.
 final class StickInfo {
-  const StickInfo({required this.id, required this.label, required this.hasVault});
+  const StickInfo({required this.id, required this.label});
 
-  /// Plattform-ID (Android: USB-Gerät + Volume-UUID).
+  /// Plattform-ID (Android: Volume-UUID, z. B. `1A2B-3C4D`).
   final String id;
   final String label;
 
-  /// Liegt `MINTA/vault.hdr` darauf?
-  final bool hasVault;
+  @override
+  bool operator ==(Object other) => other is StickInfo && other.id == id;
+
+  @override
+  int get hashCode => id.hashCode;
 }
 
-/// Meldet An- und Abstecken. Android-Umsetzung folgt über einen
-/// Platform-Channel (USB_DEVICE_ATTACHED/DETACHED + SAF), siehe
-/// docs/ARCHITEKTUR.md, Abschnitt 6.
+/// Meldet An- und Abstecken. Android: `AndroidStick` (Platform-Channel).
 abstract interface class StickMonitor {
   /// Aktuell gesteckter Stick oder `null`.
   StickInfo? get current;

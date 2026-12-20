@@ -44,10 +44,12 @@ class _UnlockScreenState extends State<UnlockScreen> with SingleTickerProviderSt
       _step = _Step.read;
     });
     try {
-      final header = await services.source.readHeader(stick);
+      final header = await services.repository.readHeader(stick);
       if (!mounted) return;
       setState(() => _step = _Step.derive);
+      final watch = Stopwatch()..start();
       final vault = await services.keys.unlockWithPassword(header, _password.text);
+      watch.stop();
       if (!mounted) {
         vault.lock();
         return;
@@ -55,11 +57,13 @@ class _UnlockScreenState extends State<UnlockScreen> with SingleTickerProviderSt
       setState(() => _step = _Step.open);
       await Future<void>.delayed(const Duration(milliseconds: 280));
       _password.clear();
-      services.lock.unlocked(vault);
+      services.lock.unlocked(vault, kdfDuration: watch.elapsed);
     } on WrongCredentials {
       _fail('Passwort stimmt nicht.');
     } on FormatException catch (e) {
       _fail(e.message);
+    } on Exception catch (e) {
+      _fail('Stick konnte nicht gelesen werden: $e');
     }
   }
 

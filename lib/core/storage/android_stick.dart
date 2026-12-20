@@ -1,0 +1,62 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+
+import 'stick_monitor.dart';
+import 'stick_storage.dart';
+
+/// Android-Anbindung über `StickPlugin.kt` (USB-Erkennung + SAF).
+final class AndroidStick implements StickMonitor, StickStorage {
+  AndroidStick() {
+    _sub = _events.receiveBroadcastStream().listen(_onVolumes);
+  }
+
+  static const _methods = MethodChannel('minta/stick');
+  static const _events = EventChannel('minta/stick/events');
+
+  final _controller = StreamController<StickInfo?>.broadcast();
+  late final StreamSubscription<Object?> _sub;
+  StickInfo? _current;
+
+  void _onVolumes(Object? event) {
+    final list = (event as List<Object?>? ?? const [])
+        .cast<Map<Object?, Object?>>()
+        .map((m) => StickInfo(id: m['id']! as String, label: m['label']! as String))
+        .toList();
+    // Bleibt der bisherige Stick gesteckt, bei ihm bleiben.
+    final next = list.contains(_current) ? _current : list.firstOrNull;
+    if (next == _current) return;
+    _current = next;
+    _controller.add(next);
+  }
+
+  @override
+  StickInfo? get current => _current;
+
+  @override
+  Stream<StickInfo?> get changes => _controller.stream;
+
+  @override
+  Future<bool> hasAccess(StickInfo stick) async =>
+      await _methods.invokeMethod<bool>('hasAccess', {'id': stick.id}) ?? false;
+
+  @override
+  Future<AccessResult> requestAccess(StickInfo stick) async {
+    final r = await _methods.invokeMethod<String>('requestAccess', {'id': stick.id});
+    return AccessResult.values.asNameMap()[r] ?? AccessResult.cancelled;
+  }
+
+  @override
+  Future<Uint8List?> read(StickInfo stick, String path) =>
+      _methods.invokeMethod<Uint8List>('read', {'id': stick.id, 'path': path});
+
+  @override
+  Future<void> write(StickInfo stick, String path, Uint8List data) =>
+      _methods.invokeMethod<void>('write', {'id': stick.id, 'path': path, 'data': data});
+
+  @override
+  Future<void> dispose() async {
+    await _sub.cancel();
+    await _controller.close();
+  }
+}

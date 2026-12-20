@@ -82,6 +82,15 @@ class VaultHomeScreen extends StatelessWidget {
                                 fontSize: 13,
                               ),
                             ),
+                            if (lock.lastKdfDuration case final d?)
+                              Text(
+                                'Argon2id: ${(d.inMilliseconds / 1000).toStringAsFixed(1)} s',
+                                style: TextStyle(
+                                  color: c.onInverse.withValues(alpha: 0.7),
+                                  fontSize: 13,
+                                  fontFamily: 'JetBrainsMono',
+                                ),
+                              ),
                           ],
                         ),
                       ),
