@@ -246,4 +246,6 @@ test/                          Unit- und Widget-Tests
 
 1. Deutsche Notfall-Wortliste erstellen oder Englisch (BIP-39) belassen?
 2. Argon2id-Parameter auf schwachen Handys: Mindestwert 256 MiB ok, oder 128 MiB erlauben?
+   *Messwert (Test 3, Pixel 10a, reines Dart, 256 MiB, t=3): 3,9 s fürs Entsperren.* Das ist
+   tragbar. Mit dem Rust-Kern lassen sich die Parameter neu kalibrieren (Ziel: etwa 1–2 s).
 3. Lizenz des Projekts (Open Source würde ein externes Review stark erleichtern).
