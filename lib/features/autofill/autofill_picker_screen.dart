@@ -66,7 +66,13 @@ class AutofillFrame extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: MediaQuery.removePadding(context: context, removeTop: true, child: child),
+            // Eigener Semantik-Container: Seiten des Navigators blenden sonst alles
+            // aus, was vor ihnen gezeichnet wurde – auch diese Leiste (TalkBack).
+            child: Semantics(
+              container: true,
+              explicitChildNodes: true,
+              child: MediaQuery.removePadding(context: context, removeTop: true, child: child),
+            ),
           ),
         ],
       ),

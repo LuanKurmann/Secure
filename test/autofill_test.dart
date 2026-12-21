@@ -329,4 +329,25 @@ void main() {
     // Zweites Mal: nichts mehr abzuholen.
     expect(find.text('Nichts mehr zu speichern'), findsOneWidget);
   });
+
+  testWidgets('Autofill-Leiste ist für TalkBack erreichbar', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final storage = SimulatedStickStorage();
+    final services = MintaServices(
+      monitor: FakeStickMonitor(),
+      storage: storage,
+      keys: VaultKeys(DartVaultCrypto()),
+      kdf: KdfParams.insecureTestOnly,
+      simulation: storage,
+      autofill: FakeAutofillPort(),
+      autofillRequest: const AutofillRequest(packageName: 'x.y', appLabel: 'Test-Login'),
+    );
+    addTearDown(services.dispose);
+    await tester.pumpWidget(MintaApp(services: services));
+    await tester.pump();
+    // Seiten des Navigators blendeten die Leiste früher für Bedienungshilfen aus.
+    expect(find.bySemanticsLabel(RegExp('Ausfüllen für Test-Login')), findsOneWidget);
+    expect(find.bySemanticsLabel('Abbrechen'), findsOneWidget);
+    semantics.dispose();
+  });
 }

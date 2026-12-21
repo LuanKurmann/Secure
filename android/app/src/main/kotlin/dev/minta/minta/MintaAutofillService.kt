@@ -1,5 +1,6 @@
 package dev.minta.minta
 
+import android.app.ActivityOptions
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.CancellationSignal
@@ -102,6 +103,7 @@ class MintaAutofillService : AutofillService() {
                     requestCodes.incrementAndGet(),
                     intent,
                     PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                    allowBackgroundStart(),
                 )
                 callback.onSuccess(pending.intentSender)
             } else {
@@ -111,6 +113,23 @@ class MintaAutofillService : AutofillService() {
         } catch (e: Exception) {
             callback.onFailure(getString(R.string.autofill_save_failed))
         }
+    }
+
+    /**
+     * Android 14+: Den Speichern-Dialog startet die fremde App im Hintergrund von Minta.
+     * Ohne diese Erlaubnis des Erstellers blockiert Android den Start („BAL“) – der Nutzer
+     * tippt „Speichern“ und es passiert nichts.
+     */
+    private fun allowBackgroundStart(): android.os.Bundle? = when {
+        Build.VERSION.SDK_INT >= 36 -> ActivityOptions.makeBasic()
+            .setPendingIntentCreatorBackgroundActivityStartMode(
+                ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_ALWAYS,
+            ).toBundle()
+        Build.VERSION.SDK_INT >= 34 -> @Suppress("DEPRECATION") ActivityOptions.makeBasic()
+            .setPendingIntentCreatorBackgroundActivityStartMode(
+                ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED,
+            ).toBundle()
+        else -> null
     }
 
     companion object {
