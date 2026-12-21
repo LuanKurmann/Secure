@@ -83,7 +83,8 @@ def X(text, exact=False):
     t = q(text)
     if exact:
         return f'//*[@text="{t}" or @content-desc="{t}"]'
-    return f'//*[contains(@text,"{t}") or contains(@content-desc,"{t}")]'
+    # Flutter legt Texte über einem Eingabefeld oft in dessen hint.
+    return f'//*[contains(@text,"{t}") or contains(@content-desc,"{t}") or contains(@hint,"{t}")]'
 
 
 def XI(text):
@@ -230,7 +231,7 @@ def fill_id(identifier, value):
 def texts():
     out = []
     for el in d.xpath('//*').all():
-        for k in ('text', 'content-desc'):
+        for k in ('text', 'content-desc', 'hint'):
             v = el.attrib.get(k)
             if v:
                 out.append(v)
