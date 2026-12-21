@@ -1,0 +1,128 @@
+[
+  {
+    "test": "01 Stick erkannt und freigegeben",
+    "status": "ok",
+    "sekunden": 18.3,
+    "fehler": ""
+  },
+  {
+    "test": "02 Tresor einrichten mit 24 Notfall-Wörtern",
+    "status": "ok",
+    "sekunden": 62.4,
+    "fehler": ""
+  },
+  {
+    "test": "03 Nur Kamera-Berechtigung",
+    "status": "ok",
+    "sekunden": 0.1,
+    "fehler": ""
+  },
+  {
+    "test": "04 Verlassen sperrt, Entsperren klappt",
+    "status": "ok",
+    "sekunden": 23.3,
+    "fehler": ""
+  },
+  {
+    "test": "05 Login anlegen und finden",
+    "status": "ok",
+    "sekunden": 19.3,
+    "fehler": ""
+  },
+  {
+    "test": "06 2FA-Code per Schlüssel",
+    "status": "fehler",
+    "sekunden": 13.6,
+    "fehler": "Fail: Kein laufender 6-stelliger Code sichtbar"
+  },
+  {
+    "test": "07 Karte: Prüfziffer, Kartenart, verdeckte Nummer",
+    "status": "ok",
+    "sekunden": 37.1,
+    "fehler": ""
+  },
+  {
+    "test": "08 Suche findet Inhaber, nie Kartennummern",
+    "status": "ok",
+    "sekunden": 13.8,
+    "fehler": ""
+  },
+  {
+    "test": "09 CSV-Import mit Löschen der Datei",
+    "status": "fehler",
+    "sekunden": 34.7,
+    "fehler": "Fail: „Erkannt: Bitwarden“ nicht gesehen (nach 20 s)"
+  },
+  {
+    "test": "10 Dokument aus Foto, Texterkennung, Suche",
+    "status": "fehler",
+    "sekunden": 40.7,
+    "fehler": "Fail: „Zuschneiden“ nicht gesehen (nach 20 s)"
+  },
+  {
+    "test": "11 Kamera: Erlaubnis und Seite scannen",
+    "status": "ok",
+    "sekunden": 60.5,
+    "fehler": ""
+  },
+  {
+    "test": "12 2FA per QR-Code (Virtual Scene)",
+    "status": "unsicher",
+    "sekunden": 42.3,
+    "fehler": "Fail: QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)"
+  },
+  {
+    "test": "13 Autofill einschalten",
+    "status": "ok",
+    "sekunden": 25.2,
+    "fehler": ""
+  },
+  {
+    "test": "14 Autofill: neuen Login in Minta speichern",
+    "status": "fehler",
+    "sekunden": 31.9,
+    "fehler": "Fail: „Speichern für“ nicht gesehen (nach 20 s)"
+  },
+  {
+    "test": "15 Autofill: mit Minta ausfüllen",
+    "status": "fehler",
+    "sekunden": 47.6,
+    "fehler": "Fail: „Passend“ nicht gesehen (nach 20 s)"
+  },
+  {
+    "test": "16 Stick abziehen sperrt sofort",
+    "status": "ok",
+    "sekunden": 46.1,
+    "fehler": ""
+  },
+  {
+    "test": "17 Stick-Pflege: Prüfung",
+    "status": "ok",
+    "sekunden": 4.5,
+    "fehler": ""
+  },
+  {
+    "test": "18 Backup abgleichen und Backup-Stick öffnen",
+    "status": "fehler",
+    "sekunden": 57.4,
+    "fehler": "Fail: „CI Brief“ nicht gesehen (nach 10 s)"
+  },
+  {
+    "test": "19 Abgleich-Zeitfenster läuft nach 60 s ab",
+    "status": "ok",
+    "sekunden": 85.3,
+    "fehler": ""
+  },
+  {
+    "test": "20 Master-Passwort ändern",
+    "status": "ok",
+    "sekunden": 65.6,
+    "fehler": ""
+  },
+  {
+    "test": "21 Notfall-Wörter: neues Passwort setzen",
+    "status": "ok",
+    "sekunden": 43.9,
+    "fehler": ""
+  }
+]
