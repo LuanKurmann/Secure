@@ -6,6 +6,7 @@ import '../../theme/minta_colors.dart';
 import 'entry_list_screen.dart';
 import 'kinds.dart';
 import 'security_screen.dart';
+import 'stick_care_screen.dart';
 import 'widgets.dart';
 
 class _Category {
@@ -101,9 +102,16 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> {
                 if (query.isNotEmpty)
                   ..._results(entries.where((e) => e.matches(query)).toList())
                 else ...[
-                  const SliverPadding(
-                    padding: EdgeInsets.fromLTRB(24, 16, 24, 8),
-                    sliver: SliverToBoxAdapter(child: _StatusCard()),
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
+                    sliver: SliverToBoxAdapter(
+                      child: Column(
+                        children: [
+                          const _StatusCard(),
+                          StickCareHint(contents: contents),
+                        ],
+                      ),
+                    ),
                   ),
                   SliverPadding(
                     padding: const EdgeInsets.fromLTRB(24, 8, 24, 8),

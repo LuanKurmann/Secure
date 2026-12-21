@@ -67,6 +67,14 @@ final class AndroidStick implements StickMonitor, StickStorage, StickDiagnostics
       (await _methods.invokeListMethod<String>('list', {'id': stick.id, 'path': dir})) ?? const [];
 
   @override
+  Future<StickSpace?> space(StickInfo stick) async {
+    final m = await _methods.invokeMapMethod<String, Object?>('space', {'id': stick.id});
+    final total = (m?['total'] as num?)?.toInt() ?? 0;
+    if (m == null || total <= 0) return null;
+    return StickSpace(total: total, free: (m['free'] as num?)?.toInt() ?? 0);
+  }
+
+  @override
   Future<void> dispose() async {
     await _sub.cancel();
     await _controller.close();

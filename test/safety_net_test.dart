@@ -130,6 +130,16 @@ void main() {
       final copy = await VaultContents.load(vault, repo, backup);
       expect(copy.entries.map((e) => e.title), unorderedEquals(['Eins', 'Zwei']));
       expect(copy.version, contents.version);
+      // Backup-Datum steht verschlüsselt auf dem Backup-Stick …
+      expect(copy.meta.backupAt, isNotNull);
+      expect(copy.meta.backupStick, 'Backup');
+      // … und kommt auf den ersten Stick, sobald er wieder steckt.
+      expect(sync.backupDoneAt, isNotNull);
+      expect(contents.meta.backupAt, isNull);
+      await contents.recordBackup(sync.backupDoneAt!, sync.other!.label);
+      final reloaded = await VaultContents.load(created.vault, repo, origin);
+      expect(reloaded.meta.backupAt, sync.backupDoneAt!.toUtc());
+      expect(reloaded.entries, hasLength(2));
     });
 
     test('derselbe Stick wird erkannt', () async {

@@ -110,5 +110,9 @@ final class EntryCategory {
 String formatBytes(int n) {
   if (n < 1024) return '$n B';
   if (n < 1024 * 1024) return '${(n / 1024).toStringAsFixed(0)} KB';
-  return '${(n / 1024 / 1024).toStringAsFixed(1).replaceAll('.', ',')} MB';
+  if (n < 1024 * 1024 * 1024) {
+    return '${(n / 1024 / 1024).toStringAsFixed(1).replaceAll('.', ',')} MB';
+  }
+  final gb = n / 1024 / 1024 / 1024;
+  return '${gb.toStringAsFixed(gb < 10 ? 1 : 0).replaceAll('.', ',')} GB';
 }

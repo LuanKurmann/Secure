@@ -513,4 +513,45 @@ void main() {
     expect(e.services.lock.contents!.byId(doc.id)!.files.single.text, startsWith('Versicherungs'));
     expect(find.text('Text erkennen'), findsNothing);
   });
+
+  testWidgets('Stick-Pflege: Backup-Hinweis, Prüfung, Platz', (tester) async {
+    final e = _env();
+    addTearDown(e.services.dispose);
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(MintaApp(services: e.services));
+    await _tapAndWait(tester, 'Tresor-Stick simulieren');
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), SimulatedStickStorage.demoPassword);
+    await tester.pump();
+    await _tapAndWait(tester, 'Entsperren', ms: 300);
+    await _waitFor(tester, find.text('Alles durchsuchen'));
+
+    await tester.runAsync(() async {
+      final now = DateTime.now();
+      await e.services.lock.contents!.upsert(
+        VaultEntry(
+          id: 'a1',
+          kind: EntryKind.note,
+          title: 'Notiz',
+          notes: 'x',
+          created: now,
+          updated: now,
+        ),
+      );
+    });
+    await _waitFor(tester, find.text('Noch kein Backup – jetzt abgleichen?'));
+
+    await tester.tap(find.text('Noch kein Backup – jetzt abgleichen?'));
+    await tester.pumpAndSettle();
+    expect(find.text('Stick-Pflege'), findsOneWidget);
+    expect(find.textContaining('frei von 32 GB'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Prüfung starten'));
+    await _tapAndWait(tester, 'Prüfung starten', ms: 300);
+    await _waitFor(tester, find.textContaining('Alles in Ordnung'));
+    expect(find.textContaining('Davon Minta:'), findsOneWidget);
+  });
 }

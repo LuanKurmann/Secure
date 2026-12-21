@@ -148,8 +148,24 @@ IconData fileIcon(String mime) => switch (mime) {
 /// Speichert neue Anhänge verschlüsselt und liefert die Liste in Reihenfolge.
 /// Schlägt etwas fehl, werden die bereits geschriebenen neuen Dateien entfernt.
 Future<List<FileRef>> storeAttachments(BuildContext context, List<Attachment> items) async {
-  final contents = MintaScope.of(context).lock.contents;
-  if (contents == null) throw StateError('Tresor ist gesperrt.');
+  final services = MintaScope.of(context);
+  final contents = services.lock.contents;
+  final stick = services.lock.stick;
+  if (contents == null || stick == null) throw StateError('Tresor ist gesperrt.');
+  // Genug Platz? (verschlüsselt + aufgefüllt, dazu 1 MiB Reserve für den Index)
+  final need = items.whereType<NewAttachment>().fold(
+    1 << 20,
+    (a, n) => a + VaultFiles.paddedSize(n.size + 8) + 64,
+  );
+  if (need > 1 << 20) {
+    final space = await services.repository.storage.space(stick);
+    if (space != null && space.free < need) {
+      throw StateError(
+        'Auf dem Stick ist nicht genug Platz (${formatBytes(space.free)} frei, '
+        '${formatBytes(need)} nötig).',
+      );
+    }
+  }
   final written = <FileRef>[];
   try {
     return [

@@ -6,6 +6,7 @@ import '../../core/autofill/autofill_port.dart';
 import '../../core/vault/vault.dart';
 import '../../theme/minta_colors.dart';
 import '../../widgets/new_password_form.dart';
+import 'stick_care_screen.dart';
 import 'widgets.dart';
 
 /// Sicherheit: Backup-Stick, Master-Passwort, Technik.
@@ -35,6 +36,22 @@ class SecurityScreen extends StatelessWidget {
               onPressed: lock.startSync,
               icon: const Icon(Icons.sync_rounded),
               label: const Text('Jetzt abgleichen'),
+            ),
+          ),
+          const SizedBox(height: 12),
+          _Section(
+            icon: Icons.health_and_safety_rounded,
+            title: 'Stick-Pflege',
+            body: contents == null
+                ? 'Platz, Backup-Stand und Prüfung aller verschlüsselten Dateien.'
+                : '${backupLabel(contents.meta)}. Platz anzeigen und alle verschlüsselten '
+                      'Dateien prüfen.',
+            child: OutlinedButton(
+              onPressed: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute(builder: (_) => const StickCareScreen()),
+              ),
+              child: const Text('Stick-Pflege öffnen'),
             ),
           ),
           const SizedBox(height: 12),

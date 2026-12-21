@@ -1,6 +1,6 @@
-# Minta – Testplan Handy (Stand 0.8.0)
+# Minta – Testplan Handy (Stand 0.9.0)
 
-Gilt für die neueste Test-APK (enthält Test 4–8). Nur Testdaten verwenden, bis Phase 6 geklappt hat.
+Gilt für die neueste Test-APK (enthält Test 4–9). Nur Testdaten verwenden, bis Phase 6 geklappt hat.
 
 Spalte **Emu** – lässt sich der Schritt später auf einem Android-Emulator automatisieren?
 - **A** = ja, automatisch
@@ -76,13 +76,23 @@ Spalte **Emu** – lässt sich der Schritt später auf einem Android-Emulator au
 | 26 | Abbrechen / Zurück; Stick im Dialog abziehen | Nichts ausgefüllt; gesperrt | T |
 | 27 | Apps ohne Vorschlag, zweistufige Logins | Notieren | H (echte Apps) |
 
+## Phase 5b – Stick-Pflege
+
+| # | Schritt | Erwartet | Emu |
+|---|---------|----------|-----|
+| 27a | Startseite ohne je gemachtes Backup | Hinweis „Noch kein Backup – jetzt abgleichen?“ | A |
+| 27b | Hinweis antippen → Stick-Pflege | Speicherplatz mit echter Stick-Grösse, „Davon Minta“ nach Prüfung | T |
+| 27c | „Prüfung starten“ | Fortschritt, dann „Alles in Ordnung …“; Dauer bei vielen Scans notieren | T |
+| 27d | Stick während der Prüfung abziehen | Sofort gesperrt | T |
+
 ## Phase 6 – Sicherheitsnetz (am Schluss, ändert das Passwort)
 
 | # | Schritt | Erwartet | Emu |
 |---|---------|----------|-----|
 | 28 | Jetzt abgleichen → Stick wechseln → freigeben | „Backup-Stick ist aktuell“ | T |
 | 29 | Abgleich starten, 60 s warten | „Abgleich-Zeit abgelaufen“ | T |
-| 30 | Nur Backup-Stick, entsperren | Alle Einträge, Seiten, Dateien da | T |
+| 30 | Nur Backup-Stick, entsperren | Alle Einträge, Seiten, Dateien da; Stick-Pflege zeigt „Letztes Backup heute“ | T |
+| 30a | Haupt-Stick nach dem Abgleich wieder anstecken (ohne zu sperren) | Backup-Hinweis auf der Startseite verschwindet | T |
 | 31 | Passwort ändern, sperren, neu entsperren | Funktioniert | A |
 | 32 | Notfall-Wörter → neues Passwort | Tresor offen | A |
 | 33 | Erneut abgleichen, Backup-Stick prüfen | Neues Passwort gilt dort | T |

@@ -218,6 +218,20 @@ Desktop-Dateisystem.
 
 ---
 
+### 5.2 Stick-Pflege (0.9.0)
+
+- **Backup-Datum:** steht verschlüsselt im Index (`meta.backupAt`, `meta.backupStick`). Der
+  Backup-Stick bekommt es beim Abgleich; der erste Stick vermerkt es, sobald er nach dem Abgleich
+  wieder steckt (neue Index-Version). Wird stattdessen gesperrt, erinnert Minta weiter – harmlos.
+  Ab 30 Tagen ohne Backup (oder nie, sobald es Einträge gibt) erscheint ein Hinweis.
+- **Prüfung:** Index neu lesen und mit dem offenen Stand vergleichen, jede verschlüsselte Datei
+  lesen und entschlüsseln (AEAD erkennt jede Veränderung), Grösse vergleichen. Gemeldet werden
+  fehlende und beschädigte Dateien je Eintrag sowie verwaiste Objekte und `.tmp`-Reste.
+  Aufräumen löscht nur Verwaistes und Reste, **nie** beschädigte Dateien.
+- **Platz:** `StatFs` auf dem Volume (nur Zahlen). Vor dem Speichern neuer Dateien prüft Minta,
+  ob sie (aufgefüllt) plus 1 MiB Reserve passen. Unter 100 MB frei: Warnung auf der Startseite.
+- Offen: beschädigte Dateien automatisch vom Backup-Stick zurückholen.
+
 ## 6. Plattform-Integration
 
 ### Android (Priorität 1)

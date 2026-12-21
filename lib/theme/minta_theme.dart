@@ -79,6 +79,13 @@ ThemeData buildMintaTheme(Brightness brightness) {
         ),
       ),
     ),
+    // Textknöpfe in gut lesbarem Dunkel-Mint (helles Mint ist auf Weiss zu blass).
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: c.accentText,
+        textStyle: const TextStyle(fontFamily: MintaFonts.body, fontWeight: FontWeight.w600),
+      ),
+    ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: c.text,

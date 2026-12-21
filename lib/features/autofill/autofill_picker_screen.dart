@@ -53,7 +53,6 @@ class AutofillFrame extends StatelessWidget {
                       ),
                     ),
                     TextButton(
-                      style: TextButton.styleFrom(foregroundColor: c.accentText),
                       onPressed: () => MintaScope.of(context).autofill.cancel(),
                       child: const Text('Abbrechen'),
                     ),

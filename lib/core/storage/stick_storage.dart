@@ -24,6 +24,17 @@ abstract interface class StickStorage {
 
   /// Dateinamen in einem Ordner (leer, wenn es ihn nicht gibt).
   Future<List<String>> list(StickInfo stick, String dir);
+
+  /// Grösse und freier Platz des Sticks; `null`, wenn Android es nicht verrät.
+  Future<StickSpace?> space(StickInfo stick);
+}
+
+/// Speicherplatz eines Sticks in Byte.
+final class StickSpace {
+  const StickSpace({required this.total, required this.free});
+  final int total;
+  final int free;
+  int get used => total - free;
 }
 
 /// Simulation im Arbeitsspeicher (Debug-Builds und Tests).
@@ -33,6 +44,9 @@ final class SimulatedStickStorage implements StickStorage {
 
   final _files = <String, Map<String, Uint8List>>{};
   final _access = <String>{};
+
+  /// Grösse des simulierten Sticks (Tests können sie verkleinern).
+  int capacity = 32 << 30;
 
   /// Simulierten Stick mit Dateien vorbelegen.
   void preload(String stickId, Map<String, Uint8List> files) {
@@ -73,4 +87,13 @@ final class SimulatedStickStorage implements StickStorage {
           p.substring(prefix.length),
     ];
   }
+
+  @override
+  Future<StickSpace?> space(StickInfo stick) async {
+    final used = (_files[stick.id] ?? const {}).values.fold(0, (a, b) => a + b.length);
+    return StickSpace(total: capacity, free: capacity - used);
+  }
+
+  /// Nur für Tests: Datei direkt verändern (z. B. Beschädigung simulieren).
+  Map<String, Uint8List> filesOf(String stickId) => _files[stickId] ??= {};
 }

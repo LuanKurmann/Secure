@@ -93,7 +93,12 @@ final class BackupSync extends ChangeNotifier {
   late DateTime _deadline;
   late final Timer _ticker;
   List<VaultEntry>? _theirEntries;
+  VaultMeta? _theirMeta;
   bool _closed = false;
+
+  /// Gesetzt, wenn der Backup-Stick beschrieben wurde: Der erste Stick
+  /// vermerkt das Datum, sobald er wieder steckt.
+  DateTime? backupDoneAt;
 
   Duration get remaining {
     final d = _deadline.difference(DateTime.now());
@@ -181,6 +186,7 @@ final class BackupSync extends ChangeNotifier {
           theirVersion = theirs.version;
           theirCount = theirs.entries.length;
           _theirEntries = theirs.entries;
+          _theirMeta = theirs.meta;
         } on Object {
           // Beschädigt → wird mit dem guten Stand überschrieben.
           theirVersion = null;
@@ -248,7 +254,13 @@ final class BackupSync extends ChangeNotifier {
         await _repo.storage.write(o, VaultFiles.pathOf(id), b);
       }
       await _repo.storage.write(o, VaultRepository.headerPath, _originHeader);
-      final bytes = await VaultIndexCodec.encode(_vault, version, _contents.entries);
+      final at = DateTime.now();
+      final bytes = await VaultIndexCodec.encode(
+        _vault,
+        version,
+        _contents.entries,
+        meta: _contents.meta.withBackup(at, o.label),
+      );
       await _repo.writeIndex(o, bytes);
       // Gegenprobe
       final back = await VaultIndexCodec.decode(_vault, (await _repo.readIndex(o))!);
@@ -257,6 +269,8 @@ final class BackupSync extends ChangeNotifier {
       for (final id in have.difference(need)) {
         await _repo.storage.delete(o, VaultFiles.pathOf(id));
       }
+      // Auf dem ersten Stick wird das Datum vermerkt, sobald er wieder steckt.
+      backupDoneAt = at;
       _finish('Backup-Stick ist aktuell (Version $version, ${back.entries.length} Einträge).');
     } on Object catch (e) {
       _go(SyncStep.failed, msg: 'Schreiben fehlgeschlagen: $e');
@@ -271,9 +285,10 @@ final class BackupSync extends ChangeNotifier {
       for (final MapEntry(key: id, value: b) in _theirObjects.entries) {
         await _repo.storage.write(origin, VaultFiles.pathOf(id), b);
       }
-      final bytes = await VaultIndexCodec.encode(_vault, version, entries);
+      final meta = (_theirMeta ?? const VaultMeta()).withBackup(DateTime.now(), other!.label);
+      final bytes = await VaultIndexCodec.encode(_vault, version, entries, meta: meta);
       await _repo.writeIndex(origin, bytes);
-      _contents.adoptSynced(version, entries);
+      _contents.adoptSynced(version, entries, meta);
       for (final id in _originHave.difference(_refs(entries))) {
         await _repo.storage.delete(origin, VaultFiles.pathOf(id));
       }

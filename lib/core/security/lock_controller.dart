@@ -122,6 +122,11 @@ final class LockController extends ChangeNotifier with WidgetsBindingObserver {
     if (stick == sync.origin && _vault != null) {
       _state = VaultLockState.unlocked;
       notifyListeners();
+      final at = sync.backupDoneAt;
+      if (at != null) {
+        // Fehler hier sind nicht schlimm: Dann erinnert Minta später erneut ans Backup.
+        unawaited(_contents?.recordBackup(at, sync.other?.label ?? '').catchError((Object _) {}));
+      }
     } else {
       lock(LockReason.manual);
     }

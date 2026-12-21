@@ -144,4 +144,6 @@ final class _FailingStorage implements StickStorage {
   Future<void> delete(StickInfo stick, String path) => inner.delete(stick, path);
   @override
   Future<List<String>> list(StickInfo stick, String dir) => inner.list(stick, dir);
+  @override
+  Future<StickSpace?> space(StickInfo stick) => inner.space(stick);
 }

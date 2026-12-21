@@ -12,6 +12,7 @@ import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.os.storage.StorageManager
+import android.os.StatFs
 import android.os.storage.StorageVolume
 import android.provider.DocumentsContract
 import io.flutter.plugin.common.BinaryMessenger
@@ -338,6 +339,17 @@ class StickPlugin(
         return names
     }
 
+    /** Grösse/frei über das Dateisystem des Volumes (nur Zahlen, keine Inhalte). */
+    private fun space(id: String): Map<String, Long>? {
+        val volume = storage.storageVolumes.firstOrNull { it.uuid == id } ?: return null
+        val dir = if (Build.VERSION.SDK_INT >= 30) volume.directory else null
+        val path = dir?.path ?: "/storage/$id"
+        return runCatching {
+            val fs = StatFs(path)
+            mapOf("total" to fs.totalBytes, "free" to fs.availableBytes)
+        }.getOrNull()
+    }
+
     // ---- Kanal -----------------------------------------------------------
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
@@ -356,6 +368,7 @@ class StickPlugin(
                 null
             }
             "list" -> background(result) { list(id!!, call.argument<String>("path")!!) }
+            "space" -> background(result) { space(id!!) }
             else -> result.notImplemented()
         }
     }
