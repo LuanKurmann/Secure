@@ -282,7 +282,10 @@ Desktop-Dateisystem.
     speichern?“. Erst dann liest `onSaveRequest` die Feldinhalte, legt sie nur im Arbeitsspeicher
     ab (`PendingSave`: zufälliges Token, einmal abholbar, verfällt nach 5 min – nie in einem
     Intent) und öffnet `AutofillActivity` im Speichermodus. Das Passwort geht erst nach Stick +
-    Master-Passwort an Dart (`saveData`). Der Dialog schlägt vor: bestehenden Login der gleichen
+    Master-Passwort an Dart (`saveData`). Der Dienst startet die Activity direkt
+    (`startActivity` mit `NEW_TASK`) statt über einen IntentSender: Den sendet ab Android 14 die
+    fremde App, und Android blockierte den Start als Hintergrundstart (0.11.1, im Emulator-Test
+    gefunden). Der Dialog schlägt vor: bestehenden Login der gleichen
     Seite/App mit gleichem Benutzer aktualisieren, sonst neu anlegen (Titel = Domain bzw.
     App-Name; Webseite nur aus Browsern; App-Verknüpfung abschaltbar). Steht genau dieser Login
     schon drin, zeigt Minta „Schon gespeichert“. Danach sofort gesperrt. Grenze: Kotlin-Strings

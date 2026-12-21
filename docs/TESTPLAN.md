@@ -1,4 +1,4 @@
-# Minta – Testplan Handy (Stand 0.11.0)
+# Minta – Testplan Handy (Stand 0.11.1)
 
 Gilt für die neueste Test-APK (enthält Test 4–10). Nur Testdaten verwenden, bis Phase 6 geklappt hat.
 
@@ -141,6 +141,11 @@ Zwei GitHub-Workflows (Repo ist öffentlich, daher kostenlose Runner):
     Branch `ci-results` (Ordner `latest/`: Bericht, Log, Fotos, UI-Bäume).
   - Tests mit ⚠️ („unsicher“) hängen von der virtuellen Kamera ab und lassen den Lauf nicht
     scheitern.
+  - Stand 21.12.2026 (0.11.1): alle 20 festen Tests grün, QR über die virtuelle Kamera ⚠️ (Poster
+    nicht im Bild) – QR-Scan bleibt Handarbeit.
+  - Gefundene echte Fehler: Speichern-Dialog von Autofill wurde ab Android 14 blockiert; Bytes aus
+    der Dateiauswahl waren schreibgeschützt (CSV-Import, Foto-Import, Anhänge scheiterten);
+    Autofill-Leiste fehlte für TalkBack.
 
 Abgedeckt: Phase 1–2, 3 (Ablauf), 3b, 5, 5b, 5c, 6 (ausser Schritt 33). Weiterhin nur von Hand:
 alles mit **H** in der Tabelle.
