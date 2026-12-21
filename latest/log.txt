@@ -5,31 +5,293 @@ disk:7,304
 [run.sh] Formatiere disk:7,304 als Wechseldatenträger
 [run.sh] Volumes:
 private mounted null
-public:7,305 mounted EB7B-1C0E
+public:7,305 mounted CBEE-1C19
 emulated;0 mounted null
-public:253,81 mounted 832D-1C0E
-[run.sh] Ordner minta-stick auf EB7B-1C0E
-[run.sh] Ordner minta-stick auf 832D-1C0E
+public:253,81 mounted 6B43-1C19
+[run.sh] Ordner minta-stick auf CBEE-1C19
+[run.sh] Ordner minta-stick auf 6B43-1C19
 Performing Streamed Install
 Success
 Performing Streamed Install
 Success
-[20:37:19] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
-[20:37:20] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '832D-1C0E'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': 'EB7B-1C0E'}]
-[20:37:20] Stick stick_b (public:7,305) → unmounted
-[20:37:20] ▶ 01 Stick erkannt und freigegeben
-[20:37:34]   → ok (13 s) 
-[20:37:34] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern
-[20:37:56] Traceback (most recent call last):
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 776, in main
+[20:48:30] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
+[20:48:30] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '6B43-1C19'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': 'CBEE-1C19'}]
+[20:48:31] Stick stick_b (public:7,305) → unmounted
+[20:48:31] ▶ 01 Stick erkannt und freigegeben
+[20:48:45]   → ok (14 s) 
+[20:48:45] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern
+[20:49:49]   → ok (64 s) 
+[20:49:49] ▶ 03 Nur Kamera-Berechtigung
+[20:49:49] Berechtigungen: ['android.permission.CAMERA', 'dev.minta.minta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
+[20:49:49]   → ok (0 s) 
+[20:49:49] ▶ 04 Verlassen sperrt, Entsperren klappt
+[20:50:07] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
     fn()
     ~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 390, in t_setup
-    w = (el.attrib.get('text') or el.attrib.get('content-desc') or '').strip()
-         ^^^^^^^^^
-AttributeError: 'bool' object has no attribute 'attrib'
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 454, in t_leave_locks
+    see('Tresor entsperren', 15)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 134, in see
+    raise Fail(f'„{text}“ nicht gesehen (nach {timeout} s)')
+Fail: „Tresor entsperren“ nicht gesehen (nach 15 s)
 
-[20:37:56]   → fehler (23 s) AttributeError: 'bool' object has no attribute 'attrib'
-[20:37:56] Grundlage fehlt – restliche Tests übersprungen
-[20:38:01] Stick stick_a (public:253,81) → mounted
+[20:50:07]   → fehler (18 s) Fail: „Tresor entsperren“ nicht gesehen (nach 15 s)
+[20:50:12] Stick stick_a (public:253,81) → mounted
+[20:50:12] ▶ 05 Login anlegen und finden
+[20:51:09] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 460, in t_login
+    new_entry('Login mit Benutzer')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 325, in new_entry
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[20:51:10]   → fehler (57 s) Fail: Startseite nicht erreichbar
+[20:51:13] Stick stick_a (public:253,81) → mounted
+[20:51:13] ▶ 06 2FA-Code per Schlüssel
+[20:52:12] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 474, in t_totp
+    new_entry('Einmal-Codes')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 325, in new_entry
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[20:52:12]   → fehler (59 s) Fail: Startseite nicht erreichbar
+[20:52:17] Stick stick_a (public:253,81) → mounted
+[20:52:17] ▶ 07 Karte: Prüfziffer, Kartenart, verdeckte Nummer
+[20:53:14] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 490, in t_card
+    new_entry('Kredit-, Debit-')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 325, in new_entry
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[20:53:14]   → fehler (57 s) Fail: Startseite nicht erreichbar
+[20:53:18] Stick stick_a (public:253,81) → mounted
+[20:53:18] ▶ 08 Suche findet Inhaber, nie Kartennummern
+[20:54:14] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 506, in t_search
+    search('Erika')
+    ~~~~~~^^^^^^^^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 331, in search
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[20:54:15]   → fehler (57 s) Fail: Startseite nicht erreichbar
+[20:54:18] Stick stick_a (public:253,81) → mounted
+[20:54:18] ▶ 09 CSV-Import mit Löschen der Datei
+[20:55:16] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 516, in t_import
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[20:55:16]   → fehler (58 s) Fail: Startseite nicht erreichbar
+[20:55:21] Stick stick_a (public:253,81) → mounted
+[20:55:21] ▶ 10 Dokument aus Foto, Texterkennung, Suche
+[20:56:21] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 547, in t_ocr
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[20:56:21]   → fehler (60 s) Fail: Startseite nicht erreichbar
+[20:56:25] Stick stick_a (public:253,81) → mounted
+[20:56:25] ▶ 11 Kamera: Erlaubnis und Seite scannen
+[20:57:24] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 573, in t_camera
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[20:57:24]   → unsicher (59 s) Fail: Startseite nicht erreichbar
+[20:57:29] Stick stick_a (public:253,81) → mounted
+[20:57:29] ▶ 12 2FA per QR-Code (Virtual Scene)
+[20:58:27] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 593, in t_qr
+    new_entry('Einmal-Codes')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 325, in new_entry
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[20:58:27]   → unsicher (58 s) Fail: Startseite nicht erreichbar
+[20:58:32] Stick stick_a (public:253,81) → mounted
+[20:58:32] ▶ 13 Autofill einschalten
+[20:59:30] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 607, in t_autofill_on
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[20:59:31]   → fehler (58 s) Fail: Startseite nicht erreichbar
+[20:59:34] Stick stick_a (public:253,81) → mounted
+[20:59:34] ▶ 14 Autofill: neuen Login in Minta speichern
+[21:00:06] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 632, in t_autofill_save
+    see('Speichern für', 20)
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 134, in see
+    raise Fail(f'„{text}“ nicht gesehen (nach {timeout} s)')
+Fail: „Speichern für“ nicht gesehen (nach 20 s)
+
+[21:00:07]   → fehler (33 s) Fail: „Speichern für“ nicht gesehen (nach 20 s)
+[21:00:11] Stick stick_a (public:253,81) → mounted
+[21:00:11] ▶ 15 Autofill: mit Minta ausfüllen
+[21:00:36] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 647, in t_autofill_fill
+    see('Ausfüllen für', 20)
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 134, in see
+    raise Fail(f'„{text}“ nicht gesehen (nach {timeout} s)')
+Fail: „Ausfüllen für“ nicht gesehen (nach 20 s)
+
+[21:00:36]   → fehler (25 s) Fail: „Ausfüllen für“ nicht gesehen (nach 20 s)
+[21:00:40] Stick stick_a (public:253,81) → mounted
+[21:00:40] ▶ 16 Stick abziehen sperrt sofort
+[21:01:38] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 662, in t_unplug
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[21:01:39]   → fehler (59 s) Fail: Startseite nicht erreichbar
+[21:01:44] Stick stick_a (public:253,81) → mounted
+[21:01:44] ▶ 17 Stick-Pflege: Prüfung
+[21:02:40] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 674, in t_care
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[21:02:40]   → fehler (57 s) Fail: Startseite nicht erreichbar
+[21:02:45] Stick stick_a (public:253,81) → mounted
+[21:02:45] ▶ 18 Backup abgleichen und Backup-Stick öffnen
+[21:03:43] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 686, in t_backup
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[21:03:43]   → fehler (59 s) Fail: Startseite nicht erreichbar
+[21:03:48] Stick stick_a (public:253,81) → mounted
+[21:03:48] ▶ 19 Abgleich-Zeitfenster läuft nach 60 s ab
+[21:04:45] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 712, in t_sync_timeout
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[21:04:46]   → fehler (58 s) Fail: Startseite nicht erreichbar
+[21:04:51] Stick stick_a (public:253,81) → mounted
+[21:04:51] ▶ 20 Master-Passwort ändern
+[21:05:49] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 721, in t_change_pw
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[21:05:49]   → fehler (58 s) Fail: Startseite nicht erreichbar
+[21:05:53] Stick stick_a (public:253,81) → mounted
+[21:05:53] ▶ 21 Notfall-Wörter: neues Passwort setzen
+[21:06:51] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 789, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 739, in t_recovery
+    lock()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 319, in lock
+    home()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 315, in home
+    raise Fail('Startseite nicht erreichbar')
+Fail: Startseite nicht erreichbar
+
+[21:06:52]   → fehler (59 s) Fail: Startseite nicht erreichbar
+[21:06:56] Stick stick_a (public:253,81) → mounted
 [run.sh] Testskript beendet mit 1
