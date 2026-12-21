@@ -1,4 +1,4 @@
-# Minta – Testplan Handy (Stand 0.10.0)
+# Minta – Testplan Handy (Stand 0.11.0)
 
 Gilt für die neueste Test-APK (enthält Test 4–10). Nur Testdaten verwenden, bis Phase 6 geklappt hat.
 
@@ -75,6 +75,12 @@ Spalte **Emu** – lässt sich der Schritt später auf einem Android-Emulator au
 | 25 | In einer App ausfüllen, „Für diese App merken“ | Nächstes Mal „Passend“; im Eintrag „Ausfüllen in App“ | T |
 | 26 | Abbrechen / Zurück; Stick im Dialog abziehen | Nichts ausgefüllt; gesperrt | T |
 | 27 | Apps ohne Vorschlag, zweistufige Logins | Notieren | H (echte Apps) |
+| 27k | In Chrome auf einer Seite neu anmelden (Passwort selbst eintippen), absenden | Android fragt „In Minta speichern?“ | A |
+| 27l | „Speichern“ → Stick + Passwort | „Login speichern“ mit Domain als Titel, Benutzer + Passwort vorausgefüllt | T |
+| 27m | „Verschlüsselt speichern“ | Minta gesperrt; Eintrag danach in Minta mit Webseite | T |
+| 27n | Gleiche Seite, neues Passwort eintippen | Vorschlag „„X“ aktualisieren“ mit Warnhinweis | T |
+| 27o | In einer App anmelden und speichern | Titel = App-Name, „Mit dieser App verknüpfen“; danach Ausfüllen ohne Rückfrage | H (echte Apps) |
+| 27p | Mit Minta ausgefüllt und abgesendet | Keine Speichern-Frage | A |
 
 ## Phase 5b – Stick-Pflege
 

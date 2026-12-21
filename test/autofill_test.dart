@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:minta/app.dart';
 import 'package:minta/core/autofill/autofill_match.dart';
 import 'package:minta/core/autofill/autofill_port.dart';
+import 'package:minta/core/autofill/autofill_save.dart';
 import 'package:minta/core/crypto/dart_vault_crypto.dart';
 import 'package:minta/core/crypto/vault_crypto.dart';
 import 'package:minta/core/storage/stick_monitor.dart';
@@ -174,5 +175,158 @@ void main() {
     await tester.tap(find.text('Abbrechen'));
     await tester.pump();
     expect(port.cancelled, isTrue);
+  });
+
+  group('Speichern', () {
+    final now = DateTime.utc(2026, 12, 21);
+    const chrome = AutofillRequest(
+      packageName: 'com.android.chrome',
+      webDomain: 'login.bank.ch',
+      isSave: true,
+    );
+    const app = AutofillRequest(
+      packageName: 'ch.bank.mobile',
+      appLabel: 'Bank Mobile',
+      isSave: true,
+    );
+
+    test('neuer Login aus dem Browser: Domain als Titel und Webseite, keine App', () {
+      final e = newLoginFrom(
+        chrome,
+        id: 'x',
+        title: '',
+        username: ' anna@bank.ch ',
+        password: ' geheim ',
+        linkApp: true,
+        now: now,
+      );
+      expect(e.title, 'bank.ch');
+      expect(e.url, 'https://login.bank.ch');
+      expect(e.username, 'anna@bank.ch');
+      expect(e.password, ' geheim ', reason: 'Passwörter nie kürzen');
+      expect(e.apps, isEmpty);
+    });
+
+    test('neuer Login aus einer App: App-Name, keine Webseite, Verknüpfung nur auf Wunsch', () {
+      const fake = AutofillRequest(packageName: 'com.evil', webDomain: 'bank.ch', isSave: true);
+      final e = newLoginFrom(
+        fake,
+        id: 'x',
+        title: '',
+        username: 'a',
+        password: 'b',
+        linkApp: true,
+        now: now,
+      );
+      expect(e.url, isEmpty, reason: 'Domain einer App ist nicht vertrauenswürdig');
+      expect(e.apps, ['com.evil']);
+      final noLink = newLoginFrom(
+        app,
+        id: 'y',
+        title: '',
+        username: 'a',
+        password: 'b',
+        linkApp: false,
+        now: now,
+      );
+      expect(noLink.title, 'Bank Mobile');
+      expect(noLink.apps, isEmpty);
+    });
+
+    test('Plan: gleicher Benutzer auf gleicher Seite wird vorgeschlagen, Duplikat erkannt', () {
+      final bank = _login('a', 'Bank', url: 'bank.ch');
+      final other = _login('b', 'Forum', url: 'forum.net');
+      final p = planSave([bank, other], chrome, username: 'A@example.ch', password: 'neu');
+      expect(p.candidates, [bank]);
+      expect(p.preferred, bank);
+      expect(p.alreadySaved, isNull);
+      final same = planSave([bank], chrome, username: 'a@example.ch', password: 'pw-a');
+      expect(same.alreadySaved, bank);
+      final stranger = planSave([bank], chrome, username: 'neu@x.ch', password: 'z');
+      expect(stranger.preferred, isNull, reason: 'anderer Benutzer → neu');
+      expect(stranger.candidates, [bank]);
+    });
+
+    test('Plan: ähnlicher App-Name nur mit gleichem Benutzer als Kandidat', () {
+      final bank = _login('a', 'Bank', url: 'bank.ch');
+      expect(planSave([bank], app, username: 'a@example.ch', password: 'x').candidates, [bank]);
+      expect(planSave([bank], app, username: 'jemand', password: 'x').candidates, isEmpty);
+      expect(planSave([bank], app, username: 'a@example.ch', password: 'x').preferred, isNull);
+    });
+
+    test('Aktualisieren ersetzt Passwort und verknüpft die App einmal', () {
+      final bank = _login('a', 'Bank', url: 'bank.ch', apps: ['ch.bank.mobile']);
+      final u = updatedLogin(bank, app, username: '', password: 'neu', linkApp: true, now: now);
+      expect(u.password, 'neu');
+      expect(u.username, 'a@example.ch');
+      expect(u.apps, ['ch.bank.mobile']);
+      expect(u.title, 'Bank');
+    });
+  });
+
+  testWidgets('Speichern-Dialog: entsperren → neuen Login speichern → gesperrt', (tester) async {
+    final monitor = FakeStickMonitor();
+    final storage = SimulatedStickStorage();
+    final port = FakeAutofillPort(toSave: (username: 'anna@bank.ch', password: 'S3cret!'));
+    const request = AutofillRequest(
+      packageName: 'ch.bank.mobile',
+      appLabel: 'Bank Mobile',
+      isSave: true,
+      saveUsername: 'anna@bank.ch',
+    );
+    final services = MintaServices(
+      monitor: monitor,
+      storage: storage,
+      keys: VaultKeys(DartVaultCrypto()),
+      kdf: KdfParams.insecureTestOnly,
+      simulation: storage,
+      autofill: port,
+      autofillRequest: request,
+    );
+    addTearDown(services.dispose);
+
+    await tester.pumpWidget(MintaApp(services: services));
+    expect(find.text('Speichern für Bank Mobile'), findsOneWidget);
+
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Tresor-Stick simulieren'));
+      await Future<void>.delayed(const Duration(milliseconds: 600));
+    });
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), SimulatedStickStorage.demoPassword);
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Entsperren'));
+      await Future<void>.delayed(const Duration(milliseconds: 900));
+    });
+    await tester.pumpAndSettle();
+
+    expect(find.text('Login speichern'), findsOneWidget);
+    expect(find.text('Für die App Bank Mobile'), findsOneWidget);
+    expect(find.text('Mit dieser App verknüpfen'), findsOneWidget);
+    expect(port.toSave, isNull, reason: 'Passwort wird nur einmal abgeholt');
+
+    await tester.tap(find.text('Verschlüsselt speichern'));
+    for (var i = 0; i < 50 && !port.cancelled; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    }
+    await tester.pumpAndSettle();
+    expect(port.cancelled, isTrue, reason: 'Dialog geschlossen');
+    expect(services.lock.vault, isNull, reason: 'sofort gesperrt');
+
+    // Verschlüsselt auf dem Stick: erneut entsperren und nachsehen.
+    await tester.enterText(find.byType(TextField), SimulatedStickStorage.demoPassword);
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Entsperren'));
+      await Future<void>.delayed(const Duration(milliseconds: 900));
+    });
+    await tester.pumpAndSettle();
+    final saved = services.lock.contents!.entries.single;
+    expect(saved.title, 'Bank Mobile');
+    expect(saved.username, 'anna@bank.ch');
+    expect(saved.password, 'S3cret!');
+    expect(saved.apps, ['ch.bank.mobile']);
+    // Zweites Mal: nichts mehr abzuholen.
+    expect(find.text('Nichts mehr zu speichern'), findsOneWidget);
   });
 }

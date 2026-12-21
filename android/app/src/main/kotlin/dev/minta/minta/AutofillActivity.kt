@@ -19,11 +19,33 @@ class AutofillActivity : MintaActivity() {
 
     override fun getDartEntrypointFunctionName(): String = "autofillMain"
 
+    /** Zu speichernder Login (nur im Speichermodus), einmal aus [PendingSave] geholt. */
+    private var toSave: PendingSave.Login? = null
+    private var tokenTaken = false
+
+    private val isSave: Boolean get() = intent.getStringExtra(EXTRA_MODE) == MODE_SAVE
+
+    private fun saveLogin(): PendingSave.Login? {
+        if (!tokenTaken) {
+            tokenTaken = true
+            toSave = PendingSave.take(intent.getStringExtra(EXTRA_TOKEN))
+        }
+        return toSave
+    }
+
+    override fun onDestroy() {
+        toSave = null
+        super.onDestroy()
+    }
+
     override fun onAutofill(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
             "request" -> result.success(
                 mapOf(
-                    "package" to intent.getStringExtra(EXTRA_PACKAGE),
+                    "mode" to (if (isSave) MODE_SAVE else "fill"),
+                    // Im Speichermodus ohne abholbaren Login gibt es nichts zu tun.
+                    "package" to if (isSave && saveLogin() == null) null else intent.getStringExtra(EXTRA_PACKAGE),
+                    "saveUser" to if (isSave) saveLogin()?.username else null,
                     "domain" to intent.getStringExtra(EXTRA_DOMAIN),
                     "scheme" to intent.getStringExtra(EXTRA_SCHEME),
                     "label" to appLabel(intent.getStringExtra(EXTRA_PACKAGE)),
@@ -31,6 +53,12 @@ class AutofillActivity : MintaActivity() {
                     "hasPassword" to ids(EXTRA_PASSWORD_IDS).isNotEmpty(),
                 ),
             )
+            "saveData" -> {
+                // Passwort erst nach dem Entsperren an Dart, danach vergessen.
+                val login = if (isSave) saveLogin() else null
+                toSave = null
+                result.success(login?.let { mapOf("username" to it.username, "password" to it.password) })
+            }
             "fill" -> {
                 val user = call.argument<String>("username") ?: ""
                 val password = call.argument<String>("password") ?: ""
@@ -94,5 +122,8 @@ class AutofillActivity : MintaActivity() {
         const val EXTRA_SCHEME = "minta.scheme"
         const val EXTRA_USER_IDS = "minta.userIds"
         const val EXTRA_PASSWORD_IDS = "minta.passwordIds"
+        const val EXTRA_MODE = "minta.mode"
+        const val EXTRA_TOKEN = "minta.token"
+        const val MODE_SAVE = "save"
     }
 }

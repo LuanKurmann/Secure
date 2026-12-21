@@ -3,4 +3,5 @@
     <string name="autofill_label">Minta</string>
     <string name="autofill_open">Mit Minta ausfüllen</string>
     <string name="autofill_filled">Ausgefüllt</string>
+    <string name="autofill_save_failed">Minta konnte den Login nicht übernehmen.</string>
 </resources>

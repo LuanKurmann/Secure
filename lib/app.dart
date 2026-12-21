@@ -11,6 +11,7 @@ import 'core/storage/stick_storage.dart';
 import 'core/vault/vault.dart';
 import 'core/vault/vault_repository.dart';
 import 'features/autofill/autofill_picker_screen.dart';
+import 'features/autofill/autofill_save_screen.dart';
 import 'features/connect/connect_screen.dart';
 import 'features/setup/setup_screen.dart';
 import 'features/sync/sync_screen.dart';
@@ -121,6 +122,10 @@ class _Root extends StatelessWidget {
           VaultLockState.needsAccess => const ConnectScreen(key: ValueKey('connect')),
           VaultLockState.needsSetup => SetupScreen(key: ValueKey('setup-${lock.stick?.id}')),
           VaultLockState.locked => UnlockScreen(key: ValueKey('unlock-${lock.stick?.id}')),
+          VaultLockState.unlocked when autofill != null && autofill.isSave => AutofillSaveScreen(
+            key: const ValueKey('autofill-save'),
+            request: autofill,
+          ),
           VaultLockState.unlocked when autofill != null => AutofillPickerScreen(
             key: const ValueKey('autofill'),
             request: autofill,

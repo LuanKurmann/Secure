@@ -9,7 +9,8 @@ import androidx.annotation.RequiresApi
 
 /**
  * Sucht in der Bildschirmstruktur einer fremden App die Login-Felder.
- * Liest nur Feldtypen und Hinweise – nie die Inhalte der Felder.
+ * Liest nur Feldtypen und Hinweise – Inhalte nur über [valueOf], und das
+ * nur, wenn der Nutzer „In Minta speichern“ gewählt hat.
  */
 @RequiresApi(26)
 class AutofillParser(private val structure: AssistStructure) {
@@ -70,6 +71,29 @@ class AutofillParser(private val structure: AssistStructure) {
             }
         }
         for (i in 0 until node.childCount) visit(node.getChildAt(i))
+    }
+
+    /**
+     * Nur fürs Speichern (der Nutzer hat „Speichern“ bestätigt): Text der
+     * angegebenen Felder. Bei mehreren Feldern zählt das erste nicht leere.
+     */
+    fun valueOf(ids: List<AutofillId>): String {
+        val wanted = ids.toSet()
+        var found: String? = null
+        fun walk(node: AssistStructure.ViewNode) {
+            if (found != null) return
+            val id = node.autofillId
+            if (id != null && id in wanted) {
+                val v = node.autofillValue
+                if (v != null && v.isText) {
+                    val t = v.textValue.toString()
+                    if (t.isNotEmpty()) { found = t; return }
+                }
+            }
+            for (i in 0 until node.childCount) walk(node.getChildAt(i))
+        }
+        for (i in 0 until structure.windowNodeCount) walk(structure.getWindowNodeAt(i).rootViewNode)
+        return found ?: ""
     }
 
     private enum class Kind { USERNAME, MAYBE_USERNAME, PASSWORD, TEXT, OTHER }

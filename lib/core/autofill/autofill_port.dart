@@ -8,6 +8,8 @@ final class AutofillRequest {
     this.appLabel = '',
     this.hasUsername = true,
     this.hasPassword = true,
+    this.isSave = false,
+    this.saveUsername = '',
   });
 
   /// Android-Paket der anfragenden App, z. B. `com.android.chrome`.
@@ -20,6 +22,14 @@ final class AutofillRequest {
   final String appLabel;
   final bool hasUsername;
   final bool hasPassword;
+
+  /// `true`: Die App hat einen neu eingetippten Login gemeldet, der in Minta
+  /// gespeichert werden soll (statt etwas auszufüllen).
+  final bool isSave;
+
+  /// Benutzername des zu speichernden Logins (das Passwort kommt erst nach
+  /// dem Entsperren über [AutofillPort.saveData]).
+  final String saveUsername;
 
   /// Bekannte Browser: Nur bei ihnen ist [webDomain] vertrauenswürdig.
   /// Jede andere App kann eine beliebige Domain vorgeben (Phishing).
@@ -65,6 +75,9 @@ abstract interface class AutofillPort {
   /// Schliesst den Dialog ohne Ausfüllen.
   Future<void> cancel();
 
+  /// Nur im Speichermodus und nur einmal: der neu eingetippte Login.
+  Future<({String username, String password})?> saveData();
+
   Future<AutofillStatus> status();
 
   /// Öffnet die Android-Einstellung „Autofill-Dienst“.
@@ -84,7 +97,16 @@ final class AndroidAutofillPort implements AutofillPort {
       appLabel: (m['label'] as String?) ?? '',
       hasUsername: (m['hasUser'] as bool?) ?? false,
       hasPassword: (m['hasPassword'] as bool?) ?? false,
+      isSave: m['mode'] == 'save',
+      saveUsername: (m['saveUser'] as String?) ?? '',
     );
+  }
+
+  @override
+  Future<({String username, String password})?> saveData() async {
+    final m = await _channel.invokeMapMethod<String, Object?>('saveData');
+    if (m == null) return null;
+    return (username: (m['username'] as String?) ?? '', password: (m['password'] as String?) ?? '');
   }
 
   @override
@@ -114,9 +136,10 @@ final class AndroidAutofillPort implements AutofillPort {
 
 /// Für Tests und Desktop.
 final class FakeAutofillPort implements AutofillPort {
-  FakeAutofillPort({this.pending, this.current = AutofillStatus.unsupported});
+  FakeAutofillPort({this.pending, this.current = AutofillStatus.unsupported, this.toSave});
 
   AutofillRequest? pending;
+  ({String username, String password})? toSave;
   AutofillStatus current;
   ({String username, String password})? filled;
   bool cancelled = false;
@@ -133,6 +156,13 @@ final class FakeAutofillPort implements AutofillPort {
 
   @override
   Future<void> cancel() async => cancelled = true;
+
+  @override
+  Future<({String username, String password})?> saveData() async {
+    final d = toSave;
+    toSave = null;
+    return d;
+  }
 
   @override
   Future<AutofillStatus> status() async => current;

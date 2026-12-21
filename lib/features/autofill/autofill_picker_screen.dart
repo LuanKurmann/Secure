@@ -30,14 +30,18 @@ class AutofillFrame extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 8, 4, 8),
                 child: Row(
                   children: [
-                    Icon(Icons.password_rounded, size: 20, color: c.accentText),
+                    Icon(
+                      request.isSave ? Icons.save_alt_rounded : Icons.password_rounded,
+                      size: 20,
+                      color: c.accentText,
+                    ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Ausfüllen für ${request.displayName}',
+                            '${request.isSave ? 'Speichern' : 'Ausfüllen'} für ${request.displayName}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(fontWeight: FontWeight.w600, color: c.accentText),

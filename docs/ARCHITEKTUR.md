@@ -275,8 +275,18 @@ Desktop-Dateisystem.
     passend“ mit Rückfrage, die den Paketnamen zeigt.
   - **Grenzen (ehrlich):** keine Prüfung der App-Signatur (eine nachgebaute App mit gleichem
     Paketnamen lässt sich nur installieren, wenn das Original fehlt), keine Digital Asset Links
-    (bräuchte Internet). Neue Logins werden noch nicht gespeichert (kein `SaveInfo`). Jedes
-    Ausfüllen braucht Argon2id (≈ 4 s).
+    (bräuchte Internet). Jedes Ausfüllen und Speichern braucht Argon2id (≈ 4 s).
+  - **Neue Logins speichern (0.11.0):** Die Antwort auf eine Ausfüll-Anfrage enthält `SaveInfo`
+    (Passwortfeld Pflicht, Benutzerfeld optional, `FLAG_SAVE_ON_ALL_VIEWS_INVISIBLE`). Tippt der
+    Nutzer ein Passwort ein, das nicht aus Minta stammt, fragt Android nach dem Absenden „In Minta
+    speichern?“. Erst dann liest `onSaveRequest` die Feldinhalte, legt sie nur im Arbeitsspeicher
+    ab (`PendingSave`: zufälliges Token, einmal abholbar, verfällt nach 5 min – nie in einem
+    Intent) und öffnet `AutofillActivity` im Speichermodus. Das Passwort geht erst nach Stick +
+    Master-Passwort an Dart (`saveData`). Der Dialog schlägt vor: bestehenden Login der gleichen
+    Seite/App mit gleichem Benutzer aktualisieren, sonst neu anlegen (Titel = Domain bzw.
+    App-Name; Webseite nur aus Browsern; App-Verknüpfung abschaltbar). Steht genau dieser Login
+    schon drin, zeigt Minta „Schon gespeichert“. Danach sofort gesperrt. Grenze: Kotlin-Strings
+    lassen sich nicht überschreiben; sie liegen bis zur Speicherbereinigung im Prozess.
 - **Texterkennung (umgesetzt, 0.8.0):** Tesseract 5 über Tesseract4Android (Apache 2.0, von
   JitPack, im Gradle-Build auf genau diese Gruppe beschränkt), Sprachmodelle `tessdata_fast`
   Deutsch + Englisch in der App (`assets/tessdata`, unkomprimiert). Kein Google, kein Netz. Die

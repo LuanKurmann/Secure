@@ -6,13 +6,13 @@ offline: keine Cloud, keine INTERNET-Berechtigung und nichts Gespeichertes auf d
 - **Plattformen:** zuerst Android, danach Desktop, später iOS (Flutter)
 - **Krypto:** Argon2id → XChaCha20-Poly1305, 24 Notfall-Wörter (BIP-39); Details und Grenzen in
   [`docs/ARCHITEKTUR.md`](docs/ARCHITEKTUR.md)
-- **Stand:** 0.10.0, Test-Build für Android. Echter Stick, Einrichtung, Entsperren (Argon2id,
+- **Stand:** 0.11.0, Test-Build für Android. Echter Stick, Einrichtung, Entsperren (Argon2id,
   256 MiB), Passwörter, Notizen, 2FA-Codes (QR-Scan), Karten, Ausweise, gescannte Dokumente
   (Kantenerkennung, Geradeziehen, PDF-Export) und verschlüsselte Dateien. Sicherheitsnetz:
   Notfall-Wörter, Passwort ändern, Backup-Stick abgleichen (inkl. Dateien). Autofill in anderen
-  Apps und Browsern (jedes Mal Stick + Passwort). Texterkennung gescannter Seiten (Tesseract, auf
+  Apps und Browsern (jedes Mal Stick + Passwort), auch Speichern neu eingetippter Logins. Texterkennung gescannter Seiten (Tesseract, auf
   dem Gerät, durchsuchbar). Stick-Pflege: Prüfung aller Dateien, Backup-Erinnerung,
-  Platzanzeige. Import aus anderen Passwort-Managern (CSV). Formatieren und das Speichern neuer Logins per Autofill fehlen noch.
+  Platzanzeige. Import aus anderen Passwort-Managern (CSV). Formatieren fehlt noch.
 
 ## Entwickeln
 

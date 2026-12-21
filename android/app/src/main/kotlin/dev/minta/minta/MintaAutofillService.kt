@@ -9,7 +9,9 @@ import android.service.autofill.FillCallback
 import android.service.autofill.FillRequest
 import android.service.autofill.FillResponse
 import android.service.autofill.SaveCallback
+import android.service.autofill.SaveInfo
 import android.service.autofill.SaveRequest
+import android.os.Build
 import android.widget.RemoteViews
 import androidx.annotation.RequiresApi
 import java.util.concurrent.atomic.AtomicInteger
@@ -51,11 +53,65 @@ class MintaAutofillService : AutofillService() {
             for (id in parsed.allIds) setValue(id, null)
             setAuthentication(pending.intentSender)
         }.build()
-        callback.onSuccess(FillResponse.Builder().addDataset(dataset).build())
+        val response = FillResponse.Builder().addDataset(dataset)
+        // Mit SaveInfo fragt Android nach dem Absenden „In Minta speichern?“ –
+        // nur wenn ein Passwort eingetippt wurde, das nicht aus Minta stammt.
+        if (parsed.passwordIds.isNotEmpty()) {
+            var type = SaveInfo.SAVE_DATA_TYPE_PASSWORD
+            if (parsed.usernameIds.isNotEmpty()) type = type or SaveInfo.SAVE_DATA_TYPE_USERNAME
+            val save = SaveInfo.Builder(type, parsed.passwordIds.toTypedArray())
+            if (parsed.usernameIds.isNotEmpty()) save.setOptionalIds(parsed.usernameIds.toTypedArray())
+            // Webseiten blenden das Formular oft nur aus statt die Seite zu wechseln.
+            save.setFlags(SaveInfo.FLAG_SAVE_ON_ALL_VIEWS_INVISIBLE)
+            response.setSaveInfo(save.build())
+        }
+        callback.onSuccess(response.build())
     }
 
-    // Speichern neuer Logins kommt später; ohne SaveInfo ruft Android das nie auf.
-    override fun onSaveRequest(request: SaveRequest, callback: SaveCallback) = callback.onSuccess()
+    /**
+     * Der Nutzer hat „In Minta speichern“ gewählt. Benutzer und Passwort
+     * gehen nur im Arbeitsspeicher an [AutofillActivity]; erst dort wird
+     * nach Stick und Master-Passwort verschlüsselt gespeichert.
+     */
+    override fun onSaveRequest(request: SaveRequest, callback: SaveCallback) {
+        try {
+            val structure = request.fillContexts.lastOrNull()?.structure ?: return callback.onSuccess()
+            val parsed = AutofillParser(structure).parse()
+            if (parsed.packageName == packageName) return callback.onSuccess()
+            val password = parsed.valueOf(parsed.passwordIds)
+            if (password.isEmpty()) return callback.onSuccess()
+            var user = parsed.valueOf(parsed.usernameIds)
+            // Zweistufige Logins: Benutzer stand auf einer früheren Seite.
+            if (user.isEmpty()) {
+                for (ctx in request.fillContexts.dropLast(1).asReversed()) {
+                    val p = AutofillParser(ctx.structure).parse()
+                    user = p.valueOf(p.usernameIds)
+                    if (user.isNotEmpty()) break
+                }
+            }
+            val token = PendingSave.put(PendingSave.Login(user, password))
+            val intent = Intent(this, AutofillActivity::class.java)
+                .putExtra(AutofillActivity.EXTRA_MODE, AutofillActivity.MODE_SAVE)
+                .putExtra(AutofillActivity.EXTRA_TOKEN, token)
+                .putExtra(AutofillActivity.EXTRA_PACKAGE, parsed.packageName)
+                .putExtra(AutofillActivity.EXTRA_DOMAIN, parsed.webDomain)
+                .putExtra(AutofillActivity.EXTRA_SCHEME, parsed.webScheme)
+            if (Build.VERSION.SDK_INT >= 28) {
+                val pending = PendingIntent.getActivity(
+                    this,
+                    requestCodes.incrementAndGet(),
+                    intent,
+                    PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                )
+                callback.onSuccess(pending.intentSender)
+            } else {
+                startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                callback.onSuccess()
+            }
+        } catch (e: Exception) {
+            callback.onFailure(getString(R.string.autofill_save_failed))
+        }
+    }
 
     companion object {
         private val requestCodes = AtomicInteger()
