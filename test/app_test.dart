@@ -8,6 +8,7 @@ import 'package:minta/core/storage/stick_monitor.dart';
 import 'package:minta/core/storage/stick_storage.dart';
 import 'package:minta/core/files/file_port.dart';
 import 'package:minta/core/scan/scan_image.dart';
+import 'package:minta/core/vault/bip39_english.dart';
 import 'package:minta/core/vault/entry.dart';
 import 'package:minta/core/vault/vault_files.dart';
 import 'package:minta/core/vault/vault.dart';
@@ -268,12 +269,24 @@ void main() {
     await tester.pump();
     expect(find.textContaining('Unbekannt: Wort 1'), findsOneWidget);
 
-    final partial = words.first.substring(0, 3);
-    await tester.enterText(find.byType(TextField), partial);
+    // Erstes Wort der Phrase, das sich über Vorschläge ergänzen lässt: kürzester
+    // Anfang, der selbst kein Wort ist und das Wort unter den 4 Vorschlägen zeigt.
+    String? partialOf(String word) {
+      for (var n = 2; n < word.length; n++) {
+        final p = word.substring(0, n);
+        if (bip39English.contains(p)) continue;
+        if (bip39English.where((w) => w.startsWith(p)).take(4).contains(word)) return p;
+      }
+      return null;
+    }
+
+    final chipWord = words.firstWhere((w) => partialOf(w) != null);
+    await tester.enterText(find.byType(TextField), partialOf(chipWord)!);
     await tester.pump();
-    expect(find.widgetWithText(ActionChip, words.first), findsOneWidget);
-    await tester.tap(find.widgetWithText(ActionChip, words.first));
+    expect(find.widgetWithText(ActionChip, chipWord), findsOneWidget);
+    await tester.tap(find.widgetWithText(ActionChip, chipWord));
     await tester.pump();
+    expect(find.textContaining(chipWord), findsWidgets);
 
     await tester.enterText(find.byType(TextField), '${words.first} ${words.skip(1).join(' ')}');
     await tester.pump();

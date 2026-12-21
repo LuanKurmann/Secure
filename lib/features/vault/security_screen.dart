@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import '../../core/autofill/autofill_port.dart';
 import '../../core/vault/vault.dart';
 import '../../theme/minta_colors.dart';
 import '../../widgets/new_password_form.dart';
@@ -51,6 +52,8 @@ class SecurityScreen extends StatelessWidget {
               child: const Text('Passwort ändern'),
             ),
           ),
+          const SizedBox(height: 12),
+          const _AutofillSection(),
           const SizedBox(height: 24),
           Text('Technik', style: text.titleMedium),
           const SizedBox(height: 8),
@@ -83,6 +86,57 @@ class SecurityScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Autofill: Status und Weg in die Android-Einstellung.
+class _AutofillSection extends StatefulWidget {
+  const _AutofillSection();
+
+  @override
+  State<_AutofillSection> createState() => _AutofillSectionState();
+}
+
+class _AutofillSectionState extends State<_AutofillSection> {
+  AutofillStatus? _status;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _refresh();
+  }
+
+  Future<void> _refresh() async {
+    final s = await MintaScope.of(context).autofill.status();
+    if (mounted) setState(() => _status = s);
+  }
+
+  /// Öffnet die Android-Einstellung. Minta sperrt dabei wie bei jedem
+  /// Verlassen der App – bewusst keine Ausnahme.
+  Future<void> _enable() => MintaScope.of(context).autofill.enable();
+
+  @override
+  Widget build(BuildContext context) {
+    final status = _status;
+    if (status == null || status == AutofillStatus.unsupported) return const SizedBox.shrink();
+    final on = status == AutofillStatus.on;
+    return _Section(
+      icon: Icons.password_rounded,
+      title: on ? 'Autofill ist aktiv' : 'Autofill',
+      body: on
+          ? 'Minta schlägt sich in Login-Feldern anderer Apps vor. Zum Ausfüllen braucht es '
+                'jedes Mal den Stick und dein Master-Passwort.'
+          : 'Logins direkt in anderen Apps und im Browser ausfüllen. Minta merkt sich dafür '
+                'nichts auf dem Handy: jedes Mal Stick und Master-Passwort. Beim Öffnen der '
+                'Android-Einstellung sperrt Minta.',
+      child: on
+          ? OutlinedButton(onPressed: _enable, child: const Text('Einstellung öffnen'))
+          : FilledButton.icon(
+              onPressed: _enable,
+              icon: const Icon(Icons.toggle_on_rounded),
+              label: const Text('Minta als Autofill wählen'),
+            ),
     );
   }
 }

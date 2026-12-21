@@ -174,10 +174,7 @@ class _CropScreenState extends State<CropScreen> {
               child: SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: c.mint,
-                    foregroundColor: c.onMint,
-                  ),
+                  style: FilledButton.styleFrom(backgroundColor: c.mint, foregroundColor: c.onMint),
                   onPressed: _busy ? null : _done,
                   child: _busy
                       ? const SizedBox.square(

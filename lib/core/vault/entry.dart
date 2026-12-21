@@ -42,6 +42,7 @@ final class VaultEntry {
     this.otp = '',
     this.fields = const {},
     this.files = const [],
+    this.apps = const [],
   });
 
   /// 128 Bit zufällig, hex.
@@ -63,6 +64,9 @@ final class VaultEntry {
 
   /// Verschlüsselte Dateien: Seiten eines Scans (Bilder) oder Anhänge.
   final List<FileRef> files;
+
+  /// Android-Apps (Paketnamen), für die der Nutzer diesen Login bestätigt hat.
+  final List<String> apps;
   final DateTime created;
   final DateTime updated;
 
@@ -75,6 +79,7 @@ final class VaultEntry {
     String? otp,
     Map<String, String>? fields,
     List<FileRef>? files,
+    List<String>? apps,
     DateTime? updated,
   }) => VaultEntry(
     id: id,
@@ -88,6 +93,7 @@ final class VaultEntry {
     otp: otp ?? this.otp,
     fields: fields ?? this.fields,
     files: files ?? this.files,
+    apps: apps ?? this.apps,
     updated: updated ?? this.updated,
   );
 
@@ -130,6 +136,7 @@ final class VaultEntry {
           if (f.value.isNotEmpty) f.key: f.value,
       },
     if (files.isNotEmpty) 'files': [for (final f in files) f.toJson()],
+    if (apps.isNotEmpty) 'apps': apps,
     'created': created.toUtc().toIso8601String(),
     'updated': updated.toUtc().toIso8601String(),
   };
@@ -151,6 +158,7 @@ final class VaultEntry {
       for (final f in (j['files'] as List<Object?>?) ?? const [])
         FileRef.fromJson(f! as Map<String, Object?>),
     ],
+    apps: [for (final a in (j['apps'] as List<Object?>?) ?? const []) a! as String],
     created: DateTime.parse(j['created']! as String),
     updated: DateTime.parse(j['updated']! as String),
   );

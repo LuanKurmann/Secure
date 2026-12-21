@@ -99,80 +99,99 @@ class _ConnectScreenState extends State<ConnectScreen> {
 
         return Scaffold(
           body: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(28, 24, 28, 28),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      Text('Minta', style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-                      const Spacer(),
-                      const _Chip(icon: Icons.wifi_off_rounded, label: 'Offline'),
-                    ],
-                  ),
-                  const Spacer(),
-                  const _PulsingLogo(),
-                  const SizedBox(height: 40),
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 300),
-                    child: Column(
-                      key: ValueKey(state),
-                      children: [
-                        Text(title, style: text.headlineMedium, textAlign: TextAlign.center),
-                        const SizedBox(height: 12),
-                        Text(
-                          body,
-                          style: text.bodyMedium?.copyWith(height: 1.5),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (error != null) ...[
-                    const SizedBox(height: 16),
-                    Text(
-                      error,
-                      style: TextStyle(color: c.dangerText),
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                  const Spacer(),
-                  if (state == VaultLockState.needsAccess) ...[
-                    if (lock.stick != null)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: Text('Erkannt: ${lock.stick!.label}', style: text.bodySmall),
+            // Scrollt nur, wenn der Platz nicht reicht (kleine Fenster, Autofill-Leiste).
+            child: LayoutBuilder(
+              builder: (context, box) => SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: box.maxHeight),
+                  child: IntrinsicHeight(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(28, 24, 28, 28),
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              Text(
+                                'Minta',
+                                style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                              ),
+                              const Spacer(),
+                              const _Chip(icon: Icons.wifi_off_rounded, label: 'Offline'),
+                            ],
+                          ),
+                          const Spacer(),
+                          const _PulsingLogo(),
+                          const SizedBox(height: 40),
+                          AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 300),
+                            child: Column(
+                              key: ValueKey(state),
+                              children: [
+                                Text(
+                                  title,
+                                  style: text.headlineMedium,
+                                  textAlign: TextAlign.center,
+                                ),
+                                const SizedBox(height: 12),
+                                Text(
+                                  body,
+                                  style: text.bodyMedium?.copyWith(height: 1.5),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                          ),
+                          if (error != null) ...[
+                            const SizedBox(height: 16),
+                            Text(
+                              error,
+                              style: TextStyle(color: c.dangerText),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                          const Spacer(),
+                          if (state == VaultLockState.needsAccess) ...[
+                            if (lock.stick != null)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: Text('Erkannt: ${lock.stick!.label}', style: text.bodySmall),
+                              ),
+                            FilledButton.icon(
+                              onPressed: _requesting ? null : _requestAccess,
+                              icon: const Icon(Icons.usb_rounded),
+                              label: const Text('Stick auswählen'),
+                            ),
+                          ] else if (state == VaultLockState.noStick &&
+                              services.monitor is StickDiagnostics) ...[
+                            TextButton.icon(
+                              onPressed: () =>
+                                  _showDiagnostics(services.monitor as StickDiagnostics),
+                              icon: const Icon(Icons.bug_report_outlined, size: 18),
+                              label: const Text('Stick wird nicht erkannt? Diagnose'),
+                            ),
+                          ] else if (state == VaultLockState.noStick &&
+                              services.simulation != null) ...[
+                            FilledButton.icon(
+                              onPressed: () => _simulate(withVault: true),
+                              icon: const Icon(Icons.usb_rounded),
+                              label: const Text('Tresor-Stick simulieren'),
+                            ),
+                            const SizedBox(height: 10),
+                            OutlinedButton(
+                              onPressed: () => _simulate(withVault: false),
+                              child: const Text('Neuen Stick simulieren'),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Simulation · Passwort: ${SimulatedStickStorage.demoPassword}',
+                              style: text.bodySmall?.copyWith(color: c.textMuted),
+                            ),
+                          ],
+                        ],
                       ),
-                    FilledButton.icon(
-                      onPressed: _requesting ? null : _requestAccess,
-                      icon: const Icon(Icons.usb_rounded),
-                      label: const Text('Stick auswählen'),
                     ),
-                  ] else if (state == VaultLockState.noStick &&
-                      services.monitor is StickDiagnostics) ...[
-                    TextButton.icon(
-                      onPressed: () => _showDiagnostics(services.monitor as StickDiagnostics),
-                      icon: const Icon(Icons.bug_report_outlined, size: 18),
-                      label: const Text('Stick wird nicht erkannt? Diagnose'),
-                    ),
-                  ] else if (state == VaultLockState.noStick && services.simulation != null) ...[
-                    FilledButton.icon(
-                      onPressed: () => _simulate(withVault: true),
-                      icon: const Icon(Icons.usb_rounded),
-                      label: const Text('Tresor-Stick simulieren'),
-                    ),
-                    const SizedBox(height: 10),
-                    OutlinedButton(
-                      onPressed: () => _simulate(withVault: false),
-                      child: const Text('Neuen Stick simulieren'),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Simulation · Passwort: ${SimulatedStickStorage.demoPassword}',
-                      style: text.bodySmall?.copyWith(color: c.textMuted),
-                    ),
-                  ],
-                ],
+                  ),
+                ),
               ),
             ),
           ),

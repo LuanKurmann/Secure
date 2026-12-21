@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autofill_label">Minta</string>
+    <string name="autofill_open">Mit Minta ausfüllen</string>
+    <string name="autofill_filled">Ausgefüllt</string>
+</resources>

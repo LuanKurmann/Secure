@@ -193,7 +193,35 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
           children: [_Row(label: 'Notiz', value: e.notes)],
         ),
       ],
+      if (e.apps.isNotEmpty) ...[
+        const SizedBox(height: 16),
+        _Card(
+          children: [
+            for (final app in e.apps)
+              _Row(
+                label: 'Ausfüllen in App',
+                value: app,
+                mono: true,
+                trailing: IconButton(
+                  tooltip: 'Verknüpfung entfernen',
+                  icon: const Icon(Icons.link_off_rounded),
+                  onPressed: () => _unlinkApp(e, app),
+                ),
+              ),
+          ],
+        ),
+      ],
     ];
+  }
+
+  Future<void> _unlinkApp(VaultEntry e, String app) async {
+    final contents = MintaScope.of(context).lock.contents;
+    try {
+      await contents?.upsert(e.copyWith(apps: [...e.apps]..remove(app), updated: DateTime.now()));
+      if (mounted) showToast(context, 'Verknüpfung entfernt');
+    } on Object catch (err) {
+      if (mounted) showToast(context, 'Speichern fehlgeschlagen: $err', error: true);
+    }
   }
 
   List<Widget> _note(VaultEntry e) => [

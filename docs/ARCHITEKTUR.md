@@ -36,7 +36,7 @@ Logo-Varianten). Dieses Dokument beschreibt, wie er technisch umgesetzt wird.
    Argon2id macht Offline-Raten teuer.
 2. **Verlorenes oder gestohlenes Handy** – auf dem Handy liegt nichts Verwertbares.
 3. **Andere Apps auf dem Handy** – Screenshots blockiert (`FLAG_SECURE`), Zwischenablage als
-   „sensitiv“ markiert und nach 20 s geleert, Autofill nur an verifizierte Apps.
+   „sensitiv“ markiert und nach 30 s geleert, Autofill nur nach Bestätigung (siehe §6).
 4. **Manipulierter Stick** – jeder Block ist authentifiziert verschlüsselt (AEAD); veränderte
    Daten werden erkannt, nicht stillschweigend gelesen.
 5. **Zukünftige Quantencomputer** – siehe Abschnitt 4.3.
@@ -234,8 +234,22 @@ Desktop-Dateisystem.
   Dafür ist libaums (USB-Mass-Storage im Userspace, kein Root nötig) vorgesehen → **Spike**.
 - **Schutz:** `FLAG_SECURE`, Tastatur ohne Lernen (`enableIMEPersonalizedLearning: false`),
   Zwischenablage mit `EXTRA_IS_SENSITIVE` (Android 13+), die nach 30 s geleert wird (umgesetzt).
-- **Autofill:** eigener `AutofillService`. Die Zuordnung prüft Paketname + Signatur-Hash bzw. die
-  Domain (Digital Asset Links). Das Einfüllen öffnet eine Minta-Activity (Passwort + Stick).
+- **Autofill (umgesetzt, 0.7.0):** eigener `AutofillService` (`MintaAutofillService.kt`). Er
+  kennt keine Daten: Er sucht nur die Login-Felder (Autofill-Hinweise, HTML-Attribute,
+  Eingabetyp, Feldnamen – nie Feldinhalte) und bietet „Mit Minta ausfüllen“ an. Ein Tippen öffnet
+  `AutofillActivity` mit eigener Flutter-Engine (Einstieg `autofillMain`): Stick → Master-Passwort
+  → Login wählen. Danach füllt Android die Felder, Minta sperrt sofort und die Engine wird
+  verworfen. Verlassen des Dialogs sperrt wie überall.
+  - **Zuordnung:** Eine Web-Domain zählt nur aus bekannten Browsern (Liste in
+    `autofill_port.dart`) und nur bei gleicher registrierbarer Domain (`login.bank.ch` ~
+    `bank.ch`). Jede andere App kann eine beliebige Domain vorgeben – dort zählt nur eine
+    Verknüpfung, die der Nutzer selbst bestätigt hat (Paketname, im Eintrag als `apps`
+    verschlüsselt gespeichert, im Detail entfernbar). Namensähnlichkeit ergibt nur „vielleicht
+    passend“ mit Rückfrage, die den Paketnamen zeigt.
+  - **Grenzen (ehrlich):** keine Prüfung der App-Signatur (eine nachgebaute App mit gleichem
+    Paketnamen lässt sich nur installieren, wenn das Original fehlt), keine Digital Asset Links
+    (bräuchte Internet). Neue Logins werden noch nicht gespeichert (kein `SaveInfo`). Jedes
+    Ausfüllen braucht Argon2id (≈ 4 s).
 - **Scanner/OCR:** CameraX + Kantenerkennung (OpenCV) + ML Kit Text Recognition im
   „bundled“-Modus (Modell in der App, kein Netz). Bilder bleiben nur im RAM.
 - **Scanner:** Bild direkt aus dem CameraX-Datenstrom (YUV, 4K-Vorgabe) – es entsteht keine

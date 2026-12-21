@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'core/autofill/autofill_port.dart';
 import 'core/crypto/vault_crypto.dart';
 import 'core/files/file_port.dart';
 import 'core/security/clipboard_guard.dart';
@@ -8,6 +9,7 @@ import 'core/storage/stick_monitor.dart';
 import 'core/storage/stick_storage.dart';
 import 'core/vault/vault.dart';
 import 'core/vault/vault_repository.dart';
+import 'features/autofill/autofill_picker_screen.dart';
 import 'features/connect/connect_screen.dart';
 import 'features/setup/setup_screen.dart';
 import 'features/sync/sync_screen.dart';
@@ -25,9 +27,12 @@ final class MintaServices {
     this.simulation,
     ClipboardGuard? clipboard,
     FilePort? files,
+    AutofillPort? autofill,
+    this.autofillRequest,
   }) : lock = LockController(monitor, VaultRepository(storage)),
        clipboard = clipboard ?? ClipboardGuard(),
-       files = files ?? FakeFilePort();
+       files = files ?? FakeFilePort(),
+       autofill = autofill ?? FakeAutofillPort();
 
   final StickMonitor monitor;
   final VaultKeys keys;
@@ -36,6 +41,12 @@ final class MintaServices {
 
   /// Datei-Import/-Export über die System-Dateiauswahl.
   final FilePort files;
+
+  /// Autofill-Dienst (Status, Ausfüllen).
+  final AutofillPort autofill;
+
+  /// Gesetzt, wenn Minta als Autofill-Dialog für eine andere App läuft.
+  final AutofillRequest? autofillRequest;
 
   /// Argon2id-Stärke für neue Tresore.
   final KdfParams kdf;
@@ -78,6 +89,9 @@ class MintaApp extends StatelessWidget {
         theme: buildMintaTheme(Brightness.light),
         darkTheme: buildMintaTheme(Brightness.dark),
         home: const _Root(),
+        builder: services.autofillRequest == null
+            ? null
+            : (context, child) => AutofillFrame(request: services.autofillRequest!, child: child!),
       ),
     );
   }
@@ -89,7 +103,9 @@ class _Root extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lock = MintaScope.of(context).lock;
+    final services = MintaScope.of(context);
+    final lock = services.lock;
+    final autofill = services.autofillRequest;
     return ListenableBuilder(
       listenable: lock,
       builder: (context, _) {
@@ -99,6 +115,10 @@ class _Root extends StatelessWidget {
           VaultLockState.needsAccess => const ConnectScreen(key: ValueKey('connect')),
           VaultLockState.needsSetup => SetupScreen(key: ValueKey('setup-${lock.stick?.id}')),
           VaultLockState.locked => UnlockScreen(key: ValueKey('unlock-${lock.stick?.id}')),
+          VaultLockState.unlocked when autofill != null => AutofillPickerScreen(
+            key: const ValueKey('autofill'),
+            request: autofill,
+          ),
           VaultLockState.unlocked => const VaultShell(key: ValueKey('vault')),
           VaultLockState.syncing => const SyncScreen(key: ValueKey('sync')),
         };
