@@ -5,70 +5,45 @@ disk:7,304
 [run.sh] Formatiere disk:7,304 als Wechseldatenträger
 [run.sh] Volumes:
 private mounted null
-public:7,305 mounted 4BD1-1D17
+public:7,305 mounted C987-1DF6
 emulated;0 mounted null
-public:253,81 mounted 47BF-1D17
-[run.sh] Ordner minta-stick auf 4BD1-1D17
-[run.sh] Ordner minta-stick auf 47BF-1D17
+public:253,81 mounted 7600-1DF6
+[run.sh] Ordner minta-stick auf C987-1DF6
+[run.sh] Ordner minta-stick auf 7600-1DF6
 Performing Streamed Install
 Success
 Performing Streamed Install
 Success
-[21:46:30] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
-[21:46:31] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '47BF-1D17'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': '4BD1-1D17'}]
-[21:46:32] Stick stick_b (public:7,305) → unmounted
-[21:46:32] ▶ 01 Stick erkannt und freigegeben
-[21:46:49]   → ok (17 s) 
-[21:46:49] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern
-[21:47:53]   → ok (63 s) 
-[21:47:53] ▶ 03 Nur Kamera-Berechtigung
-[21:47:53] Berechtigungen: ['android.permission.CAMERA', 'dev.minta.minta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
-[21:47:53]   → ok (0 s) 
-[21:47:53] ▶ 04 Verlassen sperrt, Entsperren klappt
-[21:48:19] Entsperrt in 20.4 s
-[21:48:20]   → ok (28 s) 
-[21:48:20] ▶ 05 Login anlegen und finden
-[21:48:40]   → ok (20 s) 
-[21:48:40] ▶ 06 2FA-Code per Schlüssel
-[21:48:54]   → ok (14 s) 
-[21:48:54] ▶ 07 Karte: Prüfziffer, Kartenart, verdeckte Nummer
-[21:49:13]   → ok (19 s) 
-[21:49:13] ▶ 08 Suche findet Inhaber, nie Kartennummern
-[21:49:27]   → ok (14 s) 
-[21:49:27] ▶ 09 CSV-Import mit Löschen der Datei
-[21:50:02] Traceback (most recent call last):
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 799, in main
-    fn()
-    ~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 531, in t_import
-    see('Erkannt: Bitwarden', 20)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 135, in see
-    raise Fail(f'„{text}“ nicht gesehen (nach {timeout} s)')
-Fail: „Erkannt: Bitwarden“ nicht gesehen (nach 20 s)
-
-[21:50:02]   → fehler (35 s) Fail: „Erkannt: Bitwarden“ nicht gesehen (nach 20 s)
-[21:50:05] Stick stick_a (public:253,81) → mounted
-[21:50:05] ▶ 10 Dokument aus Foto, Texterkennung, Suche
-[21:50:36] Entsperrt in 23.5 s
-[21:51:07] Traceback (most recent call last):
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 799, in main
-    fn()
-    ~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 567, in t_ocr
-    see('Zuschneiden', 20)
-    ~~~^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 135, in see
-    raise Fail(f'„{text}“ nicht gesehen (nach {timeout} s)')
-Fail: „Zuschneiden“ nicht gesehen (nach 20 s)
-
-[21:51:07]   → fehler (62 s) Fail: „Zuschneiden“ nicht gesehen (nach 20 s)
-[21:51:10] Stick stick_a (public:253,81) → mounted
-[21:51:10] ▶ 11 Kamera: Erlaubnis und Seite scannen
-[21:51:33] Entsperrt in 17.2 s
-[21:52:06]   → ok (56 s) 
-[21:52:06] ▶ 12 2FA per QR-Code (Virtual Scene)
-[21:52:48] Traceback (most recent call last):
+[22:13:10] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
+[22:13:11] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '7600-1DF6'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': 'C987-1DF6'}]
+[22:13:11] Stick stick_b (public:7,305) → unmounted
+[22:13:11] ▶ 01 Stick erkannt und freigegeben
+[22:13:24]   → ok (13 s) 
+[22:13:24] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern
+[22:14:21]   → ok (57 s) 
+[22:14:21] ▶ 03 Nur Kamera-Berechtigung
+[22:14:21] Berechtigungen: ['android.permission.CAMERA', 'dev.minta.minta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
+[22:14:21]   → ok (0 s) 
+[22:14:21] ▶ 04 Verlassen sperrt, Entsperren klappt
+[22:14:40] Entsperrt in 13.1 s
+[22:14:41]   → ok (19 s) 
+[22:14:41] ▶ 05 Login anlegen und finden
+[22:14:59]   → ok (18 s) 
+[22:14:59] ▶ 06 2FA-Code per Schlüssel
+[22:15:11]   → ok (13 s) 
+[22:15:11] ▶ 07 Karte: Prüfziffer, Kartenart, verdeckte Nummer
+[22:15:28]   → ok (17 s) 
+[22:15:28] ▶ 08 Suche findet Inhaber, nie Kartennummern
+[22:15:42]   → ok (13 s) 
+[22:15:42] ▶ 09 CSV-Import mit Löschen der Datei
+[22:16:16]   → ok (34 s) 
+[22:16:16] ▶ 10 Dokument aus Foto, Texterkennung, Suche
+[22:16:48]   → ok (32 s) 
+[22:16:48] ▶ 11 Kamera: Erlaubnis und Seite scannen
+[22:17:09] Entsperrt in 15.2 s
+[22:17:41]   → ok (53 s) 
+[22:17:41] ▶ 12 2FA per QR-Code (Virtual Scene)
+[22:18:22] Traceback (most recent call last):
   File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 799, in main
     fn()
     ~~^^
@@ -76,50 +51,40 @@ Fail: „Zuschneiden“ nicht gesehen (nach 20 s)
     raise Fail('QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)')
 Fail: QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)
 
-[21:52:49]   → unsicher (43 s) Fail: QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)
-[21:52:53] Stick stick_a (public:253,81) → mounted
-[21:52:53] ▶ 13 Autofill einschalten
-[21:53:16] Entsperrt in 17.0 s
-[21:53:21]   → ok (28 s) 
-[21:53:21] ▶ 14 Autofill: neuen Login in Minta speichern
-[21:53:50] Entsperrt in 15.8 s
-[21:53:56]   → ok (35 s) 
-[21:53:56] ▶ 15 Autofill: mit Minta ausfüllen
-[21:54:20] Entsperrt in 16.6 s
-[21:54:30]   → ok (34 s) 
-[21:54:30] ▶ 16 Stick abziehen sperrt sofort
-[21:54:51] Entsperrt in 15.7 s
-[21:54:53] Stick stick_a (public:253,81) → unmounted
-[21:54:55] Stick stick_a (public:253,81) → mounted
-[21:55:13] Entsperrt in 16.9 s
-[21:55:14]   → ok (45 s) 
-[21:55:14] ▶ 17 Stick-Pflege: Prüfung
-[21:55:19]   → ok (4 s) 
-[21:55:19] ▶ 18 Backup abgleichen und Backup-Stick öffnen
-[21:55:27] Stick stick_a (public:253,81) → unmounted
-[21:55:28] Stick stick_b (public:7,305) → mounted
-[21:55:59] Entsperrt in 16.5 s
-[21:56:17] Traceback (most recent call last):
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 799, in main
-    fn()
-    ~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 713, in t_backup
-    see('CI Brief', 10)
-    ~~~^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 135, in see
-    raise Fail(f'„{text}“ nicht gesehen (nach {timeout} s)')
-Fail: „CI Brief“ nicht gesehen (nach 10 s)
-
-[21:56:17]   → fehler (58 s) Fail: „CI Brief“ nicht gesehen (nach 10 s)
-[21:56:21] Stick stick_a (public:253,81) → mounted
-[21:56:21] ▶ 19 Abgleich-Zeitfenster läuft nach 60 s ab
-[21:56:43] Entsperrt in 16.2 s
-[21:57:46]   → ok (85 s) 
-[21:57:46] ▶ 20 Master-Passwort ändern
-[21:58:07] Entsperrt in 17.4 s
-[21:58:49] Entsperrt in 14.1 s
-[21:58:50]   → ok (64 s) 
-[21:58:50] ▶ 21 Notfall-Wörter: neues Passwort setzen
-[21:59:33] Entsperrt in 16.1 s
-[21:59:34]   → ok (43 s) 
-[run.sh] Testskript beendet mit 1
+[22:18:23]   → unsicher (42 s) Fail: QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)
+[22:18:25] Stick stick_a (public:253,81) → mounted
+[22:18:25] ▶ 13 Autofill einschalten
+[22:18:44] Entsperrt in 12.9 s
+[22:18:48]   → ok (23 s) 
+[22:18:48] ▶ 14 Autofill: neuen Login in Minta speichern
+[22:19:15] Entsperrt in 13.7 s
+[22:19:20]   → ok (32 s) 
+[22:19:20] ▶ 15 Autofill: mit Minta ausfüllen
+[22:19:41] Entsperrt in 13.4 s
+[22:19:52]   → ok (32 s) 
+[22:19:52] ▶ 16 Stick abziehen sperrt sofort
+[22:20:11] Entsperrt in 13.4 s
+[22:20:12] Stick stick_a (public:253,81) → unmounted
+[22:20:14] Stick stick_a (public:253,81) → mounted
+[22:20:27] Entsperrt in 11.2 s
+[22:20:28]   → ok (36 s) 
+[22:20:28] ▶ 17 Stick-Pflege: Prüfung
+[22:20:32]   → ok (4 s) 
+[22:20:32] ▶ 18 Backup abgleichen und Backup-Stick öffnen
+[22:20:40] Stick stick_a (public:253,81) → unmounted
+[22:20:41] Stick stick_b (public:7,305) → mounted
+[22:21:07] Entsperrt in 13.2 s
+[22:21:17] Stick stick_b (public:7,305) → unmounted
+[22:21:18] Stick stick_a (public:253,81) → mounted
+[22:21:18]   → ok (46 s) 
+[22:21:18] ▶ 19 Abgleich-Zeitfenster läuft nach 60 s ab
+[22:21:33] Entsperrt in 11.4 s
+[22:22:36]   → ok (77 s) 
+[22:22:36] ▶ 20 Master-Passwort ändern
+[22:22:52] Entsperrt in 13.0 s
+[22:23:30] Entsperrt in 11.1 s
+[22:23:31]   → ok (55 s) 
+[22:23:31] ▶ 21 Notfall-Wörter: neues Passwort setzen
+[22:24:06] Entsperrt in 13.3 s
+[22:24:07]   → ok (36 s) 
+[run.sh] Testskript beendet mit 0
