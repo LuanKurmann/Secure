@@ -1,0 +1,94 @@
+# Minta – Testplan Handy (Stand 0.7.0)
+
+Gilt für die neueste Test-APK (enthält Test 4–7). Nur Testdaten verwenden, bis Phase 6 geklappt hat.
+
+Spalte **Emu** – lässt sich der Schritt später auf einem Android-Emulator automatisieren?
+- **A** = ja, automatisch
+- **T** = teilweise (Emulator-Ersatz nötig, z. B. SD-Karte statt USB-Stick, Testbild statt Kamera)
+- **H** = nur auf echter Hardware sinnvoll
+
+## Vorbereitung
+
+- Zwei USB-C-Sticks (Haupt-Stick mit Tresor, zweiter leer oder mit anderen Dateien)
+- Zettel mit den 24 Notfall-Wörtern
+- Am PC eine Webseite mit Test-QR-Code (TOTP-Demo)
+- APK über die alte Version installieren (Tresor bleibt erhalten)
+
+## Phase 1 – Grundlagen und Berechtigungen
+
+| # | Schritt | Erwartet | Emu |
+|---|---------|----------|-----|
+| 1 | Haupt-Stick anstecken, entsperren | Stick erkannt, Tresor offen; Entsperr-Zeit unter Sicherheit → Technik notieren | T (Zeit: H) |
+| 2 | Android-Einstellungen → Minta → Berechtigungen | Nur Kamera | A |
+| 3 | Minta verlassen (Home) und zurück | Gesperrt | A |
+
+## Phase 2 – 2FA, Karten, Ausweise
+
+| # | Schritt | Erwartet | Emu |
+|---|---------|----------|-----|
+| 4 | + → 2FA-Code → QR-Code scannen | Erlaubnis-Dialog sperrt nicht; Titel/Konto vorbefüllt; Code läuft; Webseite akzeptiert Code | T |
+| 5 | + → 2FA-Code → Schlüssel mit Leerzeichen/Kleinbuchstaben | Funktioniert | A |
+| 6 | Login bearbeiten → 2FA hinzufügen | Auch in Liste „2FA“ | A |
+| 7 | Kamera-Berechtigung entziehen → QR scannen | Verständliche Meldung, Schlüssel-Eingabe geht | A |
+| 8 | Karte anlegen | Gruppierung, Kartenart, „Prüfziffer stimmt nicht“, verdeckte Nummer, Ablaufhinweis ≤ 60 Tage | A |
+| 9 | Ausweis anlegen | Art-Chips, Datum mit Punkten, Ablaufhinweis | A |
+| 10 | Suche | Findet Inhaber/Namen, nie Karten-/Ausweisnummern | A |
+
+## Phase 3 – Scanner und Dokumente
+
+| # | Schritt | Erwartet | Emu |
+|---|---------|----------|-----|
+| 11 | + → Dokument, Blatt auf dunklem Untergrund | Kamera sofort offen; Ecken sitzen? | H (Ablauf: T) |
+| 12 | Filter, Drehen, „Seite übernehmen“ | Funktioniert | A |
+| 13 | Mehrere Seiten, Licht-Knopf, Fertig → Speichern; Blatt auf hellem Tisch | Schärfe, Lesbarkeit, Dauer notieren | H |
+| 14 | Detail: wischen, Vollbild mit Zoom | Funktioniert | A |
+| 15 | Als PDF exportieren | Warnung „unverschlüsselt“; Dateiauswahl sperrt nicht; PDF in anderer App lesbar | T |
+| 16 | Bearbeiten: Seite entfernen/verschieben, nachscannen, Foto importieren | Funktioniert | T |
+
+## Phase 4 – Dateien
+
+| # | Schritt | Erwartet | Emu |
+|---|---------|----------|-----|
+| 17 | + → Datei, mehrere wählen, Foto ansehen, exportieren | Funktioniert | T |
+| 18 | Datei > 64 MB | Mit Hinweis übersprungen | T |
+| 19 | Stick während Scan/Import abziehen | Sofort gesperrt | T |
+
+## Phase 5 – Autofill
+
+| # | Schritt | Erwartet | Emu |
+|---|---------|----------|-----|
+| 20 | Sicherheit → „Minta als Autofill wählen“ | Minta sperrt (gewollt); danach „Autofill ist aktiv“ | A |
+| 21 | Chrome: Autofill-Dienste → „Autofill mit einem anderen Dienst“ | Nur falls kein Vorschlag kommt | A |
+| 22 | Login-Seite in Chrome, Feld antippen | „Mit Minta ausfüllen“ | A |
+| 23 | Antippen → Stick + Passwort → Login unter „Passend“ | Felder gefüllt, Minta gesperrt | T |
+| 24 | Login mit falscher Adresse wählen | Rückfrage „Wirklich ausfüllen?“ | T |
+| 25 | In einer App ausfüllen, „Für diese App merken“ | Nächstes Mal „Passend“; im Eintrag „Ausfüllen in App“ | T |
+| 26 | Abbrechen / Zurück; Stick im Dialog abziehen | Nichts ausgefüllt; gesperrt | T |
+| 27 | Apps ohne Vorschlag, zweistufige Logins | Notieren | H (echte Apps) |
+
+## Phase 6 – Sicherheitsnetz (am Schluss, ändert das Passwort)
+
+| # | Schritt | Erwartet | Emu |
+|---|---------|----------|-----|
+| 28 | Jetzt abgleichen → Stick wechseln → freigeben | „Backup-Stick ist aktuell“ | T |
+| 29 | Abgleich starten, 60 s warten | „Abgleich-Zeit abgelaufen“ | T |
+| 30 | Nur Backup-Stick, entsperren | Alle Einträge, Seiten, Dateien da | T |
+| 31 | Passwort ändern, sperren, neu entsperren | Funktioniert | A |
+| 32 | Notfall-Wörter → neues Passwort | Tresor offen | A |
+| 33 | Erneut abgleichen, Backup-Stick prüfen | Neues Passwort gilt dort | T |
+
+## Was der Emulator nicht ersetzt
+
+- Echte USB-OTG-Erkennung, Abziehen im laufenden Betrieb, langsame Sticks
+- Kamera-Qualität und Kantenerkennung auf echtem Papier
+- Entsperr-Zeit (Argon2id) auf dem echten Handy
+- Verhalten echter Apps beim Autofill
+
+## Automatisierung (geplant)
+
+- Emulator-Image mit Google Play (für Chrome), API 34+
+- Stick-Ersatz: virtuelle SD-Karte des Emulators als Wechseldatenträger; Ein-/Ausstecken per
+  `adb shell sm unmount/mount`
+- Kamera-Ersatz: Emulator-„Virtual Scene“ mit eigenen Bildern (QR-Code, Dokument)
+- Abläufe über mehrere Apps (Android-Dialoge, Dateiauswahl, Chrome, Autofill) mit einem
+  UI-Testwerkzeug, das auch System-Dialoge bedient (z. B. Maestro oder Patrol)
