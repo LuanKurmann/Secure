@@ -1,7 +1,7 @@
 | Test | Ergebnis | Dauer | Fehler |
 |---|---|---|---|
-| 01 Stick erkannt und freigegeben | ✅ ok | 16.3 s |  |
-| 02 Tresor einrichten mit 24 Notfall-Wörtern | ❌ fehler | 20.7 s | Fail: „Wörter anzeigen“ zum Antippen nicht gesehen (nach 10 s) |
+| 01 Stick erkannt und freigegeben | ✅ ok | 13.4 s |  |
+| 02 Tresor einrichten mit 24 Notfall-Wörtern | ❌ fehler | 22.7 s | AttributeError: 'bool' object has no attribute 'attrib' |
 | 03 Nur Kamera-Berechtigung | ⏭️ übersprungen | 0 s |  |
 | 04 Verlassen sperrt, Entsperren klappt | ⏭️ übersprungen | 0 s |  |
 | 05 Login anlegen und finden | ⏭️ übersprungen | 0 s |  |

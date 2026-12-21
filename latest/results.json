@@ -2,14 +2,14 @@
   {
     "test": "01 Stick erkannt und freigegeben",
     "status": "ok",
-    "sekunden": 16.3,
+    "sekunden": 13.4,
     "fehler": ""
   },
   {
     "test": "02 Tresor einrichten mit 24 Notfall-Wörtern",
     "status": "fehler",
-    "sekunden": 20.7,
-    "fehler": "Fail: „Wörter anzeigen“ zum Antippen nicht gesehen (nach 10 s)"
+    "sekunden": 22.7,
+    "fehler": "AttributeError: 'bool' object has no attribute 'attrib'"
   },
   {
     "test": "03 Nur Kamera-Berechtigung",

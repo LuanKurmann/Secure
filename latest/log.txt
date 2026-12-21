@@ -5,33 +5,31 @@ disk:7,304
 [run.sh] Formatiere disk:7,304 als Wechseldatenträger
 [run.sh] Volumes:
 private mounted null
-public:7,305 mounted 9913-1BFE
+public:7,305 mounted EB7B-1C0E
 emulated;0 mounted null
-public:253,81 mounted 1B2D-1BFE
-[run.sh] Ordner minta-stick auf 9913-1BFE
-[run.sh] Ordner minta-stick auf 1B2D-1BFE
+public:253,81 mounted 832D-1C0E
+[run.sh] Ordner minta-stick auf EB7B-1C0E
+[run.sh] Ordner minta-stick auf 832D-1C0E
 Performing Streamed Install
 Success
 Performing Streamed Install
 Success
-[20:21:08] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
-[20:21:08] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '1B2D-1BFE'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': '9913-1BFE'}]
-[20:21:10] Stick stick_b (public:7,305) → unmounted
-[20:21:10] ▶ 01 Stick erkannt und freigegeben
-[20:21:26]   → ok (16 s) 
-[20:21:26] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern
-[20:21:46] Traceback (most recent call last):
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 777, in main
+[20:37:19] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
+[20:37:20] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '832D-1C0E'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': 'EB7B-1C0E'}]
+[20:37:20] Stick stick_b (public:7,305) → unmounted
+[20:37:20] ▶ 01 Stick erkannt und freigegeben
+[20:37:34]   → ok (13 s) 
+[20:37:34] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern
+[20:37:56] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 776, in main
     fn()
     ~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 383, in t_setup
-    tap('Wörter anzeigen')
-    ~~~^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 151, in tap
-    raise Fail(f'„{text}“ zum Antippen nicht gesehen (nach {timeout} s)')
-Fail: „Wörter anzeigen“ zum Antippen nicht gesehen (nach 10 s)
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 390, in t_setup
+    w = (el.attrib.get('text') or el.attrib.get('content-desc') or '').strip()
+         ^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'attrib'
 
-[20:21:47]   → fehler (21 s) Fail: „Wörter anzeigen“ zum Antippen nicht gesehen (nach 10 s)
-[20:21:47] Grundlage fehlt – restliche Tests übersprungen
-[20:21:54] Stick stick_a (public:253,81) → mounted
+[20:37:56]   → fehler (23 s) AttributeError: 'bool' object has no attribute 'attrib'
+[20:37:56] Grundlage fehlt – restliche Tests übersprungen
+[20:38:01] Stick stick_a (public:253,81) → mounted
 [run.sh] Testskript beendet mit 1
