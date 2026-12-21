@@ -166,6 +166,24 @@ def tap_any(texts, timeout=10, ci=True):
     raise Fail(f'Keiner von {texts} gesehen')
 
 
+def tap_button(labels, timeout=15):
+    """Knopf in einem System-Dialog: genauer Text, ohne Gross-/Kleinschreibung."""
+    up = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ'
+    lo = 'abcdefghijklmnopqrstuvwxyzäöü'
+    end = time.time() + timeout
+    while time.time() < end:
+        dismiss_nags()
+        for label in labels:
+            t = q(label).lower()
+            els = d.xpath(f'//android.widget.Button[translate(@text,"{up}","{lo}")="{t}"]').all()
+            if els:
+                els[0].click()
+                time.sleep(1)
+                return label
+        time.sleep(0.5)
+    raise Fail(f'Knopf {labels} nicht gesehen')
+
+
 def edits():
     return d.xpath('//android.widget.EditText').all()
 
@@ -246,8 +264,9 @@ def pick_stick_root():
     """Im CI-Build ist die Stick-Wurzel der Ordner minta-stick (siehe StickPlugin.kt)."""
     tap('minta-stick', 20, exact=True)
     time.sleep(1)
-    tap_any(['use this folder', 'diesen ordner verwenden', 'ordner verwenden'], timeout=20)
-    tap_any(['allow', 'zulassen', 'erlauben'], timeout=10)
+    tap_button(['use this folder', 'diesen ordner verwenden'], timeout=20)
+    tap_button(['allow', 'zulassen'], timeout=15)
+    gone('Allow Minta', 10)
 
 
 def unlock(pw=None, timeout=ARGON):
@@ -542,7 +561,7 @@ def t_camera():
     home()
     tap('Neu', exact=True)
     tap('Dokument', exact=True)
-    tap_any(['while using the app', 'während der app-nutzung', 'bei nutzung der app'], timeout=15)
+    tap_button(['while using the app', 'während der app-nutzung'], timeout=15)
     see('Seite aufnehmen', 20)
     time.sleep(4)  # Virtual Scene braucht einen Moment
     snap('11-kamera')
@@ -597,7 +616,7 @@ def t_autofill_save():
     tap('Anmelden', exact=True)
     time.sleep(2)
     snap('14-speichern-frage')
-    tap_any(['save', 'speichern'], timeout=15)
+    tap_button(['save', 'speichern'], timeout=15)
     see('Speichern für', 20)
     unlock()
     see('Login speichern', 20)
