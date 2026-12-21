@@ -25,6 +25,11 @@ for disk in $(adb shell sm list-disks | tr -d '\r'); do
 done
 sleep 8
 log "Volumes:"; adb shell sm list-volumes all | tee -a "$OUT/log.txt"
+# CI-Build: Stick-Wurzel ist der Ordner minta-stick (oberste Ebene einer SD-Karte
+# lässt Android nicht freigeben).
+for uuid in $(adb shell sm list-volumes public | tr -d '\r' | awk '$2=="mounted"{print $3}'); do
+  adb shell mkdir -p "/storage/$uuid/minta-stick" && log "Ordner minta-stick auf $uuid"
+done
 
 # Animationen aus (Flutter folgt der Einstellung „Übergangsanimationen“).
 adb shell settings put global window_animation_scale 0

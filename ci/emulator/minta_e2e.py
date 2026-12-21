@@ -204,6 +204,13 @@ def start_minta():
 def grant_stick():
     """Android-Ordnerauswahl: Stick-Wurzel freigeben."""
     tap('Stick auswählen')
+    pick_stick_root()
+
+
+def pick_stick_root():
+    """Im CI-Build ist die Stick-Wurzel der Ordner minta-stick (siehe StickPlugin.kt)."""
+    tap('minta-stick', 20, exact=True)
+    time.sleep(1)
     tap_any(['use this folder', 'diesen ordner verwenden', 'ordner verwenden'], timeout=20)
     tap_any(['allow', 'zulassen', 'erlauben'], timeout=10)
 
@@ -296,14 +303,14 @@ FIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures')
 TESTS = []
 
 
-def test(name, soft=False):
+def test(name, soft=False, gate=False):
     def deco(fn):
-        TESTS.append((name, fn, soft))
+        TESTS.append((name, fn, soft, gate))
         return fn
     return deco
 
 
-@test('01 Stick erkannt und freigegeben')
+@test('01 Stick erkannt und freigegeben', gate=True)
 def t_stick():
     d.app_start(PKG, stop=True)
     see('Stick freigeben', 40)
@@ -312,7 +319,7 @@ def t_stick():
     see('Einrichten', 30)
 
 
-@test('02 Tresor einrichten mit 24 Notfall-Wörtern')
+@test('02 Tresor einrichten mit 24 Notfall-Wörtern', gate=True)
 def t_setup():
     tap('Einrichten', exact=True)
     fill(0, PW1, 'Master-Passwort')
@@ -618,8 +625,7 @@ def t_backup():
     stick('stick_b', True)
     see('Stick auswählen', 20)
     tap('Stick auswählen')
-    tap_any(['use this folder', 'diesen ordner verwenden', 'ordner verwenden'], timeout=20)
-    tap_any(['allow', 'zulassen', 'erlauben'], timeout=10)
+    pick_stick_root()
     see('Backup-Stick ist aktuell', 300)
     snap('18-abgeglichen')
     tap('Fertig – sperren')
@@ -704,7 +710,11 @@ def main():
         stick('stick_b', False)
 
     only = os.environ.get('MINTA_ONLY')
-    for name, fn, soft in TESTS:
+    stop = False
+    for name, fn, soft, gate in TESTS:
+        if stop:
+            results.append({'test': name, 'status': 'übersprungen', 'sekunden': 0, 'fehler': ''})
+            continue
         if only and not any(name.startswith(o.strip()) for o in only.split(',')):
             continue
         log(f'▶ {name}')
@@ -721,6 +731,9 @@ def main():
         secs = time.time() - started
         results.append({'test': name, 'status': status, 'sekunden': round(secs, 1), 'fehler': err})
         log(f'  → {status} ({secs:.0f} s) {err}')
+        if status != 'ok' and gate:
+            stop = True
+            log('Grundlage fehlt – restliche Tests übersprungen')
         if status != 'ok':
             # Für den nächsten Test aufräumen.
             for _ in range(4):
@@ -732,7 +745,7 @@ def main():
     with open(os.path.join(OUT, 'results.json'), 'w') as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
     lines = ['| Test | Ergebnis | Dauer | Fehler |', '|---|---|---|---|']
-    icon = {'ok': '✅', 'fehler': '❌', 'unsicher': '⚠️'}
+    icon = {'ok': '✅', 'fehler': '❌', 'unsicher': '⚠️', 'übersprungen': '⏭️'}
     for r in results:
         lines.append(f"| {r['test']} | {icon[r['status']]} {r['status']} | {r['sekunden']} s | {r['fehler'][:160]} |")
     summary = '\n'.join(lines)
@@ -741,7 +754,7 @@ def main():
     print(summary)
     hard_fail = [r for r in results if r['status'] == 'fehler']
     for r in results:
-        if r['status'] != 'ok':
+        if r['status'] in ('fehler', 'unsicher'):
             level = 'error' if r['status'] == 'fehler' else 'warning'
             print(f"::{level} title={r['test']}::{r['fehler'][:300]}")
     return 1 if hard_fail else 0

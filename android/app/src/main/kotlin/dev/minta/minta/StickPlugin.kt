@@ -203,7 +203,11 @@ class StickPlugin(
 
     // ---- Freigabe (SAF) --------------------------------------------------
 
-    private fun rootDocId(id: String) = "$id:"
+    /**
+     * Wurzel des Sticks. Im CI-Test-Build ein Unterordner: Der Emulator kennt nur
+     * SD-Karten, und deren oberste Ebene lässt Android nicht freigeben (USB-Sticks schon).
+     */
+    private fun rootDocId(id: String) = if (BuildConfig.MINTA_CI) "$id:$CI_STICK_DIR" else "$id:"
 
     private fun treeUri(id: String): Uri? = activity.contentResolver.persistedUriPermissions
         .firstOrNull {
@@ -386,6 +390,9 @@ class StickPlugin(
     }
 
     companion object {
+        /** Nur im CI-Test-Build, siehe [rootDocId]. */
+        const val CI_STICK_DIR = "minta-stick"
+
         private const val REQUEST_ACCESS = 0x4D49 // "MI"
     }
 }
