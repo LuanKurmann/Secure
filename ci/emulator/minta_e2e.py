@@ -340,9 +340,14 @@ def save_form():
 
 
 def pick_document(name):
-    """Datei in der Android-Dateiauswahl öffnen."""
-    if find(name, 5):
-        tap(name)
+    """Datei in der Android-Dateiauswahl öffnen.
+
+    Nur auf den Dateinamen tippen: Das Vorschau-Symbol trägt den Namen auch
+    („Preview the file …“) und öffnet sonst einen Betrachter statt der Auswahl.
+    """
+    title = d(resourceId='android:id/title', text=name)
+    if title.wait(timeout=5):
+        title.click()
         return
     for t in ['Show roots', 'Stammverzeichnisse anzeigen', 'Menü öffnen']:
         if d.xpath(XI(t)).all():
@@ -350,7 +355,9 @@ def pick_document(name):
             time.sleep(1)
             break
     tap_any(['downloads'], timeout=10)
-    tap(name, 15)
+    if not title.wait(timeout=15):
+        raise Fail(f'Datei „{name}“ nicht in der Auswahl')
+    title.click()
 
 
 def push_file(local, remote):
@@ -480,7 +487,9 @@ def t_totp():
     time.sleep(1)
     fill(0, 'CI 2FA', 'Titel')
     save_form()
-    found = [t for t in texts() if re.fullmatch(r'\d{3}\s?\d{3}', t.strip())]
+    # Der Code steckt bei Flutter oft in einem Sammel-Knoten
+    # ('2FA-Code\n541 694\nNächster: …'), darum im ganzen Text suchen.
+    found = [t for t in texts() if re.search(r'(^|\n)\d{3} ?\d{3}($|\n)', t)]
     if not found:
         snap('06-detail')
         raise Fail('Kein laufender 6-stelliger Code sichtbar')

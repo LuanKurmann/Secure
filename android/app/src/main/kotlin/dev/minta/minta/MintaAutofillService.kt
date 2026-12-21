@@ -1,6 +1,5 @@
 package dev.minta.minta
 
-import android.app.ActivityOptions
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.CancellationSignal
@@ -97,39 +96,15 @@ class MintaAutofillService : AutofillService() {
                 .putExtra(AutofillActivity.EXTRA_PACKAGE, parsed.packageName)
                 .putExtra(AutofillActivity.EXTRA_DOMAIN, parsed.webDomain)
                 .putExtra(AutofillActivity.EXTRA_SCHEME, parsed.webScheme)
-            if (Build.VERSION.SDK_INT >= 28) {
-                val pending = PendingIntent.getActivity(
-                    this,
-                    requestCodes.incrementAndGet(),
-                    intent,
-                    PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-                    allowBackgroundStart(),
-                )
-                callback.onSuccess(pending.intentSender)
-            } else {
-                startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                callback.onSuccess()
-            }
+            // Direkt aus dem vom System gebundenen Dienst starten. Der Weg über
+            // einen IntentSender wird ab Android 14 als Hintergrundstart
+            // blockiert, weil ihn die (fremde) App absendet und Minta selbst
+            // kein sichtbares Fenster hat.
+            startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            callback.onSuccess()
         } catch (e: Exception) {
             callback.onFailure(getString(R.string.autofill_save_failed))
         }
-    }
-
-    /**
-     * Android 14+: Den Speichern-Dialog startet die fremde App im Hintergrund von Minta.
-     * Ohne diese Erlaubnis des Erstellers blockiert Android den Start („BAL“) – der Nutzer
-     * tippt „Speichern“ und es passiert nichts.
-     */
-    private fun allowBackgroundStart(): android.os.Bundle? = when {
-        Build.VERSION.SDK_INT >= 36 -> ActivityOptions.makeBasic()
-            .setPendingIntentCreatorBackgroundActivityStartMode(
-                ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_ALWAYS,
-            ).toBundle()
-        Build.VERSION.SDK_INT >= 34 -> @Suppress("DEPRECATION") ActivityOptions.makeBasic()
-            .setPendingIntentCreatorBackgroundActivityStartMode(
-                ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED,
-            ).toBundle()
-        else -> null
     }
 
     companion object {
