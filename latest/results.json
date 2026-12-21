@@ -2,13 +2,13 @@
   {
     "test": "01 Stick erkannt und freigegeben",
     "status": "ok",
-    "sekunden": 13.0,
+    "sekunden": 12.1,
     "fehler": ""
   },
   {
     "test": "02 Tresor einrichten mit 24 Notfall-Wörtern",
     "status": "ok",
-    "sekunden": 57.1,
+    "sekunden": 46.8,
     "fehler": ""
   },
   {
@@ -20,109 +20,109 @@
   {
     "test": "04 Verlassen sperrt, Entsperren klappt",
     "status": "ok",
-    "sekunden": 19.4,
+    "sekunden": 18.2,
     "fehler": ""
   },
   {
     "test": "05 Login anlegen und finden",
     "status": "ok",
-    "sekunden": 18.3,
+    "sekunden": 18.4,
     "fehler": ""
   },
   {
     "test": "06 2FA-Code per Schlüssel",
     "status": "ok",
-    "sekunden": 12.5,
+    "sekunden": 12.3,
     "fehler": ""
   },
   {
     "test": "07 Karte: Prüfziffer, Kartenart, verdeckte Nummer",
     "status": "ok",
-    "sekunden": 16.9,
+    "sekunden": 17.0,
     "fehler": ""
   },
   {
     "test": "08 Suche findet Inhaber, nie Kartennummern",
     "status": "ok",
-    "sekunden": 13.4,
+    "sekunden": 13.6,
     "fehler": ""
   },
   {
     "test": "09 CSV-Import mit Löschen der Datei",
     "status": "ok",
-    "sekunden": 34.3,
+    "sekunden": 36.5,
     "fehler": ""
   },
   {
     "test": "10 Dokument aus Foto, Texterkennung, Suche",
     "status": "ok",
-    "sekunden": 32.2,
+    "sekunden": 31.7,
     "fehler": ""
   },
   {
     "test": "11 Kamera: Erlaubnis und Seite scannen",
     "status": "ok",
-    "sekunden": 52.7,
+    "sekunden": 49.9,
     "fehler": ""
   },
   {
     "test": "12 2FA per QR-Code (Virtual Scene)",
     "status": "unsicher",
-    "sekunden": 41.9,
+    "sekunden": 40.7,
     "fehler": "Fail: QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)"
   },
   {
     "test": "13 Autofill einschalten",
     "status": "ok",
-    "sekunden": 23.3,
+    "sekunden": 23.6,
     "fehler": ""
   },
   {
     "test": "14 Autofill: neuen Login in Minta speichern",
     "status": "ok",
-    "sekunden": 32.1,
+    "sekunden": 28.7,
     "fehler": ""
   },
   {
     "test": "15 Autofill: mit Minta ausfüllen",
     "status": "ok",
-    "sekunden": 31.7,
+    "sekunden": 27.4,
     "fehler": ""
   },
   {
     "test": "16 Stick abziehen sperrt sofort",
     "status": "ok",
-    "sekunden": 35.8,
+    "sekunden": 33.5,
     "fehler": ""
   },
   {
     "test": "17 Stick-Pflege: Prüfung",
     "status": "ok",
-    "sekunden": 4.2,
+    "sekunden": 4.1,
     "fehler": ""
   },
   {
     "test": "18 Backup abgleichen und Backup-Stick öffnen",
     "status": "ok",
-    "sekunden": 46.2,
+    "sekunden": 43.8,
     "fehler": ""
   },
   {
     "test": "19 Abgleich-Zeitfenster läuft nach 60 s ab",
     "status": "ok",
-    "sekunden": 77.5,
+    "sekunden": 77.3,
     "fehler": ""
   },
   {
     "test": "20 Master-Passwort ändern",
     "status": "ok",
-    "sekunden": 55.5,
+    "sekunden": 52.9,
     "fehler": ""
   },
   {
     "test": "21 Notfall-Wörter: neues Passwort setzen",
     "status": "ok",
-    "sekunden": 36.0,
+    "sekunden": 33.0,
     "fehler": ""
   }
 ]

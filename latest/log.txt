@@ -5,45 +5,45 @@ disk:7,304
 [run.sh] Formatiere disk:7,304 als Wechseldatenträger
 [run.sh] Volumes:
 private mounted null
-public:7,305 mounted C987-1DF6
+public:7,305 mounted FF3B-1E0C
 emulated;0 mounted null
-public:253,81 mounted 7600-1DF6
-[run.sh] Ordner minta-stick auf C987-1DF6
-[run.sh] Ordner minta-stick auf 7600-1DF6
+public:253,81 mounted 8B03-1E0C
+[run.sh] Ordner minta-stick auf FF3B-1E0C
+[run.sh] Ordner minta-stick auf 8B03-1E0C
 Performing Streamed Install
 Success
 Performing Streamed Install
 Success
-[22:13:10] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
-[22:13:11] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '7600-1DF6'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': 'C987-1DF6'}]
-[22:13:11] Stick stick_b (public:7,305) → unmounted
-[22:13:11] ▶ 01 Stick erkannt und freigegeben
-[22:13:24]   → ok (13 s) 
-[22:13:24] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern
-[22:14:21]   → ok (57 s) 
-[22:14:21] ▶ 03 Nur Kamera-Berechtigung
-[22:14:21] Berechtigungen: ['android.permission.CAMERA', 'dev.minta.minta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
-[22:14:21]   → ok (0 s) 
-[22:14:21] ▶ 04 Verlassen sperrt, Entsperren klappt
-[22:14:40] Entsperrt in 13.1 s
-[22:14:41]   → ok (19 s) 
-[22:14:41] ▶ 05 Login anlegen und finden
-[22:14:59]   → ok (18 s) 
-[22:14:59] ▶ 06 2FA-Code per Schlüssel
-[22:15:11]   → ok (13 s) 
-[22:15:11] ▶ 07 Karte: Prüfziffer, Kartenart, verdeckte Nummer
-[22:15:28]   → ok (17 s) 
-[22:15:28] ▶ 08 Suche findet Inhaber, nie Kartennummern
-[22:15:42]   → ok (13 s) 
-[22:15:42] ▶ 09 CSV-Import mit Löschen der Datei
-[22:16:16]   → ok (34 s) 
-[22:16:16] ▶ 10 Dokument aus Foto, Texterkennung, Suche
-[22:16:48]   → ok (32 s) 
-[22:16:48] ▶ 11 Kamera: Erlaubnis und Seite scannen
-[22:17:09] Entsperrt in 15.2 s
-[22:17:41]   → ok (53 s) 
-[22:17:41] ▶ 12 2FA per QR-Code (Virtual Scene)
-[22:18:22] Traceback (most recent call last):
+[22:35:14] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
+[22:35:14] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '8B03-1E0C'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': 'FF3B-1E0C'}]
+[22:35:15] Stick stick_b (public:7,305) → unmounted
+[22:35:15] ▶ 01 Stick erkannt und freigegeben
+[22:35:27]   → ok (12 s) 
+[22:35:27] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern
+[22:36:14]   → ok (47 s) 
+[22:36:14] ▶ 03 Nur Kamera-Berechtigung
+[22:36:14] Berechtigungen: ['android.permission.CAMERA', 'dev.minta.minta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
+[22:36:14]   → ok (0 s) 
+[22:36:14] ▶ 04 Verlassen sperrt, Entsperren klappt
+[22:36:31] Entsperrt in 12.4 s
+[22:36:32]   → ok (18 s) 
+[22:36:32] ▶ 05 Login anlegen und finden
+[22:36:50]   → ok (18 s) 
+[22:36:50] ▶ 06 2FA-Code per Schlüssel
+[22:37:03]   → ok (12 s) 
+[22:37:03] ▶ 07 Karte: Prüfziffer, Kartenart, verdeckte Nummer
+[22:37:20]   → ok (17 s) 
+[22:37:20] ▶ 08 Suche findet Inhaber, nie Kartennummern
+[22:37:33]   → ok (14 s) 
+[22:37:33] ▶ 09 CSV-Import mit Löschen der Datei
+[22:38:10]   → ok (36 s) 
+[22:38:10] ▶ 10 Dokument aus Foto, Texterkennung, Suche
+[22:38:41]   → ok (32 s) 
+[22:38:41] ▶ 11 Kamera: Erlaubnis und Seite scannen
+[22:38:59] Entsperrt in 11.3 s
+[22:39:31]   → ok (50 s) 
+[22:39:31] ▶ 12 2FA per QR-Code (Virtual Scene)
+[22:40:11] Traceback (most recent call last):
   File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 799, in main
     fn()
     ~~^^
@@ -51,40 +51,40 @@ Success
     raise Fail('QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)')
 Fail: QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)
 
-[22:18:23]   → unsicher (42 s) Fail: QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)
-[22:18:25] Stick stick_a (public:253,81) → mounted
-[22:18:25] ▶ 13 Autofill einschalten
-[22:18:44] Entsperrt in 12.9 s
-[22:18:48]   → ok (23 s) 
-[22:18:48] ▶ 14 Autofill: neuen Login in Minta speichern
-[22:19:15] Entsperrt in 13.7 s
-[22:19:20]   → ok (32 s) 
-[22:19:20] ▶ 15 Autofill: mit Minta ausfüllen
-[22:19:41] Entsperrt in 13.4 s
-[22:19:52]   → ok (32 s) 
-[22:19:52] ▶ 16 Stick abziehen sperrt sofort
-[22:20:11] Entsperrt in 13.4 s
-[22:20:12] Stick stick_a (public:253,81) → unmounted
-[22:20:14] Stick stick_a (public:253,81) → mounted
-[22:20:27] Entsperrt in 11.2 s
-[22:20:28]   → ok (36 s) 
-[22:20:28] ▶ 17 Stick-Pflege: Prüfung
-[22:20:32]   → ok (4 s) 
-[22:20:32] ▶ 18 Backup abgleichen und Backup-Stick öffnen
-[22:20:40] Stick stick_a (public:253,81) → unmounted
-[22:20:41] Stick stick_b (public:7,305) → mounted
-[22:21:07] Entsperrt in 13.2 s
-[22:21:17] Stick stick_b (public:7,305) → unmounted
-[22:21:18] Stick stick_a (public:253,81) → mounted
-[22:21:18]   → ok (46 s) 
-[22:21:18] ▶ 19 Abgleich-Zeitfenster läuft nach 60 s ab
-[22:21:33] Entsperrt in 11.4 s
-[22:22:36]   → ok (77 s) 
-[22:22:36] ▶ 20 Master-Passwort ändern
-[22:22:52] Entsperrt in 13.0 s
-[22:23:30] Entsperrt in 11.1 s
-[22:23:31]   → ok (55 s) 
-[22:23:31] ▶ 21 Notfall-Wörter: neues Passwort setzen
-[22:24:06] Entsperrt in 13.3 s
-[22:24:07]   → ok (36 s) 
+[22:40:12]   → unsicher (41 s) Fail: QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)
+[22:40:15] Stick stick_a (public:253,81) → mounted
+[22:40:15] ▶ 13 Autofill einschalten
+[22:40:34] Entsperrt in 13.5 s
+[22:40:38]   → ok (24 s) 
+[22:40:38] ▶ 14 Autofill: neuen Login in Minta speichern
+[22:41:01] Entsperrt in 11.5 s
+[22:41:07]   → ok (29 s) 
+[22:41:07] ▶ 15 Autofill: mit Minta ausfüllen
+[22:41:24] Entsperrt in 11.3 s
+[22:41:34]   → ok (27 s) 
+[22:41:34] ▶ 16 Stick abziehen sperrt sofort
+[22:41:51] Entsperrt in 11.2 s
+[22:41:53] Stick stick_a (public:253,81) → unmounted
+[22:41:54] Stick stick_a (public:253,81) → mounted
+[22:42:07] Entsperrt in 11.1 s
+[22:42:08]   → ok (34 s) 
+[22:42:08] ▶ 17 Stick-Pflege: Prüfung
+[22:42:12]   → ok (4 s) 
+[22:42:12] ▶ 18 Backup abgleichen und Backup-Stick öffnen
+[22:42:19] Stick stick_a (public:253,81) → unmounted
+[22:42:21] Stick stick_b (public:7,305) → mounted
+[22:42:45] Entsperrt in 10.8 s
+[22:42:54] Stick stick_b (public:7,305) → unmounted
+[22:42:56] Stick stick_a (public:253,81) → mounted
+[22:42:56]   → ok (44 s) 
+[22:42:56] ▶ 19 Abgleich-Zeitfenster läuft nach 60 s ab
+[22:43:10] Entsperrt in 11.3 s
+[22:44:13]   → ok (77 s) 
+[22:44:13] ▶ 20 Master-Passwort ändern
+[22:44:26] Entsperrt in 10.7 s
+[22:45:05] Entsperrt in 12.9 s
+[22:45:06]   → ok (53 s) 
+[22:45:06] ▶ 21 Notfall-Wörter: neues Passwort setzen
+[22:45:38] Entsperrt in 11.0 s
+[22:45:39]   → ok (33 s) 
 [run.sh] Testskript beendet mit 0
