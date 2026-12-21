@@ -79,6 +79,9 @@ final class VaultContents extends ChangeNotifier {
     await files.remove(before.map((f) => f.id).where((id) => !keep.contains(id)));
   }
 
+  /// Viele neue Einträge auf einmal (Import): eine einzige neue Index-Version.
+  Future<void> insertAll(List<VaultEntry> entries) => _commit((list) => list.insertAll(0, entries));
+
   /// Erst aus dem Index, dann die Dateien (stürzt es dazwischen ab, bleiben
   /// nur verwaiste, verschlüsselte Objekte zurück).
   Future<void> delete(String id) async {

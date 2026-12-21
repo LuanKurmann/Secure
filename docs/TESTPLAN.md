@@ -1,6 +1,6 @@
-# Minta – Testplan Handy (Stand 0.9.0)
+# Minta – Testplan Handy (Stand 0.10.0)
 
-Gilt für die neueste Test-APK (enthält Test 4–9). Nur Testdaten verwenden, bis Phase 6 geklappt hat.
+Gilt für die neueste Test-APK (enthält Test 4–10). Nur Testdaten verwenden, bis Phase 6 geklappt hat.
 
 Spalte **Emu** – lässt sich der Schritt später auf einem Android-Emulator automatisieren?
 - **A** = ja, automatisch
@@ -84,6 +84,17 @@ Spalte **Emu** – lässt sich der Schritt später auf einem Android-Emulator au
 | 27b | Hinweis antippen → Stick-Pflege | Speicherplatz mit echter Stick-Grösse, „Davon Minta“ nach Prüfung | T |
 | 27c | „Prüfung starten“ | Fortschritt, dann „Alles in Ordnung …“; Dauer bei vielen Scans notieren | T |
 | 27d | Stick während der Prüfung abziehen | Sofort gesperrt | T |
+
+## Phase 5c – Import
+
+| # | Schritt | Erwartet | Emu |
+|---|---------|----------|-----|
+| 27e | Im bisherigen Manager CSV exportieren (lokal, nicht in der Cloud) | Datei im Download-Ordner | H |
+| 27f | Sicherheit → „CSV importieren“ → Datei wählen | Minta sperrt nicht; „Erkannt: …“ mit Anzahl Logins/2FA/Notizen | T |
+| 27g | „… Einträge verschlüsselt speichern“ | „… importiert“; Einträge in Passwörter, 2FA-Codes laufen | A |
+| 27h | „CSV-Datei jetzt löschen“ | „gelöscht“ – in der Dateien-App prüfen, dass sie weg ist | T |
+| 27i | Dieselbe CSV nochmals importieren | Alles „Schon vorhanden (übersprungen)“ | A |
+| 27j | Stichproben: Sonderzeichen/Umlaute im Passwort, Login mit 2FA | Stimmen exakt | H |
 
 ## Phase 6 – Sicherheitsnetz (am Schluss, ändert das Passwort)
 

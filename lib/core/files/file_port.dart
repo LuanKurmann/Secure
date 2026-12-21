@@ -2,11 +2,14 @@ import 'package:flutter/services.dart';
 
 /// Eine vom Handy ausgewählte Datei (Klartext, nur im Speicher).
 final class PickedFile {
-  const PickedFile({required this.name, required this.mime, required this.data});
+  const PickedFile({required this.name, required this.mime, required this.data, this.token});
 
   final String name;
   final String mime;
   final Uint8List data;
+
+  /// Nur gesetzt, wenn die Datei danach gelöscht werden kann ([FilePort.deletePicked]).
+  final int? token;
 }
 
 /// Datei hereinholen bzw. unverschlüsselt hinausgeben – bewusst nur über
@@ -18,6 +21,10 @@ abstract interface class FilePort {
 
   /// `true`, wenn gespeichert; `false` bei Abbruch.
   Future<bool> save(String name, String mime, Uint8List data);
+
+  /// Löscht eine zuvor ausgewählte Datei auf dem Handy (z. B. die CSV nach dem
+  /// Import). `false`, wenn der Speicherort das nicht erlaubt.
+  Future<bool> deletePicked(PickedFile file);
 }
 
 final class PickResult {
@@ -47,6 +54,7 @@ final class AndroidFilePort implements FilePort {
             name: name,
             mime: m['mime'] as String? ?? 'application/octet-stream',
             data: data,
+            token: (m['token'] as num?)?.toInt(),
           ),
         );
       }
@@ -58,12 +66,20 @@ final class AndroidFilePort implements FilePort {
   Future<bool> save(String name, String mime, Uint8List data) async =>
       await _channel.invokeMethod<bool>('save', {'name': name, 'mime': mime, 'data': data}) ??
       false;
+
+  @override
+  Future<bool> deletePicked(PickedFile file) async {
+    final token = file.token;
+    if (token == null) return false;
+    return await _channel.invokeMethod<bool>('deletePicked', {'token': token}) ?? false;
+  }
 }
 
 /// Für Tests und die Simulation.
 final class FakeFilePort implements FilePort {
   final toPick = <PickedFile>[];
   final saved = <PickedFile>[];
+  final deleted = <String>[];
 
   @override
   Future<PickResult> pick() async {
@@ -75,6 +91,12 @@ final class FakeFilePort implements FilePort {
   @override
   Future<bool> save(String name, String mime, Uint8List data) async {
     saved.add(PickedFile(name: name, mime: mime, data: Uint8List.fromList(data)));
+    return true;
+  }
+
+  @override
+  Future<bool> deletePicked(PickedFile file) async {
+    deleted.add(file.name);
     return true;
   }
 }

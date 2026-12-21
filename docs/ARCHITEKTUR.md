@@ -232,6 +232,19 @@ Desktop-Dateisystem.
   ob sie (aufgefüllt) plus 1 MiB Reserve passen. Unter 100 MB frei: Warnung auf der Startseite.
 - Offen: beschädigte Dateien automatisch vom Backup-Stick zurückholen.
 
+### 5.3 Import (0.10.0)
+
+- CSV aus Bitwarden, 1Password, KeePass(XC), Chrome/Google/Edge, Firefox oder eigener Tabelle;
+  Spalten werden über bekannte Namen zugeordnet, Trennzeichen `,` `;` Tab, UTF-8 oder Latin-1.
+- 2FA-Spalten werden als `otpauth://` übernommen; Unlesbares landet in der Notiz statt verloren
+  zu gehen. Bitwarden-Karten/-Identitäten (im CSV ohne Felder) werden übersprungen.
+- Doppelte (gleiche Art, Titel, Benutzer, Domain, Passwort) werden übersprungen – auch gegenüber
+  dem Tresor. Alles in **einer** neuen Index-Version.
+- Die CSV liegt nur kurz im Speicher und wird direkt nach dem Lesen überschrieben. Danach bietet
+  Minta an, die Datei auf dem Handy zu löschen (`DocumentsContract.deleteDocument` auf die eben
+  gewählte Datei; geht nicht überall, z. B. bei manchen Cloud-Ordnern → Hinweis). Grenze: Flash-
+  Speicher löscht nicht sicher; deshalb raten wir, die CSV nur kurz und lokal abzulegen.
+
 ## 6. Plattform-Integration
 
 ### Android (Priorität 1)

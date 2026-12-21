@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
@@ -23,6 +24,9 @@ class FilePort(private val activity: Activity, messenger: BinaryMessenger) :
     private val main = Handler(Looper.getMainLooper())
     private var pendingPick: MethodChannel.Result? = null
     private var pendingSave: Triple<MethodChannel.Result, ByteArray, String>? = null
+
+    /** Zuletzt ausgewählte Dateien (nur für „danach löschen“); bei jeder Auswahl neu. */
+    private val picked = HashMap<Int, Uri>()
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
@@ -48,6 +52,16 @@ class FilePort(private val activity: Activity, messenger: BinaryMessenger) :
                 }
                 activity.startActivityForResult(intent, REQUEST_SAVE)
             }
+            "deletePicked" -> {
+                val uri = picked.remove(call.argument<Int>("token") ?: -1)
+                    ?: return result.success(false)
+                io.execute {
+                    val ok = runCatching {
+                        DocumentsContract.deleteDocument(activity.contentResolver, uri)
+                    }.getOrDefault(false)
+                    main.post { result.success(ok) }
+                }
+            }
             else -> result.notImplemented()
         }
     }
@@ -64,8 +78,14 @@ class FilePort(private val activity: Activity, messenger: BinaryMessenger) :
                 val uris = mutableListOf<Uri>()
                 data.clipData?.let { clip -> for (i in 0 until clip.itemCount) uris.add(clip.getItemAt(i).uri) }
                 if (uris.isEmpty()) data.data?.let { uris.add(it) }
+                picked.clear()
                 io.execute {
-                    val out = runCatching { uris.map { read(it) } }
+                    val out = runCatching {
+                        uris.mapIndexed { i, uri ->
+                            main.post { picked[i] = uri }
+                            read(uri) + ("token" to i)
+                        }
+                    }
                     main.post {
                         out.fold(
                             { result.success(it) },

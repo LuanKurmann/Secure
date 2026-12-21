@@ -554,4 +554,50 @@ void main() {
     await _waitFor(tester, find.textContaining('Alles in Ordnung'));
     expect(find.textContaining('Davon Minta:'), findsOneWidget);
   });
+
+  testWidgets('Import: CSV wählen → Vorschau → speichern → CSV löschen', (tester) async {
+    final e = _env();
+    addTearDown(e.services.dispose);
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final port = e.services.files as FakeFilePort;
+
+    await tester.pumpWidget(MintaApp(services: e.services));
+    await _tapAndWait(tester, 'Tresor-Stick simulieren');
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), SimulatedStickStorage.demoPassword);
+    await tester.pump();
+    await _tapAndWait(tester, 'Entsperren', ms: 300);
+    await _waitFor(tester, find.text('Alles durchsuchen'));
+
+    await tester.tap(find.byTooltip('Sicherheit'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('CSV importieren'));
+    await tester.tap(find.text('CSV importieren'));
+    await tester.pumpAndSettle();
+
+    final csv = Uint8List.fromList(
+      'name,url,username,password\nBank,https://bank.ch,anna,pw1\nMail,mail.ch,anna,pw2\n'
+          .codeUnits,
+    );
+    port.toPick.add(PickedFile(name: 'export.csv', mime: 'text/csv', data: csv, token: 0));
+    await _tapAndWait(tester, 'CSV-Datei auswählen', ms: 100);
+    await tester.pumpAndSettle();
+    expect(find.text('Erkannt: Chrome / Google'), findsOneWidget);
+    expect(csv.every((b) => b == 0), isTrue, reason: 'CSV im Speicher überschrieben');
+
+    await tester.ensureVisible(find.text('2 Einträge verschlüsselt speichern'));
+    await _tapAndWait(tester, '2 Einträge verschlüsselt speichern', ms: 300);
+    await _waitFor(tester, find.text('2 Einträge importiert'));
+    expect(
+      e.services.lock.contents!.entries.map((x) => x.title),
+      unorderedEquals(['Bank', 'Mail']),
+    );
+
+    await _tapAndWait(tester, 'CSV-Datei jetzt löschen', ms: 100);
+    await tester.pumpAndSettle();
+    expect(port.deleted, ['export.csv']);
+    expect(find.textContaining('gelöscht'), findsOneWidget);
+  });
 }
