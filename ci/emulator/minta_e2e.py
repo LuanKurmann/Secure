@@ -119,9 +119,10 @@ def find(text, timeout=10, exact=False, ci=False):
     sel = d.xpath(XI(text) if ci else X(text, exact))
     end = time.time() + timeout
     while True:
-        el = sel.wait(timeout=min(3, max(0.1, end - time.time())))
-        if el is not None:
-            return el
+        if sel.wait(timeout=min(3, max(0.1, end - time.time()))):
+            els = sel.all()
+            if els:
+                return els[0]
         dismiss_nags()
         if time.time() >= end:
             return None
@@ -204,12 +205,19 @@ def fill(index, value, label=''):
     time.sleep(0.3)
 
 
+def first(xpath, timeout=5):
+    sel = d.xpath(xpath)
+    if sel.wait(timeout=timeout):
+        els = sel.all()
+        if els:
+            return els[0]
+    return None
+
+
 def fill_id(identifier, value):
-    sel = d.xpath(f'//*[@resource-id="{identifier}"]//android.widget.EditText')
-    el = sel.wait(timeout=5)
+    el = first(f'//*[@resource-id="{identifier}"]//android.widget.EditText', 5)
     if el is None:
-        sel = d.xpath(f'//*[@resource-id="{identifier}"]')
-        el = sel.wait(timeout=2)
+        el = first(f'//*[@resource-id="{identifier}"]', 2)
     if el is None:
         return False
     el.click()
@@ -382,13 +390,18 @@ def t_setup():
     tap('Wörter anzeigen', ARGON)
     time.sleep(1)
     snap('02-woerter')
-    words = []
-    for i in range(1, 25):
-        el = d.xpath(f'//*[@resource-id="recovery-word-{i}"]').wait(timeout=2)
-        w = ''
-        if el is not None:
+    found = {}
+    for _ in range(6):
+        for el in d.xpath('//*[starts-with(@resource-id,"recovery-word-")]').all():
+            n = int(el.attrib['resource-id'].rsplit('-', 1)[1])
             w = (el.attrib.get('text') or el.attrib.get('content-desc') or '').strip()
-        words.append(w)
+            if w:
+                found[n] = w
+        if len(found) >= 24:
+            break
+        d.swipe_ext('up', scale=0.5)
+        time.sleep(1)
+    words = [found.get(i, '') for i in range(1, 25)]
     if not all(re.fullmatch(r'[a-z]{3,8}', w) for w in words):
         log(f'Wörter über IDs unvollständig ({words}) – lese Texte')
         words = [t for t in texts() if re.fullmatch(r'[a-z]{3,8}', t)]
