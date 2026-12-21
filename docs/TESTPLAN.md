@@ -121,11 +121,26 @@ Spalte **Emu** – lässt sich der Schritt später auf einem Android-Emulator au
 - Entsperr-Zeit (Argon2id) auf dem echten Handy
 - Verhalten echter Apps beim Autofill
 
-## Automatisierung (geplant)
+## Automatisierung (umgesetzt)
 
-- Emulator-Image mit Google Play (für Chrome), API 34+
-- Stick-Ersatz: virtuelle SD-Karte des Emulators als Wechseldatenträger; Ein-/Ausstecken per
-  `adb shell sm unmount/mount`
-- Kamera-Ersatz: Emulator-„Virtual Scene“ mit eigenen Bildern (QR-Code, Dokument)
-- Abläufe über mehrere Apps (Android-Dialoge, Dateiauswahl, Chrome, Autofill) mit einem
-  UI-Testwerkzeug, das auch System-Dialoge bedient (z. B. Maestro oder Patrol)
+Zwei GitHub-Workflows (Repo ist öffentlich, daher kostenlose Runner):
+
+- **Prüfen** (`.github/workflows/check.yml`): bei jedem Push `flutter analyze`, alle Dart-Tests,
+  Release-APK, Kontrolle „nur Kamera-Berechtigung“.
+- **Emulator-Tests** (`.github/workflows/emulator.yml`): Android 14 (x86_64, KVM) mit der echten
+  App. Python + uiautomator2 (`ci/emulator/minta_e2e.py`) bedient sie wie ein Mensch, auch die
+  Android-Dialoge (Ordner-Freigabe, Dateiauswahl, Kamera-Erlaubnis, Autofill).
+  - Stick-Ersatz: virtuelle Disk und SD-Karte des Emulators als Wechseldatenträger; Ein- und
+    Ausstecken mit `sm mount/unmount`.
+  - Kamera-Ersatz: Emulator-„Virtual Scene“ mit QR-Poster; Texterkennung deterministisch über
+    „Foto importieren“ mit einem Test-Brief (`ci/emulator/fixtures`).
+  - Autofill: kleine Test-Login-App (`ci/loginapp`) – Speichern und Ausfüllen.
+  - Test-Build mit `MINTA_CI=1`: ohne FLAG_SECURE (für Bildschirmfotos bei Fehlern), Version
+    endet auf „-ci“. Nie an Nutzer weitergeben.
+  - Ergebnis: Tabelle in der Zusammenfassung des Laufs, Annotationen, Artefakt `e2e-out` und
+    Branch `ci-results` (Ordner `latest/`: Bericht, Log, Fotos, UI-Bäume).
+  - Tests mit ⚠️ („unsicher“) hängen von der virtuellen Kamera ab und lassen den Lauf nicht
+    scheitern.
+
+Abgedeckt: Phase 1–2, 3 (Ablauf), 3b, 5, 5b, 5c, 6 (ausser Schritt 33). Weiterhin nur von Hand:
+alles mit **H** in der Tabelle.
