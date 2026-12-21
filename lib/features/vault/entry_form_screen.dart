@@ -52,6 +52,10 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
     for (final f in widget.existing?.files ?? const []) StoredAttachment(f),
   ];
   final _cache = DecryptedCache();
+
+  /// Laufende Texterkennung je neuer Seite (startet sofort beim Hinzufügen).
+  final _ocr = <NewAttachment, Future<String?>>{};
+  final _ocrDone = <NewAttachment>{};
   bool _obscure = true;
   bool _saving = false;
 
@@ -136,7 +140,15 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
     setState(() => _saving = true);
     final List<FileRef> files;
     try {
-      files = await storeAttachments(context, _attachments);
+      final stored = await storeAttachments(context, _attachments);
+      // Erkannten Text an die neuen Seiten hängen (wartet auf laufende Erkennung).
+      files = [
+        for (final (i, ref) in stored.indexed)
+          switch (_attachments[i]) {
+            final NewAttachment a when _ocr[a] != null => ref.withText(await _ocr[a]),
+            _ => ref,
+          },
+      ];
     } on Object catch (e) {
       if (!mounted) return;
       setState(() => _saving = false);
@@ -169,16 +181,24 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
   Future<void> _scanPages() async {
     final pages = await scanPages(context);
     if (pages == null || !mounted) return;
-    setState(() {
-      for (final p in pages) {
-        _attachments.add(
-          NewAttachment(
-            PickedFile(name: 'Seite ${_attachments.length + 1}.jpg', mime: 'image/jpeg', data: p),
-          ),
-        );
-      }
-    });
+    setState(() => pages.forEach(_addPage));
   }
+
+  /// Neue Seite anhängen und gleich im Hintergrund den Text erkennen.
+  void _addPage(Uint8List jpeg) {
+    final a = NewAttachment(
+      PickedFile(name: 'Seite ${_attachments.length + 1}.jpg', mime: 'image/jpeg', data: jpeg),
+    );
+    _attachments.add(a);
+    _ocr[a] = MintaScope.of(context).ocr
+        .recognize(jpeg)
+        .then<String?>((t) => t, onError: (Object _) => null)
+        .whenComplete(() {
+          if (mounted) setState(() => _ocrDone.add(a));
+        });
+  }
+
+  int get _ocrPending => _ocr.keys.where((a) => !_ocrDone.contains(a)).length;
 
   /// Fotos vom Handy wie Scans behandeln (zuschneiden, Filter).
   Future<void> _importPages() async {
@@ -191,19 +211,7 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
         if (!mounted) return raw.wipe();
         final page = await cropPage(context, raw);
         raw.wipe();
-        if (page != null && mounted) {
-          setState(
-            () => _attachments.add(
-              NewAttachment(
-                PickedFile(
-                  name: 'Seite ${_attachments.length + 1}.jpg',
-                  mime: 'image/jpeg',
-                  data: page,
-                ),
-              ),
-            ),
-          );
-        }
+        if (page != null && mounted) setState(() => _addPage(page));
       } on Object catch (e) {
         if (mounted) showToast(context, '${a.name}: $e', error: true);
       }
@@ -217,7 +225,10 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
 
   void _removeAt(int i) => setState(() {
     final a = _attachments.removeAt(i);
-    if (a is NewAttachment) a.wipe();
+    if (a is NewAttachment) {
+      _ocr.remove(a);
+      a.wipe();
+    }
   });
 
   void _moveLeft(int i) {
@@ -372,6 +383,27 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
               onMoveLeft: i == 0 ? null : () => _moveLeft(i),
             ),
           ),
+          if (_ocrPending > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Row(
+                children: [
+                  const SizedBox.square(
+                    dimension: 14,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      _ocrPending == 1
+                          ? 'Text wird erkannt …'
+                          : 'Text wird erkannt ($_ocrPending Seiten) …',
+                      style: TextStyle(color: c.textMuted, fontSize: 13),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           const SizedBox(height: 12),
           FilledButton.icon(
             onPressed: _scanPages,

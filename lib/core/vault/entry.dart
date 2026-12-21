@@ -99,7 +99,8 @@ final class VaultEntry {
 
   String field(String key) => fields[key] ?? '';
 
-  /// Für die Suche: alles außer Geheimnissen (Passwort, 2FA, Nummern, PIN).
+  /// Für die Suche: alles außer Geheimnissen (Passwort, 2FA, Nummern, PIN),
+  /// inklusive erkanntem Text gescannter Seiten.
   bool matches(String query) {
     final q = query.trim().toLowerCase();
     if (q.isEmpty) return true;
@@ -109,7 +110,7 @@ final class VaultEntry {
         has(url) ||
         has(notes) ||
         fields.entries.any((f) => !F.secret.contains(f.key) && has(f.value)) ||
-        files.any((f) => has(f.name));
+        files.any((f) => has(f.name) || has(f.text ?? ''));
   }
 
   /// Domain für die Anzeige, z. B. `bank.ch` aus `https://www.bank.ch/login`.

@@ -8,6 +8,7 @@ import 'core/autofill/autofill_port.dart';
 import 'core/crypto/dart_vault_crypto.dart';
 import 'core/crypto/vault_crypto.dart';
 import 'core/files/file_port.dart';
+import 'core/ocr/ocr_port.dart';
 import 'core/storage/android_stick.dart';
 import 'core/storage/stick_monitor.dart';
 import 'core/storage/stick_storage.dart';
@@ -41,6 +42,7 @@ void _run({AutofillPort? autofill, AutofillRequest? request}) {
       keys: keys,
       files: AndroidFilePort(),
       autofill: autofill ?? AndroidAutofillPort(),
+      ocr: AndroidOcrPort(),
       autofillRequest: request,
     );
   } else if (kDebugMode) {

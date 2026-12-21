@@ -29,6 +29,11 @@ android {
         versionName = flutter.versionName
     }
 
+    // Sprachmodelle unkomprimiert, damit ihre Größe ohne Entpacken prüfbar ist.
+    androidResources {
+        noCompress += "traineddata"
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
@@ -46,4 +51,9 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // Tesseract 5 für Android (Apache 2.0) – Texterkennung auf dem Gerät, ohne Netz.
+    implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
 }

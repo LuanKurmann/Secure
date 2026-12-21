@@ -8,7 +8,13 @@ import 'vault_repository.dart';
 
 /// Verweis auf eine verschlüsselte Datei auf dem Stick (steht im Index).
 final class FileRef {
-  const FileRef({required this.id, required this.name, required this.mime, required this.size});
+  const FileRef({
+    required this.id,
+    required this.name,
+    required this.mime,
+    required this.size,
+    this.text,
+  });
 
   /// 128 Bit zufällig, hex – zugleich Dateiname `MINTA/objects/<id>.bin`.
   final String id;
@@ -18,16 +24,29 @@ final class FileRef {
   /// Größe des Klartexts in Byte.
   final int size;
 
+  /// Erkannter Text (OCR) einer Seite. `null` = noch nicht erkannt,
+  /// leer = erkannt, aber kein Text gefunden. Liegt verschlüsselt im Index.
+  final String? text;
+
   bool get isImage => mime.startsWith('image/');
   bool get isPdf => mime == 'application/pdf';
 
-  Map<String, Object> toJson() => {'id': id, 'name': name, 'mime': mime, 'size': size};
+  FileRef withText(String? text) => FileRef(id: id, name: name, mime: mime, size: size, text: text);
+
+  Map<String, Object> toJson() => {
+    'id': id,
+    'name': name,
+    'mime': mime,
+    'size': size,
+    'text': ?text,
+  };
 
   factory FileRef.fromJson(Map<String, Object?> j) => FileRef(
     id: j['id']! as String,
     name: j['name']! as String,
     mime: j['mime'] as String? ?? 'application/octet-stream',
     size: (j['size'] as num?)?.toInt() ?? 0,
+    text: j['text'] as String?,
   );
 }
 

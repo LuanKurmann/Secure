@@ -7,6 +7,7 @@ import 'package:minta/core/crypto/vault_crypto.dart';
 import 'package:minta/core/storage/stick_monitor.dart';
 import 'package:minta/core/storage/stick_storage.dart';
 import 'package:minta/core/files/file_port.dart';
+import 'package:minta/core/ocr/ocr_port.dart';
 import 'package:minta/core/scan/scan_image.dart';
 import 'package:minta/core/vault/bip39_english.dart';
 import 'package:minta/core/vault/entry.dart';
@@ -16,7 +17,7 @@ import 'package:minta/core/vault/vault_repository.dart';
 
 typedef _Env = ({MintaServices services, FakeStickMonitor monitor, SimulatedStickStorage storage});
 
-_Env _env() {
+_Env _env({OcrPort? ocr}) {
   final keys = VaultKeys(DartVaultCrypto());
   final monitor = FakeStickMonitor();
   final storage = SimulatedStickStorage();
@@ -26,6 +27,7 @@ _Env _env() {
     keys: keys,
     kdf: KdfParams.insecureTestOnly,
     simulation: storage,
+    ocr: ocr,
   );
   return (services: services, monitor: monitor, storage: storage);
 }
@@ -394,7 +396,7 @@ void main() {
   testWidgets('Datei und gescanntes Dokument: speichern, ansehen, als PDF exportieren', (
     tester,
   ) async {
-    final e = _env();
+    final e = _env(ocr: FakeOcrPort((_) => 'Versicherungsnummer 4711\nPrämie 2027'));
     addTearDown(e.services.dispose);
     tester.view.physicalSize = const Size(390 * 3, 844 * 3);
     tester.view.devicePixelRatio = 3;
@@ -475,6 +477,11 @@ void main() {
     final doc = e.services.lock.contents!.entries.firstWhere((x) => x.kind == EntryKind.document);
     expect(doc.files, hasLength(1));
     expect(doc.title, startsWith('Scan '));
+    // Erkannter Text: verschlüsselt im Index, durchsuchbar, im Detail sichtbar.
+    expect(doc.files.single.text, 'Versicherungsnummer 4711\nPrämie 2027');
+    expect(doc.matches('versicherungsnummer'), isTrue);
+    await tester.ensureVisible(find.text('Text · Seite 1'));
+    expect(find.textContaining('Versicherungsnummer 4711'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Als PDF exportieren'));
     await tester.tap(find.text('Als PDF exportieren'));
@@ -487,5 +494,23 @@ void main() {
     expect(port.saved, hasLength(2), reason: 'PDF-Export fehlt');
     expect(port.saved.last.mime, 'application/pdf');
     expect(String.fromCharCodes(port.saved.last.data.take(8)), '%PDF-1.4');
+
+    // Ältere Seite ohne Text → „Text erkennen“ holt es nach.
+    await tester.runAsync(() async {
+      final c = e.services.lock.contents!;
+      final d = c.byId(doc.id)!;
+      await c.upsert(d.copyWith(files: [d.files.single.withText(null)]));
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('Noch nicht erkannt.'), findsOneWidget);
+    await tester.ensureVisible(find.text('Text erkennen'));
+    await tester.tap(find.text('Text erkennen'));
+    for (var i = 0; i < 60 && find.text('Noch nicht erkannt.').evaluate().isNotEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    }
+    await tester.pumpAndSettle();
+    expect(e.services.lock.contents!.byId(doc.id)!.files.single.text, startsWith('Versicherungs'));
+    expect(find.text('Text erkennen'), findsNothing);
   });
 }

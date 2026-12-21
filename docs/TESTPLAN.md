@@ -1,6 +1,6 @@
-# Minta – Testplan Handy (Stand 0.7.0)
+# Minta – Testplan Handy (Stand 0.8.0)
 
-Gilt für die neueste Test-APK (enthält Test 4–7). Nur Testdaten verwenden, bis Phase 6 geklappt hat.
+Gilt für die neueste Test-APK (enthält Test 4–8). Nur Testdaten verwenden, bis Phase 6 geklappt hat.
 
 Spalte **Emu** – lässt sich der Schritt später auf einem Android-Emulator automatisieren?
 - **A** = ja, automatisch
@@ -44,6 +44,16 @@ Spalte **Emu** – lässt sich der Schritt später auf einem Android-Emulator au
 | 14 | Detail: wischen, Vollbild mit Zoom | Funktioniert | A |
 | 15 | Als PDF exportieren | Warnung „unverschlüsselt“; Dateiauswahl sperrt nicht; PDF in anderer App lesbar | T |
 | 16 | Bearbeiten: Seite entfernen/verschieben, nachscannen, Foto importieren | Funktioniert | T |
+
+## Phase 3b – Texterkennung
+
+| # | Schritt | Erwartet | Emu |
+|---|---------|----------|-----|
+| 16a | Brief mit klarer Schrift scannen, Seite übernehmen | Unter den Seiten „Text wird erkannt …“, verschwindet nach wenigen Sekunden | T |
+| 16b | Speichern → Dokument | Karte „Text · Seite 1“ mit dem Text; Antippen klappt auf; Kopieren-Knopf | T |
+| 16c | Startseite: nach einem Wort aus dem Brief suchen | Dokument wird gefunden | A |
+| 16d | Dokument aus Test 6 (vor 0.8) öffnen | „Noch nicht erkannt.“ + „Text erkennen“ → Text erscheint | T |
+| 16e | Erkennungsqualität: Rechnung, Kleingedrucktes, schräges Foto, Handschrift | Notieren, Dauer pro Seite notieren | H |
 
 ## Phase 4 – Dateien
 

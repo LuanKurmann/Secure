@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/autofill/autofill_port.dart';
 import 'core/crypto/vault_crypto.dart';
 import 'core/files/file_port.dart';
+import 'core/ocr/ocr_port.dart';
 import 'core/security/clipboard_guard.dart';
 import 'core/security/lock_controller.dart';
 import 'core/storage/stick_monitor.dart';
@@ -28,11 +29,13 @@ final class MintaServices {
     ClipboardGuard? clipboard,
     FilePort? files,
     AutofillPort? autofill,
+    OcrPort? ocr,
     this.autofillRequest,
   }) : lock = LockController(monitor, VaultRepository(storage)),
        clipboard = clipboard ?? ClipboardGuard(),
        files = files ?? FakeFilePort(),
-       autofill = autofill ?? FakeAutofillPort();
+       autofill = autofill ?? FakeAutofillPort(),
+       ocr = ocr ?? FakeOcrPort();
 
   final StickMonitor monitor;
   final VaultKeys keys;
@@ -44,6 +47,9 @@ final class MintaServices {
 
   /// Autofill-Dienst (Status, Ausfüllen).
   final AutofillPort autofill;
+
+  /// Texterkennung für gescannte Seiten (auf dem Gerät).
+  final OcrPort ocr;
 
   /// Gesetzt, wenn Minta als Autofill-Dialog für eine andere App läuft.
   final AutofillRequest? autofillRequest;

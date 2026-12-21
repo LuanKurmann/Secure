@@ -26,6 +26,7 @@ import io.flutter.plugin.common.MethodChannel
 open class MintaActivity : FlutterActivity() {
     private var stick: StickPlugin? = null
     private var files: FilePort? = null
+    private var ocr: OcrPlugin? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Keine Screenshots, keine Bildschirmaufnahme, leere Vorschau in
@@ -42,6 +43,7 @@ open class MintaActivity : FlutterActivity() {
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         stick = StickPlugin(this, messenger)
         files = FilePort(this, messenger)
+        ocr = OcrPlugin(this, messenger)
         MethodChannel(messenger, "minta/clipboard").setMethodCallHandler(::onClipboard)
         MethodChannel(messenger, "minta/autofill").setMethodCallHandler(::onAutofill)
     }
@@ -125,6 +127,8 @@ open class MintaActivity : FlutterActivity() {
         stick = null
         files?.dispose()
         files = null
+        ocr?.dispose()
+        ocr = null
         super.onDestroy()
     }
 }

@@ -250,8 +250,15 @@ Desktop-Dateisystem.
     Paketnamen lässt sich nur installieren, wenn das Original fehlt), keine Digital Asset Links
     (bräuchte Internet). Neue Logins werden noch nicht gespeichert (kein `SaveInfo`). Jedes
     Ausfüllen braucht Argon2id (≈ 4 s).
-- **Scanner/OCR:** CameraX + Kantenerkennung (OpenCV) + ML Kit Text Recognition im
-  „bundled“-Modus (Modell in der App, kein Netz). Bilder bleiben nur im RAM.
+- **Texterkennung (umgesetzt, 0.8.0):** Tesseract 5 über Tesseract4Android (Apache 2.0, von
+  JitPack, im Gradle-Build auf genau diese Gruppe beschränkt), Sprachmodelle `tessdata_fast`
+  Deutsch + Englisch in der App (`assets/tessdata`, unkomprimiert). Kein Google, kein Netz. Die
+  Modelle werden einmalig in `noBackupFilesDir/ocr` kopiert (keine Nutzerdaten); das Seitenbild
+  geht nur als Bytes im Speicher an Tesseract. Die Erkennung startet, sobald eine Seite
+  hinzukommt, und läuft im Hintergrund; der Text wird beim Speichern an die Seite gehängt
+  (`FileRef.text`, verschlüsselt im Index) und von der Suche gefunden. Ältere Seiten:
+  „Text erkennen“ im Dokument. Grenze: Handschrift und schräge/schwache Fotos erkennt Tesseract
+  schlecht.
 - **Scanner:** Bild direkt aus dem CameraX-Datenstrom (YUV, 4K-Vorgabe) – es entsteht keine
   Datei auf dem Handy. Verarbeitung in reinem Dart in Isolaten: YUV→RGB mit Drehung,
   Blatterkennung (verkleinern, Otsu-Schwelle, größte helle Fläche, Extrempunkte der Diagonalen),

@@ -28,6 +28,8 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
   bool _revealed = false;
   final _cache = DecryptedCache();
   int _page = 0;
+  bool _ocrBusy = false;
+  bool _textExpanded = false;
 
   @override
   void dispose() {
@@ -324,7 +326,10 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
             ),
             child: PageView.builder(
               itemCount: pages.length,
-              onPageChanged: (i) => setState(() => _page = i),
+              onPageChanged: (i) => setState(() {
+                _page = i;
+                _textExpanded = false;
+              }),
               itemBuilder: (context, i) => GestureDetector(
                 onTap: () => _openViewer(pages, i),
                 child: VaultImage(file: pages[i], cache: _cache, fit: BoxFit.contain),
@@ -371,8 +376,129 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
         icon: const Icon(Icons.picture_as_pdf_rounded),
         label: const Text('Als PDF exportieren'),
       ),
+      const SizedBox(height: 16),
+      _pageText(e, page),
       ..._notesCard(e),
     ];
+  }
+
+  /// Erkannter Text der aktuellen Seite – oder der Knopf, um ihn zu erkennen.
+  Widget _pageText(VaultEntry e, int page) {
+    final c = MintaColors.of(context);
+    final missing = e.files.where((f) => f.isImage && f.text == null).length;
+    final text = e.files[page].text ?? '';
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+      decoration: BoxDecoration(
+        color: c.surface,
+        border: Border.all(color: c.border),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.text_snippet_rounded, size: 18, color: c.accentText),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Text · Seite ${page + 1}',
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ),
+              if (text.isNotEmpty) _CopyButton(onPressed: () => _copy('Text', text)),
+            ],
+          ),
+          const SizedBox(height: 6),
+          if (_ocrBusy)
+            Row(
+              children: [
+                const SizedBox.square(
+                  dimension: 14,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+                const SizedBox(width: 10),
+                Text('Text wird erkannt …', style: TextStyle(color: c.textMuted)),
+              ],
+            )
+          else if (text.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: AnimatedSize(
+                duration: const Duration(milliseconds: 220),
+                alignment: Alignment.topCenter,
+                child: GestureDetector(
+                  onTap: () => setState(() => _textExpanded = !_textExpanded),
+                  child: Text(
+                    text,
+                    maxLines: _textExpanded ? null : 8,
+                    overflow: _textExpanded ? null : TextOverflow.fade,
+                    style: const TextStyle(height: 1.45),
+                  ),
+                ),
+              ),
+            )
+          else
+            Text(
+              e.files[page].text == null ? 'Noch nicht erkannt.' : 'Kein Text gefunden.',
+              style: TextStyle(color: c.textMuted),
+            ),
+          if (missing > 0 && !_ocrBusy) ...[
+            const SizedBox(height: 8),
+            TextButton.icon(
+              onPressed: () => _recognize(e),
+              icon: const Icon(Icons.document_scanner_outlined, size: 18),
+              label: Text(missing == 1 ? 'Text erkennen' : 'Text erkennen ($missing Seiten)'),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  /// Text für ältere Seiten nachträglich erkennen und verschlüsselt speichern.
+  Future<void> _recognize(VaultEntry e) async {
+    final services = MintaScope.of(context);
+    setState(() => _ocrBusy = true);
+    try {
+      final files = <FileRef>[];
+      var unavailable = false;
+      for (final f in e.files) {
+        if (!f.isImage || f.text != null || unavailable) {
+          files.add(f);
+          continue;
+        }
+        final text = await services.ocr.recognize(await _cache.load(context, f));
+        if (!mounted) return;
+        if (text == null) unavailable = true;
+        files.add(f.withText(text));
+      }
+      final contents = services.lock.contents;
+      if (contents == null) return;
+      if (!files.any((f) => f.text != null && e.files.any((o) => o.id == f.id && o.text == null))) {
+        if (mounted) {
+          showToast(context, 'Texterkennung ist auf diesem Gerät nicht verfügbar.', error: true);
+        }
+        return;
+      }
+      // Inzwischen geändert? Dann nur die Texte in den aktuellen Stand übernehmen.
+      final now = contents.byId(e.id) ?? e;
+      final byId = {for (final f in files) f.id: f};
+      await contents.upsert(
+        now.copyWith(
+          files: [for (final f in now.files) f.text == null ? (byId[f.id] ?? f) : f],
+          updated: DateTime.now(),
+        ),
+      );
+      if (mounted && unavailable) {
+        showToast(context, 'Texterkennung ist auf diesem Gerät nicht verfügbar.', error: true);
+      }
+    } on Object catch (err) {
+      if (mounted) showToast(context, 'Texterkennung fehlgeschlagen: $err', error: true);
+    } finally {
+      if (mounted) setState(() => _ocrBusy = false);
+    }
   }
 
   List<Widget> _fileList(VaultEntry e) {
