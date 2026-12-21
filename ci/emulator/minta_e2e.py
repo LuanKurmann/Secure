@@ -379,8 +379,7 @@ def t_setup():
     fill(0, PW1, 'Master-Passwort')
     fill(1, PW1, 'Wiederholen')
     tap('Weiter', exact=True)
-    see('24 Notfall-Wörter', ARGON)
-    tap('Wörter anzeigen')
+    tap('Wörter anzeigen', ARGON)
     time.sleep(1)
     snap('02-woerter')
     words = []
@@ -534,7 +533,7 @@ def t_ocr():
     adb(f'pm grant {PKG} android.permission.CAMERA')
     home()
     tap('Neu', exact=True)
-    tap('Dokument', exact=True)
+    tap('Papier scannen')
     time.sleep(3)
     snap('10-scanner')
     if find('Seite aufnehmen', 5):
@@ -560,7 +559,7 @@ def t_camera():
     adb(f'pm revoke {PKG} android.permission.CAMERA')
     home()
     tap('Neu', exact=True)
-    tap('Dokument', exact=True)
+    tap('Papier scannen')
     tap_button(['while using the app', 'während der app-nutzung'], timeout=15)
     see('Seite aufnehmen', 20)
     time.sleep(4)  # Virtual Scene braucht einen Moment
