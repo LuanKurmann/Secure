@@ -5,35 +5,33 @@ disk:7,304
 [run.sh] Formatiere disk:7,304 als Wechseldatenträger
 [run.sh] Volumes:
 private mounted null
-public:7,305 mounted A7FD-1B20
+public:7,305 mounted 3A4F-1BF2
 emulated;0 mounted null
-public:253,81 mounted 430C-1B20
-[run.sh] Ordner minta-stick auf A7FD-1B20
-[run.sh] Ordner minta-stick auf 430C-1B20
+public:253,81 mounted 57DC-1BF2
+[run.sh] Ordner minta-stick auf 3A4F-1BF2
+[run.sh] Ordner minta-stick auf 57DC-1BF2
 Performing Streamed Install
 Success
 Performing Streamed Install
 Success
-[19:54:38] Gerät: {'currentPackageName': 'android', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
-[19:54:39] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '430C-1B20'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': 'A7FD-1B20'}]
-[19:54:40] Stick stick_b (public:7,305) → unmounted
-[19:54:40] ▶ 01 Stick erkannt und freigegeben
-[19:55:31] Traceback (most recent call last):
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 723, in main
+[20:09:11] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
+[20:09:12] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '57DC-1BF2'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': '3A4F-1BF2'}]
+[20:09:12] Stick stick_b (public:7,305) → unmounted
+[20:09:12] ▶ 01 Stick erkannt und freigegeben
+[20:09:27]   → ok (14 s) 
+[20:09:27] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern
+[20:09:37] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 758, in main
     fn()
     ~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 318, in t_stick
-    grant_stick()
-    ~~~~~~~~~~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 206, in grant_stick
-    tap('Stick auswählen')
-    ~~~^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 117, in tap
-    (els[-1] if last else els[0]).click()
-                          ~~~^^^
-IndexError: list index out of range
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 359, in t_setup
+    tap('Einrichten', exact=True)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 151, in tap
+    raise Fail(f'„{text}“ zum Antippen nicht gesehen (nach {timeout} s)')
+Fail: „Einrichten“ zum Antippen nicht gesehen (nach 10 s)
 
-[19:55:31]   → fehler (52 s) IndexError: list index out of range
-[19:55:31] Grundlage fehlt – restliche Tests übersprungen
-[19:55:36] Stick stick_a (public:253,81) → mounted
+[20:09:38]   → fehler (11 s) Fail: „Einrichten“ zum Antippen nicht gesehen (nach 10 s)
+[20:09:38] Grundlage fehlt – restliche Tests übersprungen
+[20:09:40] Stick stick_a (public:253,81) → mounted
 [run.sh] Testskript beendet mit 1

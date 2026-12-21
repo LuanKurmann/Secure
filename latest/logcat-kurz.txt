@@ -1,772 +1,787 @@
-12-21 19:54:09.619 D/AndroidRuntime( 3632): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-21 19:54:09.626 I/AndroidRuntime( 3632): Using default boot image
-12-21 19:54:09.626 I/AndroidRuntime( 3632): Leaving lock profiling enabled
-12-21 19:54:09.857 D/AndroidRuntime( 3632): Calling main entry com.android.commands.sm.Sm
-12-21 19:54:09.861 D/StorageManagerService(  525): Thinking about reset, mBootCompleted=true, mDaemonConnected=true
-12-21 19:54:09.865 I/AndroidRuntime( 3632): VM exiting with result code 0.
-12-21 19:54:09.866 I/vold    (  150): Killing all processes referencing /storage/emulated/0
-12-21 19:54:09.902 D/SystemServerTimingAsync(  525): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.StorageManagerService$Lifecycle
-12-21 19:54:09.902 V/SystemServerTimingAsync(  525): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.StorageManagerService$Lifecycle took to complete: 0ms
-12-21 19:54:09.905 D/SystemServerTimingAsync(  525): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.autofill.AutofillManagerService
-12-21 19:54:09.905 V/SystemServerTimingAsync(  525): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.autofill.AutofillManagerService took to complete: 0ms
-12-21 19:54:10.133 I/vold    (  150): fuse-bpf is enabled because of property ro.fuse.bpf.is_running
-12-21 19:54:10.133 I/vold    (  150): Unmounting fuse path /mnt/user/0/emulated
-12-21 19:54:10.139 I/vold    (  150): Unmounting pass_through_path /mnt/pass_through/0/emulated
-12-21 19:54:10.465 W/vold    (  150): Failed to open /proc/3649/fd: No such file or directory
-12-21 19:54:10.471 I/vold    (  150): Unmounting fuse path /mnt/user/0/0000-0000
-12-21 19:54:10.473 I/vold    (  150): Unmounting pass_through_path /mnt/pass_through/0/0000-0000
-12-21 19:54:10.487 I/StorageManagerService(  525): Resetting vold...
-12-21 19:54:10.487 D/vold    (  150): Recognized experimental block major ID 253 as virtio-blk (emulator's virtual SD card device)
-12-21 19:54:10.487 D/vold    (  150): /system/bin/sgdisk
-12-21 19:54:10.487 D/vold    (  150):     --android-dump
-12-21 19:54:10.487 D/vold    (  150):     /dev/block/vold/disk:253,80
-12-21 19:54:10.540 D/vold    (  150): DISK mbr
-12-21 19:54:10.540 W/vold    (  150): disk:253,80 has unknown partition table; trying entire device
-12-21 19:54:10.540 D/vold    (  150): /system/bin/blkid
-12-21 19:54:10.541 D/vold    (  150):     -c
-12-21 19:54:10.541 D/vold    (  150):     /dev/null
-12-21 19:54:10.541 D/vold    (  150):     -s
-12-21 19:54:10.541 D/vold    (  150):     TYPE
-12-21 19:54:10.541 D/vold    (  150):     -s
-12-21 19:54:10.541 D/vold    (  150):     UUID
-12-21 19:54:10.541 D/vold    (  150):     -s
-12-21 19:54:10.541 D/vold    (  150):     LABEL
-12-21 19:54:10.541 D/vold    (  150):     /dev/block/vold/disk:253,80
-12-21 19:54:10.551 D/vold    (  150): /dev/block/vold/disk:253,80: LABEL="SDCARD" UUID="0000-0000" TYPE="vfat" 
-12-21 19:54:10.591 D/vold    (  150): /system/bin/sgdisk
-12-21 19:54:10.591 D/vold    (  150):     --android-dump
-12-21 19:54:10.591 D/vold    (  150):     /dev/block/vold/disk:7,304
-12-21 19:54:10.605 E/vold    (  150): Process exited with code: 8
-12-21 19:54:10.605 W/vold    (  150): sgdisk failed to scan /dev/block/vold/disk:7,304
-12-21 19:54:10.605 I/StorageManagerService(  525): Reset vold
-12-21 19:54:10.607 I/vold    (  150): onUserAdded: 0
-12-21 19:54:10.608 I/vold    (  150): onUserStarted: 0
-12-21 19:54:10.609 V/StorageManagerService(  525): Found primary storage at VolumeInfo{emulated;0}:
-12-21 19:54:10.609 V/StorageManagerService(  525):     type=EMULATED diskId=null partGuid= mountFlags=0 mountUserId=0 
-12-21 19:54:10.609 V/StorageManagerService(  525):     state=UNMOUNTED 
-12-21 19:54:10.609 V/StorageManagerService(  525):     fsType=null fsUuid=null fsLabel=null 
-12-21 19:54:10.609 V/StorageManagerService(  525):     path=null internalPath=null 
-12-21 19:54:10.621 I/StorageManagerService(  525): Mounting volume VolumeInfo{public:253,80}:
-12-21 19:54:10.621 I/StorageManagerService(  525):     type=PUBLIC diskId=disk:253,80 partGuid= mountFlags=VISIBLE_FOR_WRITE 
-12-21 19:54:10.621 I/StorageManagerService(  525):     mountUserId=0 state=UNMOUNTED 
-12-21 19:54:10.621 I/StorageManagerService(  525):     fsType=null fsUuid=null fsLabel=null 
-12-21 19:54:10.621 I/StorageManagerService(  525):     path=null internalPath=null 
-12-21 19:54:10.626 D/vold    (  150): /system/bin/blkid
-12-21 19:54:10.626 D/vold    (  150):     -c
-12-21 19:54:10.626 D/vold    (  150):     /dev/null
-12-21 19:54:10.626 D/vold    (  150):     -s
-12-21 19:54:10.626 D/vold    (  150):     TYPE
-12-21 19:54:10.626 D/vold    (  150):     -s
-12-21 19:54:10.626 D/vold    (  150):     UUID
-12-21 19:54:10.626 D/vold    (  150):     -s
-12-21 19:54:10.626 D/vold    (  150):     LABEL
-12-21 19:54:10.626 D/vold    (  150):     /dev/block/vold/public:253,80
-12-21 19:54:10.661 D/vold    (  150): /dev/block/vold/public:253,80: LABEL="SDCARD" UUID="0000-0000" TYPE="vfat" 
-12-21 19:54:10.674 D/vold    ( 3757): /system/bin/fsck_msdos
-12-21 19:54:10.674 D/vold    ( 3757):     -p
-12-21 19:54:10.674 D/vold    ( 3757):     -f
-12-21 19:54:10.674 D/vold    ( 3757):     -y
-12-21 19:54:10.674 D/vold    ( 3757):     /dev/block/vold/public:253,80
-12-21 19:54:10.694 I/vold    (  150): Filesystem check completed OK
-12-21 19:54:10.784 I/vold    (  150): Mounting public fuse volume
-12-21 19:54:10.785 I/vold    (  150): Bind mounting /mnt/media_rw/0000-0000 to /mnt/pass_through/0/0000-0000
-12-21 19:54:11.896 I/vold    (  150): Configuring read_ahead of /mnt/user/0/0000-0000 fuse filesystem to 256kb
-12-21 19:54:11.896 I/vold    (  150): Writing 256 to /sys/class/bdi/0:200/read_ahead_kb
-12-21 19:54:11.896 I/vold    (  150): Configuring max_ratio of /mnt/user/0/0000-0000 fuse filesystem to 40
-12-21 19:54:11.896 I/vold    (  150): Writing 40 to /sys/class/bdi/0:200/max_ratio
-12-21 19:54:11.900 I/StorageManagerService(  525): Mounted volume VolumeInfo{public:253,80}:
-12-21 19:54:11.900 I/StorageManagerService(  525):     type=PUBLIC diskId=disk:253,80 partGuid= mountFlags=VISIBLE_FOR_WRITE 
-12-21 19:54:11.900 I/StorageManagerService(  525):     mountUserId=0 state=CHECKING 
-12-21 19:54:11.900 I/StorageManagerService(  525):     fsType=vfat fsUuid=0000-0000 fsLabel=SDCARD 
-12-21 19:54:11.900 I/StorageManagerService(  525):     path=/storage/0000-0000 internalPath=/mnt/media_rw/0000-0000 
-12-21 19:54:11.910 E/StorageManagerService(  525): Failed to notify volume state changed to the Storage Service
-12-21 19:54:11.910 E/StorageManagerService(  525): com.android.server.storage.StorageSessionController$ExternalStorageServiceException: Failed to notify volume state changed for vol : StorageVolume: Virtual SD card
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:420)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection.notifyVolumeStateChanged(StorageUserConnection.java:131)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at com.android.server.storage.StorageSessionController.notifyVolumeStateChanged(StorageSessionController.java:158)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService.onVolumeStateChangedAsync(StorageManagerService.java:1681)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService.-$$Nest$monVolumeStateChangedAsync(StorageManagerService.java:0)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:804)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.Handler.dispatchMessage(Handler.java:106)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.Looper.loopOnce(Looper.java:205)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.Looper.loop(Looper.java:294)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-21 19:54:11.910 E/StorageManagerService(  525): Caused by: java.util.concurrent.ExecutionException: android.os.ParcelableException: java.lang.IllegalArgumentException
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:372)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsync(StorageUserConnection.java:379)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsyncVoid(StorageUserConnection.java:358)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:417)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	... 9 more
-12-21 19:54:11.910 E/StorageManagerService(  525): Caused by: android.os.ParcelableException: java.lang.IllegalArgumentException
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:82)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:79)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.Parcel.readParcelableInternal(Parcel.java:4870)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.Parcel.readValue(Parcel.java:4621)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.Parcel.readValue(Parcel.java:4390)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.Parcel.-$$Nest$mreadValue(Unknown Source:0)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4488)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4447)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.BaseBundle.unwrapLazyValueFromMapLocked(BaseBundle.java:415)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValueAt(BaseBundle.java:401)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValue(BaseBundle.java:381)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValue(BaseBundle.java:364)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.BaseBundle.get(BaseBundle.java:737)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.Bundle.getParcelable(Bundle.java:953)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.setResult(StorageUserConnection.java:448)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.lambda$waitForAsyncVoid$0(StorageUserConnection.java:356)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.$r8$lambda$FEark3qKXdf7J4q76s47jPohPig(StorageUserConnection.java:0)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection$$ExternalSyntheticLambda3.onResult(R8$$SyntheticClass:0)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:75)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:52)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:87)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.Binder.execTransact(Binder.java:1275)
-12-21 19:54:11.910 E/StorageManagerService(  525): Caused by: java.lang.IllegalArgumentException
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	at android.os.ParcelableException.readFromParcel(ParcelableException.java:56)
-12-21 19:54:11.910 E/StorageManagerService(  525): 	... 23 more
-12-21 19:54:11.923 I/StorageManagerService(  525): Mounting volume VolumeInfo{emulated;0}:
-12-21 19:54:11.923 I/StorageManagerService(  525):     type=EMULATED diskId=null partGuid= mountFlags=PRIMARY|VISIBLE_FOR_WRITE 
-12-21 19:54:11.923 I/StorageManagerService(  525):     mountUserId=0 state=UNMOUNTED 
-12-21 19:54:11.923 I/StorageManagerService(  525):     fsType=null fsUuid=null fsLabel=null 
-12-21 19:54:11.923 I/StorageManagerService(  525):     path=null internalPath=null 
-12-21 19:54:11.924 I/vold    (  150): Mounting emulated fuse volume
-12-21 19:54:11.968 I/vold    (  150): Bind mounting /data/media to /mnt/pass_through/0/emulated
-12-21 19:54:13.260 I/vold    (  150): fuse-bpf is enabled because of property ro.fuse.bpf.is_running
-12-21 19:54:13.260 I/vold    (  150): Configuring read_ahead of /mnt/user/0/emulated fuse filesystem to 256kb
-12-21 19:54:13.260 I/vold    (  150): Writing 256 to /sys/class/bdi/0:206/read_ahead_kb
-12-21 19:54:13.260 I/vold    (  150): Configuring max_ratio of /mnt/user/0/emulated fuse filesystem to 40
-12-21 19:54:13.260 I/vold    (  150): Writing 40 to /sys/class/bdi/0:206/max_ratio
-12-21 19:54:13.269 I/StorageManagerService(  525): Mounted volume VolumeInfo{emulated;0}:
-12-21 19:54:13.269 I/StorageManagerService(  525):     type=EMULATED diskId=null partGuid= mountFlags=PRIMARY|VISIBLE_FOR_WRITE 
-12-21 19:54:13.269 I/StorageManagerService(  525):     mountUserId=0 state=CHECKING 
-12-21 19:54:13.269 I/StorageManagerService(  525):     fsType=null fsUuid=null fsLabel=null 
-12-21 19:54:13.269 I/StorageManagerService(  525):     path=/storage/emulated internalPath=/data/media 
-12-21 19:54:13.370 D/installd(  462): Found storage mount /dev/block/vold/public:253,80 at /mnt/pass_through/0/0000-0000
-12-21 19:54:13.943 D/StorageManagerService(  525): Volume public:253,80 broadcasting checking to UserHandle{0}
-12-21 19:54:13.944 D/StorageManagerService(  525): Volume public:253,80 broadcasting mounted to UserHandle{0}
-12-21 19:54:13.944 D/StorageManagerService(  525): Volume emulated;0 broadcasting checking to UserHandle{0}
-12-21 19:54:13.944 D/installd(  462): Found storage mount /dev/block/vold/public:253,80 at /mnt/pass_through/0/0000-0000
-12-21 19:54:13.946 D/StorageManagerService(  525): Volume emulated;0 broadcasting mounted to UserHandle{0}
-12-21 19:54:14.515 I/AutofillModuleInitInten( 1476): AutofillModuleInitIntentOperation onInitRuntimeState(12) [CONTEXT service_id=177 ]
-12-21 19:54:18.165 D/AndroidRuntime( 4439): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-21 19:54:18.170 I/AndroidRuntime( 4439): Using default boot image
-12-21 19:54:18.170 I/AndroidRuntime( 4439): Leaving lock profiling enabled
-12-21 19:54:18.489 D/AndroidRuntime( 4439): Calling main entry com.android.commands.sm.Sm
-12-21 19:54:18.528 I/AndroidRuntime( 4439): VM exiting with result code 0.
-12-21 19:54:18.654 D/AndroidRuntime( 4501): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-21 19:54:18.658 I/AndroidRuntime( 4501): Using default boot image
-12-21 19:54:18.658 I/AndroidRuntime( 4501): Leaving lock profiling enabled
-12-21 19:54:18.781 D/AndroidRuntime( 4501): Calling main entry com.android.commands.sm.Sm
-12-21 19:54:18.786 I/AndroidRuntime( 4501): VM exiting with result code 0.
-12-21 19:54:18.899 D/AndroidRuntime( 4523): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-21 19:54:18.904 I/AndroidRuntime( 4523): Using default boot image
-12-21 19:54:18.904 I/AndroidRuntime( 4523): Leaving lock profiling enabled
-12-21 19:54:19.122 D/AndroidRuntime( 4523): Calling main entry com.android.commands.sm.Sm
-12-21 19:54:19.158 D/StorageManagerService(  525): Volume public:253,80 broadcasting ejecting to UserHandle{0}
-12-21 19:54:19.682 I/vold    (  150): Unmounting fuse path /mnt/user/0/0000-0000
-12-21 19:54:19.683 I/vold    (  150): Unmounting pass_through_path /mnt/pass_through/0/0000-0000
-12-21 19:54:19.684 D/vold    (  150): /system/bin/sgdisk
-12-21 19:54:19.684 D/vold    (  150):     --zap-all
-12-21 19:54:19.684 D/vold    (  150):     /dev/block/vold/disk:253,80
-12-21 19:54:19.696 D/StorageManagerService(  525): Volume public:253,80 broadcasting unmounted to UserHandle{0}
-12-21 19:54:19.716 D/StorageManagerService(  525): Volume public:253,80 broadcasting bad_removal to UserHandle{0}
-12-21 19:54:21.004 D/vold    (  150): 
-12-21 19:54:21.004 D/vold    (  150): ***************************************************************
-12-21 19:54:21.004 D/vold    (  150): Found invalid GPT and valid MBR; converting MBR to GPT format
-12-21 19:54:21.004 D/vold    (  150): in memory. 
-12-21 19:54:21.004 D/vold    (  150): ***************************************************************
-12-21 19:54:21.004 D/vold    (  150): 
-12-21 19:54:21.004 D/vold    (  150): GPT data structures destroyed! You may now partition the disk using fdisk or
-12-21 19:54:21.004 D/vold    (  150): other utilities.
-12-21 19:54:21.004 D/vold    (  150): /system/bin/sgdisk
-12-21 19:54:21.004 D/vold    (  150):     --new=0:0:-0
-12-21 19:54:21.004 D/vold    (  150):     --typecode=0:0c00
-12-21 19:54:21.004 D/vold    (  150):     --gpttombr=1
-12-21 19:54:21.004 D/vold    (  150):     /dev/block/vold/disk:253,80
-12-21 19:54:22.048 D/vold    (  150): Creating new GPT entries in memory.
-12-21 19:54:22.048 D/vold    (  150): GPT data structures destroyed! You may now partition the disk using fdisk or
-12-21 19:54:22.048 D/vold    (  150): other utilities.
-12-21 19:54:22.049 D/vold    (  150): Recognized experimental block major ID 253 as virtio-blk (emulator's virtual SD card device)
-12-21 19:54:22.049 D/vold    (  150): /system/bin/sgdisk
-12-21 19:54:22.049 D/vold    (  150):     --android-dump
-12-21 19:54:22.049 D/vold    (  150):     /dev/block/vold/disk:253,80
-12-21 19:54:22.067 D/vold    (  150): DISK mbr
-12-21 19:54:22.067 D/vold    (  150): PART 1 c
-12-21 19:54:22.068 D/vold    (  150): Device just partitioned; silently formatting
-12-21 19:54:22.068 I/vold    (  150): About to discard 535805440 on /dev/block/vold/public:253,81
-12-21 19:54:22.068 E/vold    (  150): Discard failure on /dev/block/vold/public:253,81: Operation not supported on transport endpoint
-12-21 19:54:22.068 W/vold    (  150): public:253,81 failed to wipe
-12-21 19:54:22.068 D/vold    (  150): /system/bin/newfs_msdos
-12-21 19:54:22.068 D/vold    (  150):     -O
-12-21 19:54:22.068 D/vold    (  150):     android
-12-21 19:54:22.068 D/vold    (  150):     -A
-12-21 19:54:22.068 D/vold    (  150):     /dev/block/vold/public:253,81
-12-21 19:54:22.094 D/vold    (  150): /dev/block/vold/public:253,81: 1045920 sectors in 32685 FAT16 clusters (16384 bytes/cluster)
-12-21 19:54:22.094 D/vold    (  150): BytesPerSec=512 SecPerClust=32 ResSectors=32 FATs=2 RootDirEnts=512 Media=0xf0 FATsecs=128 SecPerTrack=63 Heads=64 HiddenSecs=0 HugeSectors=1046495
-12-21 19:54:22.095 I/vold    (  150): Filesystem formatted OK
-12-21 19:54:22.095 D/vold    (  150): Recognized experimental block major ID 253 as virtio-blk (emulator's virtual SD card device)
-12-21 19:54:22.095 D/vold    (  150): /system/bin/sgdisk
-12-21 19:54:22.095 D/vold    (  150):     --android-dump
-12-21 19:54:22.095 D/vold    (  150):     /dev/block/vold/disk:253,80
-12-21 19:54:22.101 I/StorageManagerService(  525): Mounting volume VolumeInfo{public:253,81}:
-12-21 19:54:22.101 I/StorageManagerService(  525):     type=PUBLIC diskId=disk:253,80 partGuid= mountFlags=VISIBLE_FOR_WRITE 
-12-21 19:54:22.101 I/StorageManagerService(  525):     mountUserId=0 state=REMOVED 
-12-21 19:54:22.101 I/StorageManagerService(  525):     fsType=null fsUuid=null fsLabel=null 
-12-21 19:54:22.101 I/StorageManagerService(  525):     path=null internalPath=null 
-12-21 19:54:22.107 D/vold    (  150): DISK mbr
-12-21 19:54:22.107 D/vold    (  150): PART 1 c
-12-21 19:54:22.108 E/vold    (  150): Failed to find mounted volume for /storage/0000-0000/Android/data/com.google.android.gms/cache/
-12-21 19:54:22.108 D/vold    (  150): /system/bin/blkid
-12-21 19:54:22.108 D/vold    (  150):     -c
-12-21 19:54:22.108 D/vold    (  150):     /dev/null
-12-21 19:54:22.108 D/vold    (  150):     -s
-12-21 19:54:22.108 D/vold    (  150):     TYPE
-12-21 19:54:22.108 D/vold    (  150):     -s
-12-21 19:54:22.108 D/vold    (  150):     UUID
-12-21 19:54:22.108 D/vold    (  150):     -s
-12-21 19:54:22.108 D/vold    (  150):     LABEL
-12-21 19:54:22.108 D/vold    (  150):     /dev/block/vold/public:253,81
-12-21 19:54:22.116 I/AndroidRuntime( 4523): VM exiting with result code 0.
-12-21 19:54:22.132 D/vold    (  150): /dev/block/vold/public:253,81: UUID="430C-1B20" TYPE="vfat" 
-12-21 19:54:22.142 D/vold    ( 4627): /system/bin/fsck_msdos
-12-21 19:54:22.143 D/vold    ( 4627):     -p
-12-21 19:54:22.143 D/vold    ( 4627):     -f
-12-21 19:54:22.144 D/vold    ( 4627):     -y
-12-21 19:54:22.144 D/vold    ( 4627):     /dev/block/vold/public:253,81
-12-21 19:54:22.163 I/vold    (  150): Filesystem check completed OK
-12-21 19:54:22.166 I/vold    (  150): Mounting public fuse volume
-12-21 19:54:22.166 I/vold    (  150): Bind mounting /mnt/media_rw/430C-1B20 to /mnt/pass_through/0/430C-1B20
-12-21 19:54:22.294 D/AndroidRuntime( 4630): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-21 19:54:22.322 I/AndroidRuntime( 4630): Using default boot image
-12-21 19:54:22.322 I/AndroidRuntime( 4630): Leaving lock profiling enabled
-12-21 19:54:22.535 D/AndroidRuntime( 4630): Calling main entry com.android.commands.sm.Sm
-12-21 19:54:23.219 I/vold    (  150): Configuring read_ahead of /mnt/user/0/430C-1B20 fuse filesystem to 256kb
-12-21 19:54:23.219 I/vold    (  150): Writing 256 to /sys/class/bdi/0:200/read_ahead_kb
-12-21 19:54:23.219 I/vold    (  150): Configuring max_ratio of /mnt/user/0/430C-1B20 fuse filesystem to 40
-12-21 19:54:23.219 I/vold    (  150): Writing 40 to /sys/class/bdi/0:200/max_ratio
-12-21 19:54:23.220 D/vold    (  150): /system/bin/sgdisk
-12-21 19:54:23.220 D/vold    (  150):     --zap-all
-12-21 19:54:23.220 D/vold    (  150):     /dev/block/vold/disk:7,304
-12-21 19:54:23.221 I/StorageManagerService(  525): Mounted volume VolumeInfo{public:253,81}:
-12-21 19:54:23.221 I/StorageManagerService(  525):     type=PUBLIC diskId=disk:253,80 partGuid= mountFlags=VISIBLE_FOR_WRITE 
-12-21 19:54:23.221 I/StorageManagerService(  525):     mountUserId=0 state=REMOVED 
-12-21 19:54:23.221 I/StorageManagerService(  525):     fsType=null fsUuid=null fsLabel=null 
-12-21 19:54:23.221 I/StorageManagerService(  525):     path=/storage/430C-1B20 internalPath=/mnt/media_rw/430C-1B20 
-12-21 19:54:23.225 E/StorageManagerService(  525): Failed to notify volume state changed to the Storage Service
-12-21 19:54:23.225 E/StorageManagerService(  525): com.android.server.storage.StorageSessionController$ExternalStorageServiceException: Failed to notify volume state changed for vol : StorageVolume: Virtual SD card
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:420)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection.notifyVolumeStateChanged(StorageUserConnection.java:131)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at com.android.server.storage.StorageSessionController.notifyVolumeStateChanged(StorageSessionController.java:158)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService.onVolumeStateChangedAsync(StorageManagerService.java:1681)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService.-$$Nest$monVolumeStateChangedAsync(StorageManagerService.java:0)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:804)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.Handler.dispatchMessage(Handler.java:106)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.Looper.loopOnce(Looper.java:205)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.Looper.loop(Looper.java:294)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-21 19:54:23.225 E/StorageManagerService(  525): Caused by: java.util.concurrent.ExecutionException: android.os.ParcelableException: java.lang.IllegalArgumentException
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:372)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsync(StorageUserConnection.java:379)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsyncVoid(StorageUserConnection.java:358)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:417)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	... 9 more
-12-21 19:54:23.225 E/StorageManagerService(  525): Caused by: android.os.ParcelableException: java.lang.IllegalArgumentException
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:82)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:79)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.Parcel.readParcelableInternal(Parcel.java:4870)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.Parcel.readValue(Parcel.java:4621)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.Parcel.readValue(Parcel.java:4390)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.Parcel.-$$Nest$mreadValue(Unknown Source:0)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4488)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4447)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.BaseBundle.unwrapLazyValueFromMapLocked(BaseBundle.java:415)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValueAt(BaseBundle.java:401)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValue(BaseBundle.java:381)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValue(BaseBundle.java:364)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.BaseBundle.get(BaseBundle.java:737)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.Bundle.getParcelable(Bundle.java:953)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.setResult(StorageUserConnection.java:448)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.lambda$waitForAsyncVoid$0(StorageUserConnection.java:356)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.$r8$lambda$FEark3qKXdf7J4q76s47jPohPig(StorageUserConnection.java:0)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection$$ExternalSyntheticLambda3.onResult(R8$$SyntheticClass:0)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:75)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:52)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:87)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.Binder.execTransact(Binder.java:1275)
-12-21 19:54:23.225 E/StorageManagerService(  525): Caused by: java.lang.IllegalArgumentException
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	at android.os.ParcelableException.readFromParcel(ParcelableException.java:56)
-12-21 19:54:23.225 E/StorageManagerService(  525): 	... 23 more
-12-21 19:54:23.228 E/StorageManagerService(  525): Failed to notify volume state changed to the Storage Service
-12-21 19:54:23.228 E/StorageManagerService(  525): com.android.server.storage.StorageSessionController$ExternalStorageServiceException: Failed to notify volume state changed for vol : StorageVolume: Virtual SD card
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:420)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection.notifyVolumeStateChanged(StorageUserConnection.java:131)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at com.android.server.storage.StorageSessionController.notifyVolumeStateChanged(StorageSessionController.java:158)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService.onVolumeStateChangedAsync(StorageManagerService.java:1681)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService.-$$Nest$monVolumeStateChangedAsync(StorageManagerService.java:0)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:804)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.Handler.dispatchMessage(Handler.java:106)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.Looper.loopOnce(Looper.java:205)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.Looper.loop(Looper.java:294)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-21 19:54:23.228 E/StorageManagerService(  525): Caused by: java.util.concurrent.ExecutionException: android.os.ParcelableException: java.lang.IllegalArgumentException
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:372)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsync(StorageUserConnection.java:379)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsyncVoid(StorageUserConnection.java:358)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:417)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	... 9 more
-12-21 19:54:23.228 E/StorageManagerService(  525): Caused by: android.os.ParcelableException: java.lang.IllegalArgumentException
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:82)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:79)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.Parcel.readParcelableInternal(Parcel.java:4870)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.Parcel.readValue(Parcel.java:4621)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.Parcel.readValue(Parcel.java:4390)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.Parcel.-$$Nest$mreadValue(Unknown Source:0)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4488)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4447)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.BaseBundle.unwrapLazyValueFromMapLocked(BaseBundle.java:415)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValueAt(BaseBundle.java:401)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValue(BaseBundle.java:381)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValue(BaseBundle.java:364)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.BaseBundle.get(BaseBundle.java:737)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.Bundle.getParcelable(Bundle.java:953)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.setResult(StorageUserConnection.java:448)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.lambda$waitForAsyncVoid$0(StorageUserConnection.java:356)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.$r8$lambda$FEark3qKXdf7J4q76s47jPohPig(StorageUserConnection.java:0)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection$$ExternalSyntheticLambda3.onResult(R8$$SyntheticClass:0)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:75)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:52)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:87)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.Binder.execTransact(Binder.java:1275)
-12-21 19:54:23.228 E/StorageManagerService(  525): Caused by: java.lang.IllegalArgumentException
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	at android.os.ParcelableException.readFromParcel(ParcelableException.java:56)
-12-21 19:54:23.228 E/StorageManagerService(  525): 	... 23 more
-12-21 19:54:23.231 I/StorageManagerService(  525): Mounting volume VolumeInfo{public:253,81}:
-12-21 19:54:23.231 I/StorageManagerService(  525):     type=PUBLIC diskId=disk:253,80 partGuid= mountFlags=VISIBLE_FOR_WRITE 
-12-21 19:54:23.231 I/StorageManagerService(  525):     mountUserId=0 state=MOUNTED 
-12-21 19:54:23.231 I/StorageManagerService(  525):     fsType=vfat fsUuid=430C-1B20 fsLabel= 
-12-21 19:54:23.231 I/StorageManagerService(  525):     path=/storage/430C-1B20 internalPath=/mnt/media_rw/430C-1B20 
-12-21 19:54:24.284 D/vold    (  150): Creating new GPT entries in memory.
-12-21 19:54:24.284 D/vold    (  150): GPT data structures destroyed! You may now partition the disk using fdisk or
-12-21 19:54:24.284 D/vold    (  150): other utilities.
-12-21 19:54:24.284 D/vold    (  150): /system/bin/sgdisk
-12-21 19:54:24.284 D/vold    (  150):     --new=0:0:-0
-12-21 19:54:24.284 D/vold    (  150):     --typecode=0:0c00
-12-21 19:54:24.284 D/vold    (  150):     --gpttombr=1
-12-21 19:54:24.284 D/vold    (  150):     /dev/block/vold/disk:7,304
-12-21 19:54:24.301 I/AutofillModuleInitInten( 1476): AutofillModuleInitIntentOperation onInitRuntimeState(2) [CONTEXT service_id=177 ]
-12-21 19:54:25.369 D/vold    (  150): Creating new GPT entries in memory.
-12-21 19:54:25.369 D/vold    (  150): GPT data structures destroyed! You may now partition the disk using fdisk or
-12-21 19:54:25.369 D/vold    (  150): other utilities.
-12-21 19:54:25.369 W/vold    (  150): public:253,81 flags change requires state unmounted or unmountable
-12-21 19:54:25.369 W/vold    (  150): public:253,81 user change requires state unmounted or unmountable
-12-21 19:54:25.369 W/vold    (  150): public:253,81 mount requires state unmounted or unmountable
-12-21 19:54:25.369 D/vold    (  150): /system/bin/sgdisk
-12-21 19:54:25.369 D/vold    (  150):     --android-dump
-12-21 19:54:25.369 D/vold    (  150):     /dev/block/vold/disk:7,304
-12-21 19:54:25.369 E/StorageManagerService(  525): android.os.ServiceSpecificException:  (code -16)
-12-21 19:54:25.369 E/StorageManagerService(  525): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
-12-21 19:54:25.369 E/StorageManagerService(  525): 	at android.os.Parcel.createException(Parcel.java:3041)
-12-21 19:54:25.369 E/StorageManagerService(  525): 	at android.os.Parcel.readException(Parcel.java:3024)
-12-21 19:54:25.369 E/StorageManagerService(  525): 	at android.os.Parcel.readException(Parcel.java:2966)
-12-21 19:54:25.369 E/StorageManagerService(  525): 	at android.os.IVold$Stub$Proxy.mount(IVold.java:1627)
-12-21 19:54:25.369 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService.mount(StorageManagerService.java:2261)
-12-21 19:54:25.369 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService.-$$Nest$mmount(StorageManagerService.java:0)
-12-21 19:54:25.369 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:746)
-12-21 19:54:25.369 E/StorageManagerService(  525): 	at android.os.Handler.dispatchMessage(Handler.java:106)
-12-21 19:54:25.369 E/StorageManagerService(  525): 	at android.os.Looper.loopOnce(Looper.java:205)
-12-21 19:54:25.369 E/StorageManagerService(  525): 	at android.os.Looper.loop(Looper.java:294)
-12-21 19:54:25.369 E/StorageManagerService(  525): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-21 19:54:25.373 E/StorageManagerService(  525): Failed to notify volume state changed to the Storage Service
-12-21 19:54:25.373 E/StorageManagerService(  525): com.android.server.storage.StorageSessionController$ExternalStorageServiceException: Failed to notify volume state changed for vol : StorageVolume: Virtual SD card
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:420)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection.notifyVolumeStateChanged(StorageUserConnection.java:131)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at com.android.server.storage.StorageSessionController.notifyVolumeStateChanged(StorageSessionController.java:158)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService.onVolumeStateChangedAsync(StorageManagerService.java:1681)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService.-$$Nest$monVolumeStateChangedAsync(StorageManagerService.java:0)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:804)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.Handler.dispatchMessage(Handler.java:106)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.Looper.loopOnce(Looper.java:205)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.Looper.loop(Looper.java:294)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-21 19:54:25.373 E/StorageManagerService(  525): Caused by: java.util.concurrent.ExecutionException: android.os.ParcelableException: java.lang.IllegalArgumentException
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:372)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsync(StorageUserConnection.java:379)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsyncVoid(StorageUserConnection.java:358)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:417)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	... 9 more
-12-21 19:54:25.373 E/StorageManagerService(  525): Caused by: android.os.ParcelableException: java.lang.IllegalArgumentException
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:82)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:79)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.Parcel.readParcelableInternal(Parcel.java:4870)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.Parcel.readValue(Parcel.java:4621)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.Parcel.readValue(Parcel.java:4390)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.Parcel.-$$Nest$mreadValue(Unknown Source:0)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4488)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4447)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.BaseBundle.unwrapLazyValueFromMapLocked(BaseBundle.java:415)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValueAt(BaseBundle.java:401)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValue(BaseBundle.java:381)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValue(BaseBundle.java:364)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.BaseBundle.get(BaseBundle.java:737)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.Bundle.getParcelable(Bundle.java:953)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.setResult(StorageUserConnection.java:448)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.lambda$waitForAsyncVoid$0(StorageUserConnection.java:356)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.$r8$lambda$FEark3qKXdf7J4q76s47jPohPig(StorageUserConnection.java:0)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection$$ExternalSyntheticLambda3.onResult(R8$$SyntheticClass:0)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:75)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:52)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:87)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.Binder.execTransact(Binder.java:1275)
-12-21 19:54:25.373 E/StorageManagerService(  525): Caused by: java.lang.IllegalArgumentException
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	at android.os.ParcelableException.readFromParcel(ParcelableException.java:56)
-12-21 19:54:25.373 E/StorageManagerService(  525): 	... 23 more
-12-21 19:54:25.385 D/vold    (  150): DISK mbr
-12-21 19:54:25.385 D/vold    (  150): PART 1 c
-12-21 19:54:25.387 D/vold    (  150): Device just partitioned; silently formatting
-12-21 19:54:25.387 I/vold    (  150): About to discard 535805440 on /dev/block/vold/public:7,305
-12-21 19:54:25.388 I/vold    (  150): Discard success on /dev/block/vold/public:7,305
-12-21 19:54:25.388 D/vold    (  150): /system/bin/newfs_msdos
-12-21 19:54:25.388 D/vold    (  150):     -O
-12-21 19:54:25.388 D/vold    (  150):     android
-12-21 19:54:25.388 D/vold    (  150):     -A
-12-21 19:54:25.388 D/vold    (  150):     /dev/block/vold/public:7,305
-12-21 19:54:25.400 D/vold    (  150): /dev/block/vold/public:7,305: 1045920 sectors in 32685 FAT16 clusters (16384 bytes/cluster)
-12-21 19:54:25.400 D/vold    (  150): BytesPerSec=512 SecPerClust=32 ResSectors=32 FATs=2 RootDirEnts=512 Media=0xf0 FATsecs=128 SecPerTrack=63 Heads=64 HiddenSecs=0 HugeSectors=1046495
-12-21 19:54:25.400 I/vold    (  150): Filesystem formatted OK
-12-21 19:54:25.403 I/AndroidRuntime( 4630): VM exiting with result code 0.
-12-21 19:54:25.568 D/StorageManagerService(  525): Volume public:253,81 broadcasting removed to UserHandle{0}
-12-21 19:54:25.569 D/installd(  462): Found storage mount /dev/block/vold/public:253,81 at /mnt/pass_through/0/430C-1B20
-12-21 19:54:25.575 I/StorageManagerService(  525): Mounting volume VolumeInfo{public:7,305}:
-12-21 19:54:25.575 I/StorageManagerService(  525):     type=PUBLIC diskId=disk:7,304 partGuid= mountFlags=VISIBLE_FOR_WRITE 
-12-21 19:54:25.575 I/StorageManagerService(  525):     mountUserId=0 state=UNMOUNTED 
-12-21 19:54:25.575 I/StorageManagerService(  525):     fsType=null fsUuid=null fsLabel=null 
-12-21 19:54:25.575 I/StorageManagerService(  525):     path=null internalPath=null 
-12-21 19:54:25.576 D/vold    (  150): /system/bin/blkid
-12-21 19:54:25.576 D/vold    (  150):     -c
-12-21 19:54:25.576 D/vold    (  150):     /dev/null
-12-21 19:54:25.576 D/vold    (  150):     -s
-12-21 19:54:25.576 D/vold    (  150):     TYPE
-12-21 19:54:25.576 D/vold    (  150):     -s
-12-21 19:54:25.576 D/vold    (  150):     UUID
-12-21 19:54:25.576 D/vold    (  150):     -s
-12-21 19:54:25.576 D/vold    (  150):     LABEL
-12-21 19:54:25.576 D/vold    (  150):     /dev/block/vold/public:7,305
-12-21 19:54:25.588 D/vold    (  150): /dev/block/vold/public:7,305: UUID="A7FD-1B20" TYPE="vfat" 
-12-21 19:54:25.594 D/vold    ( 4752): /system/bin/fsck_msdos
-12-21 19:54:25.594 D/vold    ( 4752):     -p
-12-21 19:54:25.594 D/vold    ( 4752):     -f
-12-21 19:54:25.594 D/vold    ( 4752):     -y
-12-21 19:54:25.594 D/vold    ( 4752):     /dev/block/vold/public:7,305
-12-21 19:54:25.604 I/vold    (  150): Filesystem check completed OK
-12-21 19:54:25.611 I/vold    (  150): Mounting public fuse volume
-12-21 19:54:25.613 I/vold    (  150): Bind mounting /mnt/media_rw/A7FD-1B20 to /mnt/pass_through/0/A7FD-1B20
-12-21 19:54:26.685 I/vold    (  150): Configuring read_ahead of /mnt/user/0/A7FD-1B20 fuse filesystem to 256kb
-12-21 19:54:26.686 I/vold    (  150): Writing 256 to /sys/class/bdi/0:247/read_ahead_kb
-12-21 19:54:26.686 I/vold    (  150): Configuring max_ratio of /mnt/user/0/A7FD-1B20 fuse filesystem to 40
-12-21 19:54:26.686 I/vold    (  150): Writing 40 to /sys/class/bdi/0:247/max_ratio
-12-21 19:54:26.687 I/StorageManagerService(  525): Mounted volume VolumeInfo{public:7,305}:
-12-21 19:54:26.687 I/StorageManagerService(  525):     type=PUBLIC diskId=disk:7,304 partGuid= mountFlags=VISIBLE_FOR_WRITE 
-12-21 19:54:26.687 I/StorageManagerService(  525):     mountUserId=0 state=MOUNTED 
-12-21 19:54:26.687 I/StorageManagerService(  525):     fsType=vfat fsUuid=A7FD-1B20 fsLabel= 
-12-21 19:54:26.687 I/StorageManagerService(  525):     path=/storage/A7FD-1B20 internalPath=/mnt/media_rw/A7FD-1B20 
-12-21 19:54:26.691 E/StorageManagerService(  525): Failed to notify volume state changed to the Storage Service
-12-21 19:54:26.691 E/StorageManagerService(  525): com.android.server.storage.StorageSessionController$ExternalStorageServiceException: Failed to notify volume state changed for vol : StorageVolume: Virtual SD card
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:420)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection.notifyVolumeStateChanged(StorageUserConnection.java:131)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at com.android.server.storage.StorageSessionController.notifyVolumeStateChanged(StorageSessionController.java:158)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService.onVolumeStateChangedAsync(StorageManagerService.java:1681)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService.-$$Nest$monVolumeStateChangedAsync(StorageManagerService.java:0)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:804)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.Handler.dispatchMessage(Handler.java:106)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.Looper.loopOnce(Looper.java:205)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.Looper.loop(Looper.java:294)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-21 19:54:26.691 E/StorageManagerService(  525): Caused by: java.util.concurrent.ExecutionException: android.os.ParcelableException: java.lang.IllegalArgumentException
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:372)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsync(StorageUserConnection.java:379)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsyncVoid(StorageUserConnection.java:358)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:417)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	... 9 more
-12-21 19:54:26.691 E/StorageManagerService(  525): Caused by: android.os.ParcelableException: java.lang.IllegalArgumentException
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:82)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:79)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.Parcel.readParcelableInternal(Parcel.java:4870)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.Parcel.readValue(Parcel.java:4621)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.Parcel.readValue(Parcel.java:4390)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.Parcel.-$$Nest$mreadValue(Unknown Source:0)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4488)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4447)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.BaseBundle.unwrapLazyValueFromMapLocked(BaseBundle.java:415)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValueAt(BaseBundle.java:401)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValue(BaseBundle.java:381)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.BaseBundle.getValue(BaseBundle.java:364)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.BaseBundle.get(BaseBundle.java:737)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.Bundle.getParcelable(Bundle.java:953)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.setResult(StorageUserConnection.java:448)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.lambda$waitForAsyncVoid$0(StorageUserConnection.java:356)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.$r8$lambda$FEark3qKXdf7J4q76s47jPohPig(StorageUserConnection.java:0)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at com.android.server.storage.StorageUserConnection$ActiveConnection$$ExternalSyntheticLambda3.onResult(R8$$SyntheticClass:0)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:75)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:52)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:87)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.Binder.execTransact(Binder.java:1275)
-12-21 19:54:26.691 E/StorageManagerService(  525): Caused by: java.lang.IllegalArgumentException
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	at android.os.ParcelableException.readFromParcel(ParcelableException.java:56)
-12-21 19:54:26.691 E/StorageManagerService(  525): 	... 23 more
-12-21 19:54:26.693 D/StorageManagerService(  525): Volume public:253,81 broadcasting checking to UserHandle{0}
-12-21 19:54:26.693 D/StorageManagerService(  525): Volume public:253,81 broadcasting mounted to UserHandle{0}
-12-21 19:54:26.741 D/StorageManagerService(  525): Volume public:7,305 broadcasting checking to UserHandle{0}
-12-21 19:54:26.743 D/installd(  462): Found storage mount /dev/block/vold/public:253,81 at /mnt/pass_through/0/430C-1B20
-12-21 19:54:26.743 D/installd(  462): Found storage mount /dev/block/vold/public:7,305 at /mnt/pass_through/0/A7FD-1B20
-12-21 19:54:26.747 D/StorageManagerService(  525): Volume public:7,305 broadcasting mounted to UserHandle{0}
-12-21 19:54:31.056 E/StorageManager( 1676): Failed to set extended attributes for /storage/emulated/0/Android to set project id.: Operation not permitted
-12-21 19:54:31.056 W/MediaProvider( 1676): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2551)
-12-21 19:54:31.058 E/StorageManager( 1676): Failed to set extended attributes for /storage/emulated/0/Android/media to set project id.: Operation not permitted
-12-21 19:54:31.058 W/MediaProvider( 1676): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2551)
-12-21 19:54:32.092 W/Ignoring volume not found exception( 1676): 	at android.os.storage.StorageManager.getStorageVolume(StorageManager.java:1232)
-12-21 19:54:32.175 W/Ignoring volume not found exception( 1676): 	at android.os.storage.StorageManager.getStorageVolume(StorageManager.java:1232)
-12-21 19:54:32.242 W/Ignoring volume not found exception( 1676): 	at android.os.storage.StorageManager.getStorageVolume(StorageManager.java:1232)
-12-21 19:54:32.294 W/Ignoring volume not found exception( 1676): 	at android.os.storage.StorageManager.getStorageVolume(StorageManager.java:1232)
-12-21 19:54:32.452 W/Ignoring volume not found exception( 1676): 	at android.os.storage.StorageManager.getStorageVolume(StorageManager.java:1232)
-12-21 19:54:33.493 D/AndroidRuntime( 4934): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-21 19:54:33.497 I/AndroidRuntime( 4934): Using default boot image
-12-21 19:54:33.502 I/AndroidRuntime( 4934): Leaving lock profiling enabled
-12-21 19:54:33.622 D/AndroidRuntime( 4934): Calling main entry com.android.commands.sm.Sm
-12-21 19:54:33.630 I/AndroidRuntime( 4934): VM exiting with result code 0.
-12-21 19:54:33.726 D/AndroidRuntime( 4952): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-21 19:54:33.731 I/AndroidRuntime( 4952): Using default boot image
-12-21 19:54:33.731 I/AndroidRuntime( 4952): Leaving lock profiling enabled
-12-21 19:54:33.850 D/AndroidRuntime( 4952): Calling main entry com.android.commands.sm.Sm
-12-21 19:54:33.874 I/AndroidRuntime( 4952): VM exiting with result code 0.
-12-21 19:54:34.301 D/AndroidRuntime( 5023): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-21 19:54:34.307 I/AndroidRuntime( 5023): Using default boot image
-12-21 19:54:34.307 I/AndroidRuntime( 5023): Leaving lock profiling enabled
-12-21 19:54:34.464 D/AndroidRuntime( 5023): Calling main entry com.android.commands.svc.Svc
-12-21 19:54:34.470 D/AndroidRuntime( 5023): Shutting down VM
-12-21 19:54:36.292 W/ziparchive( 5127): Unable to open '/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA==/base.dm': No such file or directory
-12-21 19:54:36.292 W/ziparchive( 5127): Unable to open '/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA==/base.dm': No such file or directory
-12-21 19:54:36.300 I/artd    ( 5127): Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10:11:12 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA==/base.apk --oat-fd=8 --oat-location=/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:0.11.0-ci,app-version-code:12,art-version:340818082
-12-21 19:54:36.300 I/artd    ( 5127): Opened FDs: 7:/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA==/base.apk 8:/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA==/oat/x86_64/base.odex.wSSxva.tmp 9:/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA==/oat/x86_64/base.vdex.keLCmr.tmp 10:/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA==/oat/x86_64/base.odex.swap.W7DANX.tmp 11:/system_ext/framework/androidx.window.sidecar.jar 12:/system_ext/framework/androidx.window.extensions.jar 
-12-21 19:54:36.340 W/dex2oat64( 5130): /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA==/base.apk --oat-fd=8 --oat-location=/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:0.11.0-ci,app-version-code:12,art-version:340818082
-12-21 19:54:36.343 I/dex2oat64( 5130): /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA== --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-version-name:0.11.0-ci,app-version-code:12,art-version:340818082
-12-21 19:54:36.575 I/ArtService(  525): Dexopt result: [packageName = dev.minta.minta] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA==/base.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=283, dex2oatCpuTimeMillis=200, sizeBytes=1885784, sizeBeforeBytes=0}
-12-21 19:54:36.577 V/BackupManagerService(  525): [UserID:0] restoreAtInstall pkg=dev.minta.minta token=1 restoreSet=0
-12-21 19:54:36.638 I/SdkSandboxManager(  525): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='dev.minta.minta, mAppProcessToken='null'}
-12-21 19:54:36.679 V/BackupManagerService(  525): [UserID:0] restoreAtInstall pkg=dev.minta.testlogin token=2 restoreSet=0
-12-21 19:54:36.823 I/AiAiEcho( 1662): AppFetcherImplV2 updateApps package:[dev.minta.minta], userId:[0], reason:[package is added.].
-12-21 19:54:37.027 D/CarrierSvcBindHelper( 1059): onPackageAdded: dev.minta.minta
-12-21 19:54:37.031 I/SdkSandboxManager(  525): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10193, mPackageName='dev.minta.testlogin, mAppProcessToken='null'}
-12-21 19:54:37.054 D/ImsResolver( 1059): maybeAddedImsService, packageName: dev.minta.minta
-12-21 19:54:37.059 D/CarrierSvcBindHelper( 1059): onPackageAdded: dev.minta.testlogin
-12-21 19:54:37.075 D/ImsResolver( 1059): maybeAddedImsService, packageName: dev.minta.testlogin
-12-21 19:54:37.079 I/AppsFilter(  525): interaction: PackageSetting{c9d3ef9 dev.minta.testlogin/10193} -> PackageSetting{5b9de3e dev.minta.minta/10192} BLOCKED
-12-21 19:54:37.151 I/AiAiEcho( 1662): AppFetcherImplV2 updateApps package:[dev.minta.testlogin], userId:[0], reason:[package is added.].
-12-21 19:54:37.177 D/CarrierSvcBindHelper( 1059): onPackageModified: dev.minta.minta
-12-21 19:54:37.179 I/SafetyLabelChangedBroadcastReceiver(  844): received broadcast packageName: dev.minta.minta, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
-12-21 19:54:37.188 D/ImsResolver( 1059): maybeAddedImsService, packageName: dev.minta.minta
-12-21 19:54:37.212 I/SafetyLabelChangedBroadcastReceiver(  844): received broadcast packageName: dev.minta.testlogin, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
-12-21 19:54:37.271 D/CarrierSvcBindHelper( 1059): onPackageModified: dev.minta.testlogin
-12-21 19:54:37.284 I/AiAiEcho( 1662): AppFetcherImpl onPackageChanged dev.minta.minta.
-12-21 19:54:37.316 I/AiAiEcho( 1662): AppIndexer Package:[dev.minta.minta] UserProfile:[0] Enabled:[true].
-12-21 19:54:37.322 I/AiAiEcho( 1662): AppFetcherImplV2 updateApps package:[dev.minta.minta], userId:[0], reason:[package is updated.].
-12-21 19:54:37.352 D/ImsResolver( 1059): maybeAddedImsService, packageName: dev.minta.testlogin
-12-21 19:54:37.452 I/AiAiEcho( 1662): AppFetcherImpl onPackageChanged dev.minta.testlogin.
-12-21 19:54:37.459 I/AiAiEcho( 1662): AppIndexer Package:[dev.minta.testlogin] UserProfile:[0] Enabled:[true].
-12-21 19:54:37.459 I/AiAiEcho( 1662): AppFetcherImplV2 updateApps package:[dev.minta.testlogin], userId:[0], reason:[package is updated.].
-12-21 19:54:37.506 D/AndroidRuntime( 5164): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-21 19:54:37.522 I/AndroidRuntime( 5164): Using default boot image
-12-21 19:54:37.522 I/AndroidRuntime( 5164): Leaving lock profiling enabled
-12-21 19:54:37.770 D/AndroidRuntime( 5164): Calling main entry com.github.uiautomator2.Console
-12-21 19:54:38.458 I/BlockstoreStorage( 1476): Clearing Blockstore Data for package dev.minta.minta [CONTEXT service_id=258 ]
-12-21 19:54:38.497 I/BlockstoreStorage( 1476): Clearing Blockstore Data for package dev.minta.testlogin [CONTEXT service_id=258 ]
-12-21 19:54:38.581 I/FontLog ( 1424): Package dev.minta.testlogin has no metadata [CONTEXT service_id=132 ]
-12-21 19:54:38.759 D/AndroidRuntime( 5204): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-21 19:54:38.766 I/AndroidRuntime( 5204): Using default boot image
-12-21 19:54:38.768 I/AndroidRuntime( 5204): Leaving lock profiling enabled
-12-21 19:54:38.875 D/AndroidRuntime( 5204): Calling main entry com.android.commands.sm.Sm
-12-21 19:54:38.883 I/AndroidRuntime( 5204): VM exiting with result code 0.
-12-21 19:54:38.985 D/AndroidRuntime( 5225): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-21 19:54:38.990 I/AndroidRuntime( 5225): Using default boot image
-12-21 19:54:38.990 I/AndroidRuntime( 5225): Leaving lock profiling enabled
-12-21 19:54:39.213 W/AiAiAutofill( 1662): Failed to set whitelist for augmented autofill service.
-12-21 19:54:39.213 W/AiAiAutofill( 1662): java.lang.SecurityException: caller is not user's Augmented Autofill Service
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at android.view.autofill.AutofillManager.setAugmentedAutofillWhitelist(AutofillManager.java:2676)
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at cjj.c(PG:7)
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at cju.g(PG:8)
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at cju.i(Unknown Source:3)
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at cju.h(PG:2)
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at cjv.a(PG:3)
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at dgq.run(PG:41)
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at dgq.run(PG:69)
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at dgq.run(PG:67)
-12-21 19:54:39.213 W/AiAiAutofill( 1662): 	at java.lang.Thread.run(Thread.java:1012)
-12-21 19:54:39.227 D/AndroidRuntime( 5225): Calling main entry com.android.commands.sm.Sm
-12-21 19:54:39.307 D/StorageManagerService(  525): Volume public:7,305 broadcasting ejecting to UserHandle{0}
-12-21 19:54:39.615 I/vold    (  150): Unmounting fuse path /mnt/user/0/A7FD-1B20
-12-21 19:54:39.617 I/vold    (  150): Unmounting pass_through_path /mnt/pass_through/0/A7FD-1B20
-12-21 19:54:39.624 D/StorageManagerService(  525): Volume public:7,305 broadcasting unmounted to UserHandle{0}
-12-21 19:54:39.646 I/AndroidRuntime( 5225): VM exiting with result code 0.
-12-21 19:54:39.701 W/AiAiAutofill( 1662): Failed to set whitelist for augmented autofill service.
-12-21 19:54:39.701 W/AiAiAutofill( 1662): java.lang.SecurityException: caller is not user's Augmented Autofill Service
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at android.view.autofill.AutofillManager.setAugmentedAutofillWhitelist(AutofillManager.java:2676)
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at cjj.c(PG:7)
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at cju.g(PG:8)
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at cju.i(Unknown Source:3)
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at cju.h(PG:2)
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at cjv.a(PG:3)
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at dgq.run(PG:41)
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at dgq.run(PG:69)
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at dgq.run(PG:67)
-12-21 19:54:39.701 W/AiAiAutofill( 1662): 	at java.lang.Thread.run(Thread.java:1012)
-12-21 19:54:39.792 D/AndroidRuntime( 5257): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-21 19:54:39.797 I/AndroidRuntime( 5257): Using default boot image
-12-21 19:54:39.797 I/AndroidRuntime( 5257): Leaving lock profiling enabled
-12-21 19:54:39.914 D/AndroidRuntime( 5257): Calling main entry com.android.commands.sm.Sm
-12-21 19:54:39.917 I/AndroidRuntime( 5257): VM exiting with result code 0.
-12-21 19:54:39.970 I/ActivityManager(  525): Force stopping dev.minta.minta appid=10192 user=0: from pid 5273
-12-21 19:54:39.984 I/AppsFilter(  525): interaction: PackageSetting{c9d3ef9 dev.minta.testlogin/10193} -> PackageSetting{5b9de3e dev.minta.minta/10192} BLOCKED
-12-21 19:54:39.991 D/CarrierSvcBindHelper( 1059): onHandleForceStop: [dev.minta.minta]
-12-21 19:54:40.141 V/WindowManagerShell(  842): Transition requested: android.os.BinderProxy@2982169 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=dev.minta.minta/.MainActivity } baseActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} topActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} origActivity=null realActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} numActivities=1 lastActiveTime=84308 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@52a67ee} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{eccf48f dev.minta.minta.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-21 19:54:40.143 I/ActivityTaskManager(  525): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=dev.minta.minta/.MainActivity} with LAUNCH_SINGLE_TOP from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
-12-21 19:54:40.154 I/ActivityManager(  525): Start proc 5287:dev.minta.minta/u0a192 for next-top-activity {dev.minta.minta/dev.minta.minta.MainActivity}
-12-21 19:54:40.176 D/CoreBackPreview(  525): Window{387a2d3 u0 Splash Screen dev.minta.minta}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cb09de6, mPriority=0, mIsAnimationCallback=false}
-12-21 19:54:40.189 I/dev.minta.minta( 5287): Using CollectorTypeCC GC.
-12-21 19:54:40.190 W/dev.minta.minta( 5287): Unexpected CPU variant for x86: x86_64.
-12-21 19:54:40.190 W/dev.minta.minta( 5287): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-21 19:54:40.191 E/dev.minta.minta( 5287): Not starting debugger since process cannot load the jdwp agent.
-12-21 19:54:40.236 W/AiAiAutofill( 1662): Failed to set whitelist for augmented autofill service.
-12-21 19:54:40.236 W/AiAiAutofill( 1662): java.lang.SecurityException: caller is not user's Augmented Autofill Service
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at android.view.autofill.AutofillManager.setAugmentedAutofillWhitelist(AutofillManager.java:2676)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at cjj.c(PG:7)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at cju.g(PG:8)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at ckd.c(PG:18)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at eoz.g(PG:3)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at fde.a(PG:3)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at jen.t(PG:18)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at jen.c(PG:35)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at gfo.run(PG:14)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at dgq.run(PG:67)
-12-21 19:54:40.236 W/AiAiAutofill( 1662): 	at java.lang.Thread.run(Thread.java:1012)
-12-21 19:54:40.449 D/nativeloader( 5287): Configuring clns-6 for other apk /data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA==/lib/x86_64:/data/app/~~VIsa43cJmLMiEqUwJ5Bejw==/dev.minta.minta-Z1WGpS5NDRbGXuCEca5gzA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/dev.minta.minta
-12-21 19:54:40.455 V/WindowManager(  525): Sent Transition #7 createdAt=12-21 19:54:40.114 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=dev.minta.minta/.MainActivity } baseActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} topActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} origActivity=null realActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} numActivities=1 lastActiveTime=84308 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1c6c721 Task{a9f54d1 #8 type=standard I=dev.minta.minta/.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{6d50746 dev.minta.minta.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-21 19:54:40.462 V/GraphicsEnvironment( 5287): ANGLE GameManagerService for dev.minta.minta: false
-12-21 19:54:40.462 V/GraphicsEnvironment( 5287): dev.minta.minta is not listed in per-application setting
-12-21 19:54:40.465 V/WindowManager(  525):     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{1c6c721 Task{a9f54d1 #8 type=standard I=dev.minta.minta/.MainActivity}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0xd82992b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{70f9d07 Task{bcd5fac #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xacd26eb sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
-12-21 19:54:40.659 W/dev.minta.minta( 5287): type=1400 audit(0.0:36): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=83370 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=dev.minta.minta
-12-21 19:54:40.765 I/flutter ( 5287): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
-12-21 19:54:40.866 D/CoreBackPreview(  525): Window{a57861d u0 dev.minta.minta/dev.minta.minta.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3ebd1b7, mPriority=0, mIsAnimationCallback=false}
-12-21 19:54:41.133 W/UriGrantsManagerService(  525): No permission grants found for dev.minta.minta
-12-21 19:54:41.649 I/ActivityTaskManager(  525): Displayed dev.minta.minta/.MainActivity for user 0: +1s519ms
-12-21 19:54:41.650 I/ActivityTaskManager(  525): Fully drawn dev.minta.minta/.MainActivity: +1s519ms
-12-21 19:54:41.889 D/CoreBackPreview(  525): Window{387a2d3 u0 Splash Screen dev.minta.minta}: Setting back callback null
-12-21 19:54:41.922 W/InputManager-JNI(  525): Input channel object '387a2d3 Splash Screen dev.minta.minta (client)' was disposed without first being removed with the input manager!
-12-21 19:54:42.971 I/AppsFilter(  525): interaction: PackageSetting{c9d3ef9 dev.minta.testlogin/10193} -> PackageSetting{645a7eb com.google.android.apps.messaging/10130} BLOCKED
-12-21 19:54:42.971 I/AppsFilter(  525): interaction: PackageSetting{c9d3ef9 dev.minta.testlogin/10193} -> PackageSetting{f944948 com.google.android.as/10126} BLOCKED
-12-21 19:54:42.971 I/AppsFilter(  525): interaction: PackageSetting{c9d3ef9 dev.minta.testlogin/10193} -> PackageSetting{62753e1 com.google.android.contacts/10154} BLOCKED
-12-21 19:54:43.054 D/AutofillManager( 1095): Fill dialog is enabled:false, hints=[]
-12-21 19:54:44.542 E/vold    (  150): Failed to find mounted volume for /storage/A7FD-1B20/Android/data/com.google.android.apps.youtube.music/files/
-12-21 19:54:44.549 E/vold    (  150): Failed to find mounted volume for /storage/A7FD-1B20/Android/data/com.google.android.apps.youtube.music/files/
-12-21 19:54:45.026 E/vold    (  150): Failed to find mounted volume for /storage/A7FD-1B20/Android/data/com.google.android.youtube/files/
-12-21 19:54:45.036 E/vold    (  150): Failed to find mounted volume for /storage/A7FD-1B20/Android/data/com.google.android.youtube/files/
-12-21 19:54:45.226 I/AppsFilter(  525): interaction: PackageSetting{c9d3ef9 dev.minta.testlogin/10193} -> PackageSetting{394a3a8 com.google.android.contacts/10154} BLOCKED
-12-21 19:54:45.611 I/AppsFilter(  525): interaction: PackageSetting{c9d3ef9 dev.minta.testlogin/10193} -> PackageSetting{a14eb70 com.google.android.settings.intelligence/10118} BLOCKED
-12-21 19:54:46.031 D/ProfileInstaller( 5287): Installing profile for dev.minta.minta
-12-21 19:54:47.223 I/AutofillManagerService(  525): Ignoring change on package_deny_list_for_unimportant_view
-12-21 19:54:47.223 D/AutofillUI(  525): destroySaveUiUiThread(): already destroyed
-12-21 19:54:47.224 D/AutofillManagerServiceImpl(  525): Set component for user 0 as ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} and info as ServiceInfo{5cc4692 com.google.android.gms.autofill.service.AutofillService}
-12-21 19:54:47.225 D/AutofillUI(  525): destroySaveUiUiThread(): already destroyed
-12-21 19:54:47.225 D/AutofillManagerServiceImpl(  525): Set component for user 0 as ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} and info as ServiceInfo{98f4519 com.google.android.gms.autofill.service.AutofillService}
-12-21 19:54:47.225 I/AutofillManagerService(  525): Ignoring change on trigger_fill_request_on_filtered_important_views
-12-21 19:54:47.225 I/AutofillManagerService(  525): Ignoring change on package_and_activity_allowlist_for_triggering_fill_request
-12-21 19:54:47.225 I/AutofillManagerService(  525): Ignoring change on multiline_filter_enabled
-12-21 19:54:47.225 I/AutofillManagerService(  525): Ignoring change on augmented_autofill_mode
-12-21 19:54:47.225 I/AutofillManagerService(  525): Ignoring change on autofill_dialog_hints
-12-21 19:54:47.225 I/AutofillManagerService(  525): Ignoring change on include_all_views_in_assist_structure
-12-21 19:54:47.225 I/AutofillManagerService(  525): Ignoring change on should_enable_autofill_on_all_view_types
-12-21 19:54:47.225 I/AutofillManagerService(  525): Ignoring change on autofill_save_dialog_landscape_body_height_max_percent
-12-21 19:54:47.225 I/AutofillManagerService(  525): Ignoring change on non_autofillable_ime_action_ids
-12-21 19:54:47.225 I/AutofillManagerService(  525): Ignoring change on autofill_save_dialog_portrait_body_height_max_percent
-12-21 19:54:47.225 I/AutofillManagerService(  525): Ignoring change on include_all_autofill_type_not_none_views_in_assist_structure
-12-21 19:54:47.225 I/AutofillManagerService(  525): Ignoring change on trigger_fill_request_on_unimportant_view
-12-21 19:54:47.225 I/AutofillManagerService(  525): Ignoring change on autofill_dialog_enabled
-12-21 19:54:47.228 D/AugmentedAutofillService( 1662): handleOnConnected(): debug=true, verbose=false
-12-21 19:54:47.258 I/AiAiAutofill( 1662): Connected AiAiAugmentedAutofillService.
-12-21 19:54:50.230 E/vold    (  150): Failed to find mounted volume for /storage/A7FD-1B20/Android/data/com.google.android.gms/files/
-12-21 19:54:50.517 E/vold    (  150): Failed to find mounted volume for /storage/A7FD-1B20/Android/data/com.google.android.gms/files/
-12-21 19:54:55.238 I/AppsFilter(  525): interaction: PackageSetting{c9d3ef9 dev.minta.testlogin/10193} -> PackageSetting{b357a66 com.google.android.contacts/10154} BLOCKED
-12-21 19:55:05.130 I/AppsFilter(  525): interaction: PackageSetting{c9d3ef9 dev.minta.testlogin/10193} -> PackageSetting{dad7004 com.google.android.contacts/10154} BLOCKED
-12-21 19:55:10.136 I/AppsFilter(  525): interaction: PackageSetting{c9d3ef9 dev.minta.testlogin/10193} -> PackageSetting{3640869 com.google.android.contacts/10154} BLOCKED
-12-21 19:55:19.223 E/vold    (  150): Failed to find mounted volume for /storage/A7FD-1B20/Android/data/com.google.android.googlequicksearchbox/files/
-12-21 19:55:19.226 E/vold    (  150): Failed to find mounted volume for /storage/A7FD-1B20/Android/data/com.google.android.googlequicksearchbox/files/
-12-21 19:55:19.508 E/vold    (  150): Failed to find mounted volume for /storage/A7FD-1B20/Android/data/com.google.android.googlequicksearchbox/files/download_cache/
-12-21 19:55:19.541 E/vold    (  150): Failed to find mounted volume for /storage/A7FD-1B20/Android/data/com.google.android.googlequicksearchbox/files/download_cache/
-12-21 19:55:19.574 I/AppsFilter(  525): interaction: PackageSetting{c9d3ef9 dev.minta.testlogin/10193} -> PackageSetting{fd10d4 com.google.android.googlequicksearchbox/10132} BLOCKED
-12-21 19:55:19.574 I/AppsFilter(  525): interaction: PackageSetting{c9d3ef9 dev.minta.testlogin/10193} -> PackageSetting{ed8f27d com.google.android.contacts/10154} BLOCKED
-12-21 19:55:31.669 D/AutofillManagerService(  525): onBackKeyPressed()
-12-21 19:55:32.035 I/AppsFilter(  525): interaction: PackageSetting{c9d3ef9 dev.minta.testlogin/10193} -> PackageSetting{8bb74a1 com.google.android.contacts/10154} BLOCKED
-12-21 19:55:32.748 D/AutofillManagerService(  525): onBackKeyPressed()
-12-21 19:55:33.832 D/AutofillManagerService(  525): onBackKeyPressed()
-12-21 19:55:34.908 D/AutofillManagerService(  525): onBackKeyPressed()
-12-21 19:55:36.051 D/AndroidRuntime( 6282): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-21 19:55:36.054 I/AndroidRuntime( 6282): Using default boot image
-12-21 19:55:36.054 I/AndroidRuntime( 6282): Leaving lock profiling enabled
-12-21 19:55:36.158 D/AndroidRuntime( 6282): Calling main entry com.android.commands.sm.Sm
-12-21 19:55:36.161 I/StorageManagerService(  525): Mounting volume VolumeInfo{public:253,81}:
-12-21 19:55:36.161 I/StorageManagerService(  525):     type=PUBLIC diskId=disk:253,80 partGuid= mountFlags=VISIBLE_FOR_WRITE 
-12-21 19:55:36.161 I/StorageManagerService(  525):     mountUserId=0 state=MOUNTED 
-12-21 19:55:36.161 I/StorageManagerService(  525):     fsType=vfat fsUuid=430C-1B20 fsLabel= 
-12-21 19:55:36.161 I/StorageManagerService(  525):     path=/storage/430C-1B20 internalPath=/mnt/media_rw/430C-1B20 
-12-21 19:55:36.161 W/vold    (  150): public:253,81 flags change requires state unmounted or unmountable
-12-21 19:55:36.161 W/vold    (  150): public:253,81 user change requires state unmounted or unmountable
-12-21 19:55:36.161 W/vold    (  150): public:253,81 mount requires state unmounted or unmountable
-12-21 19:55:36.161 E/StorageManagerService(  525): android.os.ServiceSpecificException:  (code -16)
-12-21 19:55:36.161 E/StorageManagerService(  525): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
-12-21 19:55:36.161 E/StorageManagerService(  525): 	at android.os.Parcel.createException(Parcel.java:3041)
-12-21 19:55:36.161 E/StorageManagerService(  525): 	at android.os.Parcel.readException(Parcel.java:3024)
-12-21 19:55:36.161 E/StorageManagerService(  525): 	at android.os.Parcel.readException(Parcel.java:2966)
-12-21 19:55:36.161 E/StorageManagerService(  525): 	at android.os.IVold$Stub$Proxy.mount(IVold.java:1627)
-12-21 19:55:36.161 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService.mount(StorageManagerService.java:2261)
-12-21 19:55:36.161 E/StorageManagerService(  525): 	at com.android.server.StorageManagerService.mount(StorageManagerService.java:2236)
-12-21 19:55:36.161 E/StorageManagerService(  525): 	at android.os.storage.IStorageManager$Stub.onTransact(IStorageManager.java:716)
-12-21 19:55:36.161 E/StorageManagerService(  525): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
-12-21 19:55:36.161 E/StorageManagerService(  525): 	at android.os.Binder.execTransact(Binder.java:1275)
-12-21 19:55:36.162 I/AndroidRuntime( 6282): VM exiting with result code 0.
-12-21 19:55:36.227 D/AndroidRuntime( 6296): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-21 19:55:36.231 I/AndroidRuntime( 6296): Using default boot image
-12-21 19:55:36.231 I/AndroidRuntime( 6296): Leaving lock profiling enabled
-12-21 19:55:36.308 D/AndroidRuntime( 6296): Calling main entry com.android.commands.sm.Sm
-12-21 19:55:36.310 I/AndroidRuntime( 6296): VM exiting with result code 0.
+12-21 20:07:58.487 D/AndroidRuntime( 3714): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-21 20:07:58.498 I/AndroidRuntime( 3714): Using default boot image
+12-21 20:07:58.498 I/AndroidRuntime( 3714): Leaving lock profiling enabled
+12-21 20:07:59.045 D/AndroidRuntime( 3714): Calling main entry com.android.commands.sm.Sm
+12-21 20:07:59.057 D/StorageManagerService(  520): Thinking about reset, mBootCompleted=true, mDaemonConnected=true
+12-21 20:07:59.058 I/vold    (  146): Killing all processes referencing /storage/emulated/0
+12-21 20:07:59.066 I/AndroidRuntime( 3714): VM exiting with result code 0.
+12-21 20:07:59.375 I/vold    (  146): fuse-bpf is enabled because of property ro.fuse.bpf.is_running
+12-21 20:07:59.375 I/vold    (  146): Unmounting fuse path /mnt/user/0/emulated
+12-21 20:07:59.378 I/vold    (  146): Unmounting pass_through_path /mnt/pass_through/0/emulated
+12-21 20:07:59.779 I/vold    (  146): Unmounting fuse path /mnt/user/0/0000-0000
+12-21 20:07:59.784 I/vold    (  146): Unmounting pass_through_path /mnt/pass_through/0/0000-0000
+12-21 20:07:59.848 I/StorageManagerService(  520): Resetting vold...
+12-21 20:07:59.848 D/vold    (  146): Recognized experimental block major ID 253 as virtio-blk (emulator's virtual SD card device)
+12-21 20:07:59.848 D/vold    (  146): /system/bin/sgdisk
+12-21 20:07:59.848 D/vold    (  146):     --android-dump
+12-21 20:07:59.848 D/vold    (  146):     /dev/block/vold/disk:253,80
+12-21 20:07:59.865 D/vold    (  146): DISK mbr
+12-21 20:07:59.945 W/vold    (  146): disk:253,80 has unknown partition table; trying entire device
+12-21 20:07:59.945 D/vold    (  146): /system/bin/blkid
+12-21 20:07:59.945 D/vold    (  146):     -c
+12-21 20:07:59.945 D/vold    (  146):     /dev/null
+12-21 20:07:59.945 D/vold    (  146):     -s
+12-21 20:07:59.945 D/vold    (  146):     TYPE
+12-21 20:07:59.945 D/vold    (  146):     -s
+12-21 20:07:59.945 D/vold    (  146):     UUID
+12-21 20:07:59.945 D/vold    (  146):     -s
+12-21 20:07:59.945 D/vold    (  146):     LABEL
+12-21 20:07:59.945 D/vold    (  146):     /dev/block/vold/disk:253,80
+12-21 20:07:59.963 D/vold    (  146): /dev/block/vold/disk:253,80: LABEL="SDCARD" UUID="0000-0000" TYPE="vfat" 
+12-21 20:08:00.437 D/vold    (  146): /system/bin/sgdisk
+12-21 20:08:00.437 D/vold    (  146):     --android-dump
+12-21 20:08:00.437 D/vold    (  146):     /dev/block/vold/disk:7,304
+12-21 20:08:00.455 E/vold    (  146): Process exited with code: 8
+12-21 20:08:00.455 W/vold    (  146): sgdisk failed to scan /dev/block/vold/disk:7,304
+12-21 20:08:00.456 I/StorageManagerService(  520): Reset vold
+12-21 20:08:00.457 I/vold    (  146): onUserAdded: 0
+12-21 20:08:00.457 I/vold    (  146): onUserStarted: 0
+12-21 20:08:00.462 V/StorageManagerService(  520): Found primary storage at VolumeInfo{emulated;0}:
+12-21 20:08:00.462 V/StorageManagerService(  520):     type=EMULATED diskId=null partGuid= mountFlags=0 mountUserId=0 
+12-21 20:08:00.462 V/StorageManagerService(  520):     state=UNMOUNTED 
+12-21 20:08:00.462 V/StorageManagerService(  520):     fsType=null fsUuid=null fsLabel=null 
+12-21 20:08:00.462 V/StorageManagerService(  520):     path=null internalPath=null 
+12-21 20:08:00.462 I/StorageManagerService(  520): Mounting volume VolumeInfo{public:253,80}:
+12-21 20:08:00.462 I/StorageManagerService(  520):     type=PUBLIC diskId=disk:253,80 partGuid= mountFlags=VISIBLE_FOR_WRITE 
+12-21 20:08:00.462 I/StorageManagerService(  520):     mountUserId=0 state=UNMOUNTED 
+12-21 20:08:00.462 I/StorageManagerService(  520):     fsType=null fsUuid=null fsLabel=null 
+12-21 20:08:00.462 I/StorageManagerService(  520):     path=null internalPath=null 
+12-21 20:08:00.462 D/vold    (  146): /system/bin/blkid
+12-21 20:08:00.462 D/vold    (  146):     -c
+12-21 20:08:00.462 D/vold    (  146):     /dev/null
+12-21 20:08:00.462 D/vold    (  146):     -s
+12-21 20:08:00.462 D/vold    (  146):     TYPE
+12-21 20:08:00.462 D/vold    (  146):     -s
+12-21 20:08:00.463 D/vold    (  146):     UUID
+12-21 20:08:00.463 D/vold    (  146):     -s
+12-21 20:08:00.463 D/vold    (  146):     LABEL
+12-21 20:08:00.463 D/vold    (  146):     /dev/block/vold/public:253,80
+12-21 20:08:00.489 D/vold    (  146): /dev/block/vold/public:253,80: LABEL="SDCARD" UUID="0000-0000" TYPE="vfat" 
+12-21 20:08:00.511 D/vold    ( 3889): /system/bin/fsck_msdos
+12-21 20:08:00.511 D/vold    ( 3889):     -p
+12-21 20:08:00.511 D/vold    ( 3889):     -f
+12-21 20:08:00.511 D/vold    ( 3889):     -y
+12-21 20:08:00.511 D/vold    ( 3889):     /dev/block/vold/public:253,80
+12-21 20:08:00.541 I/vold    (  146): Filesystem check completed OK
+12-21 20:08:00.546 I/vold    (  146): Mounting public fuse volume
+12-21 20:08:00.546 I/vold    (  146): Bind mounting /mnt/media_rw/0000-0000 to /mnt/pass_through/0/0000-0000
+12-21 20:08:01.612 I/vold    (  146): Configuring read_ahead of /mnt/user/0/0000-0000 fuse filesystem to 256kb
+12-21 20:08:01.612 I/vold    (  146): Writing 256 to /sys/class/bdi/0:210/read_ahead_kb
+12-21 20:08:01.612 I/vold    (  146): Configuring max_ratio of /mnt/user/0/0000-0000 fuse filesystem to 40
+12-21 20:08:01.612 I/vold    (  146): Writing 40 to /sys/class/bdi/0:210/max_ratio
+12-21 20:08:01.615 I/StorageManagerService(  520): Mounted volume VolumeInfo{public:253,80}:
+12-21 20:08:01.615 I/StorageManagerService(  520):     type=PUBLIC diskId=disk:253,80 partGuid= mountFlags=VISIBLE_FOR_WRITE 
+12-21 20:08:01.615 I/StorageManagerService(  520):     mountUserId=0 state=MOUNTED 
+12-21 20:08:01.615 I/StorageManagerService(  520):     fsType=vfat fsUuid=0000-0000 fsLabel=SDCARD 
+12-21 20:08:01.615 I/StorageManagerService(  520):     path=/storage/0000-0000 internalPath=/mnt/media_rw/0000-0000 
+12-21 20:08:01.620 E/StorageManagerService(  520): Failed to notify volume state changed to the Storage Service
+12-21 20:08:01.620 E/StorageManagerService(  520): com.android.server.storage.StorageSessionController$ExternalStorageServiceException: Failed to notify volume state changed for vol : StorageVolume: Virtual SD card
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:420)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection.notifyVolumeStateChanged(StorageUserConnection.java:131)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at com.android.server.storage.StorageSessionController.notifyVolumeStateChanged(StorageSessionController.java:158)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService.onVolumeStateChangedAsync(StorageManagerService.java:1681)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService.-$$Nest$monVolumeStateChangedAsync(StorageManagerService.java:0)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:804)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.Looper.loop(Looper.java:294)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-21 20:08:01.620 E/StorageManagerService(  520): Caused by: java.util.concurrent.ExecutionException: android.os.ParcelableException: java.lang.IllegalArgumentException
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:372)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsync(StorageUserConnection.java:379)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsyncVoid(StorageUserConnection.java:358)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:417)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	... 9 more
+12-21 20:08:01.620 E/StorageManagerService(  520): Caused by: android.os.ParcelableException: java.lang.IllegalArgumentException
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:82)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:79)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.Parcel.readParcelableInternal(Parcel.java:4870)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.Parcel.readValue(Parcel.java:4621)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.Parcel.readValue(Parcel.java:4390)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.Parcel.-$$Nest$mreadValue(Unknown Source:0)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4488)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4447)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.BaseBundle.unwrapLazyValueFromMapLocked(BaseBundle.java:415)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValueAt(BaseBundle.java:401)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValue(BaseBundle.java:381)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValue(BaseBundle.java:364)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.BaseBundle.get(BaseBundle.java:737)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.Bundle.getParcelable(Bundle.java:953)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.setResult(StorageUserConnection.java:448)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.lambda$waitForAsyncVoid$0(StorageUserConnection.java:356)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.$r8$lambda$FEark3qKXdf7J4q76s47jPohPig(StorageUserConnection.java:0)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection$$ExternalSyntheticLambda3.onResult(R8$$SyntheticClass:0)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:75)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:52)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:87)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-21 20:08:01.620 E/StorageManagerService(  520): Caused by: java.lang.IllegalArgumentException
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	at android.os.ParcelableException.readFromParcel(ParcelableException.java:56)
+12-21 20:08:01.620 E/StorageManagerService(  520): 	... 23 more
+12-21 20:08:01.665 I/StorageManagerService(  520): Mounting volume VolumeInfo{emulated;0}:
+12-21 20:08:01.665 I/StorageManagerService(  520):     type=EMULATED diskId=null partGuid= mountFlags=PRIMARY|VISIBLE_FOR_WRITE 
+12-21 20:08:01.665 I/StorageManagerService(  520):     mountUserId=0 state=UNMOUNTED 
+12-21 20:08:01.665 I/StorageManagerService(  520):     fsType=null fsUuid=null fsLabel=null 
+12-21 20:08:01.665 I/StorageManagerService(  520):     path=null internalPath=null 
+12-21 20:08:01.670 I/vold    (  146): Mounting emulated fuse volume
+12-21 20:08:01.671 I/vold    (  146): Bind mounting /data/media to /mnt/pass_through/0/emulated
+12-21 20:08:02.724 I/vold    (  146): fuse-bpf is enabled because of property ro.fuse.bpf.is_running
+12-21 20:08:02.724 I/vold    (  146): Configuring read_ahead of /mnt/user/0/emulated fuse filesystem to 256kb
+12-21 20:08:02.724 I/vold    (  146): Writing 256 to /sys/class/bdi/0:221/read_ahead_kb
+12-21 20:08:02.724 I/vold    (  146): Configuring max_ratio of /mnt/user/0/emulated fuse filesystem to 40
+12-21 20:08:02.724 I/vold    (  146): Writing 40 to /sys/class/bdi/0:221/max_ratio
+12-21 20:08:02.728 I/StorageManagerService(  520): Mounted volume VolumeInfo{emulated;0}:
+12-21 20:08:02.728 I/StorageManagerService(  520):     type=EMULATED diskId=null partGuid= mountFlags=PRIMARY|VISIBLE_FOR_WRITE 
+12-21 20:08:02.728 I/StorageManagerService(  520):     mountUserId=0 state=MOUNTED 
+12-21 20:08:02.728 I/StorageManagerService(  520):     fsType=null fsUuid=null fsLabel=null 
+12-21 20:08:02.728 I/StorageManagerService(  520):     path=/storage/emulated internalPath=/data/media 
+12-21 20:08:02.940 D/installd(  468): Found storage mount /dev/block/vold/public:253,80 at /mnt/pass_through/0/0000-0000
+12-21 20:08:03.121 D/StorageManagerService(  520): Volume public:253,80 broadcasting checking to UserHandle{0}
+12-21 20:08:03.121 D/StorageManagerService(  520): Volume public:253,80 broadcasting mounted to UserHandle{0}
+12-21 20:08:03.121 D/StorageManagerService(  520): Volume emulated;0 broadcasting checking to UserHandle{0}
+12-21 20:08:03.121 D/StorageManagerService(  520): Volume emulated;0 broadcasting mounted to UserHandle{0}
+12-21 20:08:03.124 D/installd(  468): Found storage mount /dev/block/vold/public:253,80 at /mnt/pass_through/0/0000-0000
+12-21 20:08:05.949 I/AutofillModuleInitInten( 1467): AutofillModuleInitIntentOperation onInitRuntimeState(12) [CONTEXT service_id=177 ]
+12-21 20:08:07.235 D/AndroidRuntime( 4389): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-21 20:08:07.243 I/AndroidRuntime( 4389): Using default boot image
+12-21 20:08:07.243 I/AndroidRuntime( 4389): Leaving lock profiling enabled
+12-21 20:08:07.455 D/AndroidRuntime( 4389): Calling main entry com.android.commands.sm.Sm
+12-21 20:08:07.466 I/AndroidRuntime( 4389): VM exiting with result code 0.
+12-21 20:08:07.583 D/AndroidRuntime( 4410): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-21 20:08:07.587 I/AndroidRuntime( 4410): Using default boot image
+12-21 20:08:07.587 I/AndroidRuntime( 4410): Leaving lock profiling enabled
+12-21 20:08:07.810 D/AndroidRuntime( 4410): Calling main entry com.android.commands.sm.Sm
+12-21 20:08:07.867 I/AndroidRuntime( 4410): VM exiting with result code 0.
+12-21 20:08:08.012 D/AndroidRuntime( 4524): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-21 20:08:08.018 I/AndroidRuntime( 4524): Using default boot image
+12-21 20:08:08.018 I/AndroidRuntime( 4524): Leaving lock profiling enabled
+12-21 20:08:08.196 D/AndroidRuntime( 4524): Calling main entry com.android.commands.sm.Sm
+12-21 20:08:08.233 D/StorageManagerService(  520): Volume public:253,80 broadcasting ejecting to UserHandle{0}
+12-21 20:08:08.577 I/vold    (  146): Unmounting fuse path /mnt/user/0/0000-0000
+12-21 20:08:08.579 I/vold    (  146): Unmounting pass_through_path /mnt/pass_through/0/0000-0000
+12-21 20:08:08.581 D/vold    (  146): /system/bin/sgdisk
+12-21 20:08:08.581 D/vold    (  146):     --zap-all
+12-21 20:08:08.581 D/vold    (  146):     /dev/block/vold/disk:253,80
+12-21 20:08:08.835 D/StorageManagerService(  520): Volume public:253,80 broadcasting unmounted to UserHandle{0}
+12-21 20:08:08.837 D/StorageManagerService(  520): Volume public:253,80 broadcasting bad_removal to UserHandle{0}
+12-21 20:08:09.709 D/vold    (  146): 
+12-21 20:08:09.709 D/vold    (  146): ***************************************************************
+12-21 20:08:09.709 D/vold    (  146): Found invalid GPT and valid MBR; converting MBR to GPT format
+12-21 20:08:09.709 D/vold    (  146): in memory. 
+12-21 20:08:09.709 D/vold    (  146): ***************************************************************
+12-21 20:08:09.709 D/vold    (  146): 
+12-21 20:08:09.709 D/vold    (  146): GPT data structures destroyed! You may now partition the disk using fdisk or
+12-21 20:08:09.709 D/vold    (  146): other utilities.
+12-21 20:08:09.709 D/vold    (  146): /system/bin/sgdisk
+12-21 20:08:09.709 D/vold    (  146):     --new=0:0:-0
+12-21 20:08:09.710 D/vold    (  146):     --typecode=0:0c00
+12-21 20:08:09.710 D/vold    (  146):     --gpttombr=1
+12-21 20:08:09.710 D/vold    (  146):     /dev/block/vold/disk:253,80
+12-21 20:08:10.785 D/vold    (  146): Creating new GPT entries in memory.
+12-21 20:08:10.785 D/vold    (  146): GPT data structures destroyed! You may now partition the disk using fdisk or
+12-21 20:08:10.785 D/vold    (  146): other utilities.
+12-21 20:08:10.786 D/vold    (  146): Recognized experimental block major ID 253 as virtio-blk (emulator's virtual SD card device)
+12-21 20:08:10.786 D/vold    (  146): /system/bin/sgdisk
+12-21 20:08:10.786 D/vold    (  146):     --android-dump
+12-21 20:08:10.786 D/vold    (  146):     /dev/block/vold/disk:253,80
+12-21 20:08:10.809 D/vold    (  146): DISK mbr
+12-21 20:08:10.810 D/vold    (  146): PART 1 c
+12-21 20:08:10.810 D/vold    (  146): Device just partitioned; silently formatting
+12-21 20:08:10.810 I/vold    (  146): About to discard 535805440 on /dev/block/vold/public:253,81
+12-21 20:08:10.810 E/vold    (  146): Discard failure on /dev/block/vold/public:253,81: Operation not supported on transport endpoint
+12-21 20:08:10.810 W/vold    (  146): public:253,81 failed to wipe
+12-21 20:08:10.810 D/vold    (  146): /system/bin/newfs_msdos
+12-21 20:08:10.810 D/vold    (  146):     -O
+12-21 20:08:10.810 D/vold    (  146):     android
+12-21 20:08:10.810 D/vold    (  146):     -A
+12-21 20:08:10.810 D/vold    (  146):     /dev/block/vold/public:253,81
+12-21 20:08:10.832 D/vold    (  146): /dev/block/vold/public:253,81: 1045920 sectors in 32685 FAT16 clusters (16384 bytes/cluster)
+12-21 20:08:10.832 D/vold    (  146): BytesPerSec=512 SecPerClust=32 ResSectors=32 FATs=2 RootDirEnts=512 Media=0xf0 FATsecs=128 SecPerTrack=63 Heads=64 HiddenSecs=0 HugeSectors=1046495
+12-21 20:08:10.833 I/vold    (  146): Filesystem formatted OK
+12-21 20:08:10.833 D/vold    (  146): Recognized experimental block major ID 253 as virtio-blk (emulator's virtual SD card device)
+12-21 20:08:10.833 D/vold    (  146): /system/bin/sgdisk
+12-21 20:08:10.833 D/vold    (  146):     --android-dump
+12-21 20:08:10.833 D/vold    (  146):     /dev/block/vold/disk:253,80
+12-21 20:08:10.834 I/StorageManagerService(  520): Mounting volume VolumeInfo{public:253,81}:
+12-21 20:08:10.834 I/StorageManagerService(  520):     type=PUBLIC diskId=disk:253,80 partGuid= mountFlags=VISIBLE_FOR_WRITE 
+12-21 20:08:10.834 I/StorageManagerService(  520):     mountUserId=0 state=REMOVED 
+12-21 20:08:10.834 I/StorageManagerService(  520):     fsType=null fsUuid=null fsLabel=null 
+12-21 20:08:10.834 I/StorageManagerService(  520):     path=null internalPath=null 
+12-21 20:08:10.854 I/AndroidRuntime( 4524): VM exiting with result code 0.
+12-21 20:08:10.863 D/vold    (  146): DISK mbr
+12-21 20:08:10.863 D/vold    (  146): PART 1 c
+12-21 20:08:10.865 D/vold    (  146): /system/bin/blkid
+12-21 20:08:10.865 D/vold    (  146):     -c
+12-21 20:08:10.865 D/vold    (  146):     /dev/null
+12-21 20:08:10.865 D/vold    (  146):     -s
+12-21 20:08:10.865 D/vold    (  146):     TYPE
+12-21 20:08:10.865 D/vold    (  146):     -s
+12-21 20:08:10.865 D/vold    (  146):     UUID
+12-21 20:08:10.865 D/vold    (  146):     -s
+12-21 20:08:10.865 D/vold    (  146):     LABEL
+12-21 20:08:10.865 D/vold    (  146):     /dev/block/vold/public:253,81
+12-21 20:08:10.893 D/vold    (  146): /dev/block/vold/public:253,81: UUID="57DC-1BF2" TYPE="vfat" 
+12-21 20:08:10.911 D/vold    ( 4722): /system/bin/fsck_msdos
+12-21 20:08:10.911 D/vold    ( 4722):     -p
+12-21 20:08:10.911 D/vold    ( 4722):     -f
+12-21 20:08:10.911 D/vold    ( 4722):     -y
+12-21 20:08:10.911 D/vold    ( 4722):     /dev/block/vold/public:253,81
+12-21 20:08:10.946 I/vold    (  146): Filesystem check completed OK
+12-21 20:08:10.948 I/vold    (  146): Mounting public fuse volume
+12-21 20:08:10.949 I/vold    (  146): Bind mounting /mnt/media_rw/57DC-1BF2 to /mnt/pass_through/0/57DC-1BF2
+12-21 20:08:11.096 D/AndroidRuntime( 4721): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-21 20:08:11.106 I/AndroidRuntime( 4721): Using default boot image
+12-21 20:08:11.106 I/AndroidRuntime( 4721): Leaving lock profiling enabled
+12-21 20:08:11.458 D/AndroidRuntime( 4721): Calling main entry com.android.commands.sm.Sm
+12-21 20:08:11.952 I/vold    (  146): Configuring read_ahead of /mnt/user/0/57DC-1BF2 fuse filesystem to 256kb
+12-21 20:08:11.952 I/vold    (  146): Writing 256 to /sys/class/bdi/0:210/read_ahead_kb
+12-21 20:08:11.952 I/vold    (  146): Configuring max_ratio of /mnt/user/0/57DC-1BF2 fuse filesystem to 40
+12-21 20:08:11.952 I/vold    (  146): Writing 40 to /sys/class/bdi/0:210/max_ratio
+12-21 20:08:11.953 D/vold    (  146): /system/bin/sgdisk
+12-21 20:08:11.953 D/vold    (  146):     --zap-all
+12-21 20:08:11.953 D/vold    (  146):     /dev/block/vold/disk:7,304
+12-21 20:08:11.953 I/StorageManagerService(  520): Mounted volume VolumeInfo{public:253,81}:
+12-21 20:08:11.953 I/StorageManagerService(  520):     type=PUBLIC diskId=disk:253,80 partGuid= mountFlags=VISIBLE_FOR_WRITE 
+12-21 20:08:11.953 I/StorageManagerService(  520):     mountUserId=0 state=REMOVED 
+12-21 20:08:11.953 I/StorageManagerService(  520):     fsType=null fsUuid=null fsLabel=null 
+12-21 20:08:11.953 I/StorageManagerService(  520):     path=/storage/57DC-1BF2 internalPath=/mnt/media_rw/57DC-1BF2 
+12-21 20:08:11.963 E/StorageManagerService(  520): Failed to notify volume state changed to the Storage Service
+12-21 20:08:11.963 E/StorageManagerService(  520): com.android.server.storage.StorageSessionController$ExternalStorageServiceException: Failed to notify volume state changed for vol : StorageVolume: Virtual SD card
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:420)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection.notifyVolumeStateChanged(StorageUserConnection.java:131)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at com.android.server.storage.StorageSessionController.notifyVolumeStateChanged(StorageSessionController.java:158)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService.onVolumeStateChangedAsync(StorageManagerService.java:1681)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService.-$$Nest$monVolumeStateChangedAsync(StorageManagerService.java:0)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:804)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.Looper.loop(Looper.java:294)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-21 20:08:11.963 E/StorageManagerService(  520): Caused by: java.util.concurrent.ExecutionException: android.os.ParcelableException: java.lang.IllegalArgumentException
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:372)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsync(StorageUserConnection.java:379)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsyncVoid(StorageUserConnection.java:358)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:417)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	... 9 more
+12-21 20:08:11.963 E/StorageManagerService(  520): Caused by: android.os.ParcelableException: java.lang.IllegalArgumentException
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:82)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:79)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.Parcel.readParcelableInternal(Parcel.java:4870)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.Parcel.readValue(Parcel.java:4621)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.Parcel.readValue(Parcel.java:4390)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.Parcel.-$$Nest$mreadValue(Unknown Source:0)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4488)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4447)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.BaseBundle.unwrapLazyValueFromMapLocked(BaseBundle.java:415)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValueAt(BaseBundle.java:401)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValue(BaseBundle.java:381)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValue(BaseBundle.java:364)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.BaseBundle.get(BaseBundle.java:737)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.Bundle.getParcelable(Bundle.java:953)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.setResult(StorageUserConnection.java:448)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.lambda$waitForAsyncVoid$0(StorageUserConnection.java:356)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.$r8$lambda$FEark3qKXdf7J4q76s47jPohPig(StorageUserConnection.java:0)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection$$ExternalSyntheticLambda3.onResult(R8$$SyntheticClass:0)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:75)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:52)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:87)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-21 20:08:11.963 E/StorageManagerService(  520): Caused by: java.lang.IllegalArgumentException
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	at android.os.ParcelableException.readFromParcel(ParcelableException.java:56)
+12-21 20:08:11.963 E/StorageManagerService(  520): 	... 23 more
+12-21 20:08:11.999 E/StorageManagerService(  520): Failed to notify volume state changed to the Storage Service
+12-21 20:08:11.999 E/StorageManagerService(  520): com.android.server.storage.StorageSessionController$ExternalStorageServiceException: Failed to notify volume state changed for vol : StorageVolume: Virtual SD card
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:420)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection.notifyVolumeStateChanged(StorageUserConnection.java:131)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at com.android.server.storage.StorageSessionController.notifyVolumeStateChanged(StorageSessionController.java:158)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService.onVolumeStateChangedAsync(StorageManagerService.java:1681)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService.-$$Nest$monVolumeStateChangedAsync(StorageManagerService.java:0)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:804)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.Looper.loop(Looper.java:294)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-21 20:08:11.999 E/StorageManagerService(  520): Caused by: java.util.concurrent.ExecutionException: android.os.ParcelableException: java.lang.IllegalArgumentException
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:372)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsync(StorageUserConnection.java:379)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsyncVoid(StorageUserConnection.java:358)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:417)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	... 9 more
+12-21 20:08:11.999 E/StorageManagerService(  520): Caused by: android.os.ParcelableException: java.lang.IllegalArgumentException
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:82)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:79)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.Parcel.readParcelableInternal(Parcel.java:4870)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.Parcel.readValue(Parcel.java:4621)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.Parcel.readValue(Parcel.java:4390)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.Parcel.-$$Nest$mreadValue(Unknown Source:0)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4488)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4447)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.BaseBundle.unwrapLazyValueFromMapLocked(BaseBundle.java:415)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValueAt(BaseBundle.java:401)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValue(BaseBundle.java:381)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValue(BaseBundle.java:364)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.BaseBundle.get(BaseBundle.java:737)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.Bundle.getParcelable(Bundle.java:953)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.setResult(StorageUserConnection.java:448)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.lambda$waitForAsyncVoid$0(StorageUserConnection.java:356)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.$r8$lambda$FEark3qKXdf7J4q76s47jPohPig(StorageUserConnection.java:0)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection$$ExternalSyntheticLambda3.onResult(R8$$SyntheticClass:0)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:75)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:52)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:87)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-21 20:08:11.999 E/StorageManagerService(  520): Caused by: java.lang.IllegalArgumentException
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	at android.os.ParcelableException.readFromParcel(ParcelableException.java:56)
+12-21 20:08:11.999 E/StorageManagerService(  520): 	... 23 more
+12-21 20:08:11.999 I/StorageManagerService(  520): Mounting volume VolumeInfo{public:253,81}:
+12-21 20:08:11.999 I/StorageManagerService(  520):     type=PUBLIC diskId=disk:253,80 partGuid= mountFlags=VISIBLE_FOR_WRITE 
+12-21 20:08:11.999 I/StorageManagerService(  520):     mountUserId=0 state=MOUNTED 
+12-21 20:08:11.999 I/StorageManagerService(  520):     fsType=vfat fsUuid=57DC-1BF2 fsLabel= 
+12-21 20:08:11.999 I/StorageManagerService(  520):     path=/storage/57DC-1BF2 internalPath=/mnt/media_rw/57DC-1BF2 
+12-21 20:08:13.004 D/vold    (  146): Creating new GPT entries in memory.
+12-21 20:08:13.004 D/vold    (  146): GPT data structures destroyed! You may now partition the disk using fdisk or
+12-21 20:08:13.004 D/vold    (  146): other utilities.
+12-21 20:08:13.017 D/vold    (  146): /system/bin/sgdisk
+12-21 20:08:13.017 D/vold    (  146):     --new=0:0:-0
+12-21 20:08:13.017 D/vold    (  146):     --typecode=0:0c00
+12-21 20:08:13.017 D/vold    (  146):     --gpttombr=1
+12-21 20:08:13.017 D/vold    (  146):     /dev/block/vold/disk:7,304
+12-21 20:08:14.042 D/vold    (  146): Creating new GPT entries in memory.
+12-21 20:08:14.042 D/vold    (  146): GPT data structures destroyed! You may now partition the disk using fdisk or
+12-21 20:08:14.042 D/vold    (  146): other utilities.
+12-21 20:08:14.043 W/vold    (  146): public:253,81 flags change requires state unmounted or unmountable
+12-21 20:08:14.043 W/vold    (  146): public:253,81 user change requires state unmounted or unmountable
+12-21 20:08:14.043 W/vold    (  146): public:253,81 mount requires state unmounted or unmountable
+12-21 20:08:14.048 E/StorageManagerService(  520): android.os.ServiceSpecificException:  (code -16)
+12-21 20:08:14.048 E/StorageManagerService(  520): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-21 20:08:14.048 E/StorageManagerService(  520): 	at android.os.Parcel.createException(Parcel.java:3041)
+12-21 20:08:14.048 E/StorageManagerService(  520): 	at android.os.Parcel.readException(Parcel.java:3024)
+12-21 20:08:14.048 E/StorageManagerService(  520): 	at android.os.Parcel.readException(Parcel.java:2966)
+12-21 20:08:14.048 E/StorageManagerService(  520): 	at android.os.IVold$Stub$Proxy.mount(IVold.java:1627)
+12-21 20:08:14.048 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService.mount(StorageManagerService.java:2261)
+12-21 20:08:14.048 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService.-$$Nest$mmount(StorageManagerService.java:0)
+12-21 20:08:14.048 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:746)
+12-21 20:08:14.048 E/StorageManagerService(  520): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-21 20:08:14.048 E/StorageManagerService(  520): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-21 20:08:14.048 E/StorageManagerService(  520): 	at android.os.Looper.loop(Looper.java:294)
+12-21 20:08:14.048 E/StorageManagerService(  520): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-21 20:08:14.053 E/StorageManagerService(  520): Failed to notify volume state changed to the Storage Service
+12-21 20:08:14.053 E/StorageManagerService(  520): com.android.server.storage.StorageSessionController$ExternalStorageServiceException: Failed to notify volume state changed for vol : StorageVolume: Virtual SD card
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:420)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection.notifyVolumeStateChanged(StorageUserConnection.java:131)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at com.android.server.storage.StorageSessionController.notifyVolumeStateChanged(StorageSessionController.java:158)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService.onVolumeStateChangedAsync(StorageManagerService.java:1681)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService.-$$Nest$monVolumeStateChangedAsync(StorageManagerService.java:0)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:804)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.Looper.loop(Looper.java:294)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-21 20:08:14.053 E/StorageManagerService(  520): Caused by: java.util.concurrent.ExecutionException: android.os.ParcelableException: java.lang.IllegalArgumentException
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:372)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsync(StorageUserConnection.java:379)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsyncVoid(StorageUserConnection.java:358)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:417)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	... 9 more
+12-21 20:08:14.053 E/StorageManagerService(  520): Caused by: android.os.ParcelableException: java.lang.IllegalArgumentException
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:82)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:79)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.Parcel.readParcelableInternal(Parcel.java:4870)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.Parcel.readValue(Parcel.java:4621)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.Parcel.readValue(Parcel.java:4390)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.Parcel.-$$Nest$mreadValue(Unknown Source:0)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4488)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4447)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.BaseBundle.unwrapLazyValueFromMapLocked(BaseBundle.java:415)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValueAt(BaseBundle.java:401)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValue(BaseBundle.java:381)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValue(BaseBundle.java:364)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.BaseBundle.get(BaseBundle.java:737)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.Bundle.getParcelable(Bundle.java:953)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.setResult(StorageUserConnection.java:448)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.lambda$waitForAsyncVoid$0(StorageUserConnection.java:356)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.$r8$lambda$FEark3qKXdf7J4q76s47jPohPig(StorageUserConnection.java:0)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection$$ExternalSyntheticLambda3.onResult(R8$$SyntheticClass:0)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:75)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:52)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:87)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-21 20:08:14.053 E/StorageManagerService(  520): Caused by: java.lang.IllegalArgumentException
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	at android.os.ParcelableException.readFromParcel(ParcelableException.java:56)
+12-21 20:08:14.053 E/StorageManagerService(  520): 	... 23 more
+12-21 20:08:14.053 D/vold    (  146): /system/bin/sgdisk
+12-21 20:08:14.053 D/vold    (  146):     --android-dump
+12-21 20:08:14.053 D/vold    (  146):     /dev/block/vold/disk:7,304
+12-21 20:08:14.077 D/vold    (  146): DISK mbr
+12-21 20:08:14.077 D/vold    (  146): PART 1 c
+12-21 20:08:14.077 D/vold    (  146): Device just partitioned; silently formatting
+12-21 20:08:14.077 I/vold    (  146): About to discard 535805440 on /dev/block/vold/public:7,305
+12-21 20:08:14.077 I/vold    (  146): Discard success on /dev/block/vold/public:7,305
+12-21 20:08:14.077 D/vold    (  146): /system/bin/newfs_msdos
+12-21 20:08:14.077 D/vold    (  146):     -O
+12-21 20:08:14.077 D/vold    (  146):     android
+12-21 20:08:14.078 D/vold    (  146):     -A
+12-21 20:08:14.078 D/vold    (  146):     /dev/block/vold/public:7,305
+12-21 20:08:14.095 D/vold    (  146): /dev/block/vold/public:7,305: 1045920 sectors in 32685 FAT16 clusters (16384 bytes/cluster)
+12-21 20:08:14.095 D/vold    (  146): BytesPerSec=512 SecPerClust=32 ResSectors=32 FATs=2 RootDirEnts=512 Media=0xf0 FATsecs=128 SecPerTrack=63 Heads=64 HiddenSecs=0 HugeSectors=1046495
+12-21 20:08:14.111 D/StorageManagerService(  520): Volume public:253,81 broadcasting removed to UserHandle{0}
+12-21 20:08:14.111 D/StorageManagerService(  520): Volume public:253,81 broadcasting checking to UserHandle{0}
+12-21 20:08:14.111 D/StorageManagerService(  520): Volume public:253,81 broadcasting mounted to UserHandle{0}
+12-21 20:08:14.112 D/installd(  468): Found storage mount /dev/block/vold/public:253,81 at /mnt/pass_through/0/57DC-1BF2
+12-21 20:08:14.113 I/vold    (  146): Filesystem formatted OK
+12-21 20:08:14.113 I/StorageManagerService(  520): Mounting volume VolumeInfo{public:7,305}:
+12-21 20:08:14.113 I/StorageManagerService(  520):     type=PUBLIC diskId=disk:7,304 partGuid= mountFlags=VISIBLE_FOR_WRITE 
+12-21 20:08:14.113 I/StorageManagerService(  520):     mountUserId=0 state=UNMOUNTED 
+12-21 20:08:14.113 I/StorageManagerService(  520):     fsType=null fsUuid=null fsLabel=null 
+12-21 20:08:14.113 I/StorageManagerService(  520):     path=null internalPath=null 
+12-21 20:08:14.113 D/vold    (  146): /system/bin/blkid
+12-21 20:08:14.113 D/vold    (  146):     -c
+12-21 20:08:14.113 D/vold    (  146):     /dev/null
+12-21 20:08:14.113 D/vold    (  146):     -s
+12-21 20:08:14.113 D/vold    (  146):     TYPE
+12-21 20:08:14.113 D/vold    (  146):     -s
+12-21 20:08:14.113 D/vold    (  146):     UUID
+12-21 20:08:14.113 D/vold    (  146):     -s
+12-21 20:08:14.113 D/vold    (  146):     LABEL
+12-21 20:08:14.113 D/vold    (  146):     /dev/block/vold/public:7,305
+12-21 20:08:14.126 I/AndroidRuntime( 4721): VM exiting with result code 0.
+12-21 20:08:14.127 D/vold    (  146): /dev/block/vold/public:7,305: UUID="3A4F-1BF2" TYPE="vfat" 
+12-21 20:08:14.138 D/vold    ( 4866): /system/bin/fsck_msdos
+12-21 20:08:14.138 D/vold    ( 4866):     -p
+12-21 20:08:14.138 D/vold    ( 4866):     -f
+12-21 20:08:14.138 D/vold    ( 4866):     -y
+12-21 20:08:14.138 D/vold    ( 4866):     /dev/block/vold/public:7,305
+12-21 20:08:14.159 I/vold    (  146): Filesystem check completed OK
+12-21 20:08:14.161 I/vold    (  146): Mounting public fuse volume
+12-21 20:08:14.161 I/vold    (  146): Bind mounting /mnt/media_rw/3A4F-1BF2 to /mnt/pass_through/0/3A4F-1BF2
+12-21 20:08:15.182 I/vold    (  146): Configuring read_ahead of /mnt/user/0/3A4F-1BF2 fuse filesystem to 256kb
+12-21 20:08:15.182 I/vold    (  146): Writing 256 to /sys/class/bdi/0:262/read_ahead_kb
+12-21 20:08:15.182 I/vold    (  146): Configuring max_ratio of /mnt/user/0/3A4F-1BF2 fuse filesystem to 40
+12-21 20:08:15.182 I/vold    (  146): Writing 40 to /sys/class/bdi/0:262/max_ratio
+12-21 20:08:15.185 I/StorageManagerService(  520): Mounted volume VolumeInfo{public:7,305}:
+12-21 20:08:15.185 I/StorageManagerService(  520):     type=PUBLIC diskId=disk:7,304 partGuid= mountFlags=VISIBLE_FOR_WRITE 
+12-21 20:08:15.185 I/StorageManagerService(  520):     mountUserId=0 state=MOUNTED 
+12-21 20:08:15.185 I/StorageManagerService(  520):     fsType=vfat fsUuid=3A4F-1BF2 fsLabel= 
+12-21 20:08:15.185 I/StorageManagerService(  520):     path=/storage/3A4F-1BF2 internalPath=/mnt/media_rw/3A4F-1BF2 
+12-21 20:08:15.187 E/StorageManagerService(  520): Failed to notify volume state changed to the Storage Service
+12-21 20:08:15.187 E/StorageManagerService(  520): com.android.server.storage.StorageSessionController$ExternalStorageServiceException: Failed to notify volume state changed for vol : StorageVolume: Virtual SD card
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:420)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection.notifyVolumeStateChanged(StorageUserConnection.java:131)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at com.android.server.storage.StorageSessionController.notifyVolumeStateChanged(StorageSessionController.java:158)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService.onVolumeStateChangedAsync(StorageManagerService.java:1681)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService.-$$Nest$monVolumeStateChangedAsync(StorageManagerService.java:0)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:804)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.Looper.loop(Looper.java:294)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-21 20:08:15.187 E/StorageManagerService(  520): Caused by: java.util.concurrent.ExecutionException: android.os.ParcelableException: java.lang.IllegalArgumentException
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:372)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsync(StorageUserConnection.java:379)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsyncVoid(StorageUserConnection.java:358)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:417)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	... 9 more
+12-21 20:08:15.187 E/StorageManagerService(  520): Caused by: android.os.ParcelableException: java.lang.IllegalArgumentException
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:82)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:79)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.Parcel.readParcelableInternal(Parcel.java:4870)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.Parcel.readValue(Parcel.java:4621)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.Parcel.readValue(Parcel.java:4390)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.Parcel.-$$Nest$mreadValue(Unknown Source:0)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4488)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4447)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.BaseBundle.unwrapLazyValueFromMapLocked(BaseBundle.java:415)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValueAt(BaseBundle.java:401)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValue(BaseBundle.java:381)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.BaseBundle.getValue(BaseBundle.java:364)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.BaseBundle.get(BaseBundle.java:737)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.Bundle.getParcelable(Bundle.java:953)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.setResult(StorageUserConnection.java:448)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.lambda$waitForAsyncVoid$0(StorageUserConnection.java:356)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.$r8$lambda$FEark3qKXdf7J4q76s47jPohPig(StorageUserConnection.java:0)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at com.android.server.storage.StorageUserConnection$ActiveConnection$$ExternalSyntheticLambda3.onResult(R8$$SyntheticClass:0)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:75)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:52)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:87)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-21 20:08:15.187 E/StorageManagerService(  520): Caused by: java.lang.IllegalArgumentException
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	at android.os.ParcelableException.readFromParcel(ParcelableException.java:56)
+12-21 20:08:15.187 E/StorageManagerService(  520): 	... 23 more
+12-21 20:08:15.264 D/installd(  468): Found storage mount /dev/block/vold/public:253,81 at /mnt/pass_through/0/57DC-1BF2
+12-21 20:08:15.264 D/installd(  468): Found storage mount /dev/block/vold/public:7,305 at /mnt/pass_through/0/3A4F-1BF2
+12-21 20:08:15.265 D/StorageManagerService(  520): Volume public:7,305 broadcasting checking to UserHandle{0}
+12-21 20:08:15.265 D/StorageManagerService(  520): Volume public:7,305 broadcasting mounted to UserHandle{0}
+12-21 20:08:15.338 I/AutofillModuleInitInten( 1467): AutofillModuleInitIntentOperation onInitRuntimeState(2) [CONTEXT service_id=177 ]
+12-21 20:08:21.468 E/StorageManager( 1661): Failed to set extended attributes for /storage/emulated/0/Android to set project id.: Operation not permitted
+12-21 20:08:21.471 W/MediaProvider( 1661): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2551)
+12-21 20:08:21.474 E/StorageManager( 1661): Failed to set extended attributes for /storage/emulated/0/Android/media to set project id.: Operation not permitted
+12-21 20:08:21.477 W/MediaProvider( 1661): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2551)
+12-21 20:08:22.237 D/AndroidRuntime( 5021): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-21 20:08:22.241 I/AndroidRuntime( 5021): Using default boot image
+12-21 20:08:22.241 I/AndroidRuntime( 5021): Leaving lock profiling enabled
+12-21 20:08:22.345 D/AndroidRuntime( 5021): Calling main entry com.android.commands.sm.Sm
+12-21 20:08:22.348 I/AndroidRuntime( 5021): VM exiting with result code 0.
+12-21 20:08:22.451 D/AndroidRuntime( 5035): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-21 20:08:22.455 I/AndroidRuntime( 5035): Using default boot image
+12-21 20:08:22.455 I/AndroidRuntime( 5035): Leaving lock profiling enabled
+12-21 20:08:22.543 D/AndroidRuntime( 5035): Calling main entry com.android.commands.sm.Sm
+12-21 20:08:22.561 I/AndroidRuntime( 5035): VM exiting with result code 0.
+12-21 20:08:22.879 D/AndroidRuntime( 5076): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-21 20:08:22.882 I/AndroidRuntime( 5076): Using default boot image
+12-21 20:08:22.883 I/AndroidRuntime( 5076): Leaving lock profiling enabled
+12-21 20:08:22.979 D/AndroidRuntime( 5076): Calling main entry com.android.commands.svc.Svc
+12-21 20:08:22.983 D/AndroidRuntime( 5076): Shutting down VM
+12-21 20:08:29.153 W/Ignoring volume not found exception( 1661): 	at android.os.storage.StorageManager.getStorageVolume(StorageManager.java:1232)
+12-21 20:08:29.216 W/Ignoring volume not found exception( 1661): 	at android.os.storage.StorageManager.getStorageVolume(StorageManager.java:1232)
+12-21 20:08:29.288 W/Ignoring volume not found exception( 1661): 	at android.os.storage.StorageManager.getStorageVolume(StorageManager.java:1232)
+12-21 20:08:29.452 W/Ignoring volume not found exception( 1661): 	at android.os.storage.StorageManager.getStorageVolume(StorageManager.java:1232)
+12-21 20:08:31.165 I/AutofillModuleInitInten( 5371): AutofillModuleInitIntentOperation onInitRuntimeState(2) [CONTEXT service_id=177 ]
+12-21 20:09:09.212 W/ziparchive( 5916): Unable to open '/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw==/base.dm': No such file or directory
+12-21 20:09:09.212 W/ziparchive( 5916): Unable to open '/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw==/base.dm': No such file or directory
+12-21 20:09:09.218 I/artd    ( 5916): Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10:11:12 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw==/base.apk --oat-fd=8 --oat-location=/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:0.11.0-ci,app-version-code:12,art-version:340818082
+12-21 20:09:09.218 I/artd    ( 5916): Opened FDs: 7:/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw==/base.apk 8:/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw==/oat/x86_64/base.odex.HlVeng.tmp 9:/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw==/oat/x86_64/base.vdex.TyusX3.tmp 10:/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw==/oat/x86_64/base.odex.swap.qlTUl3.tmp 11:/system_ext/framework/androidx.window.sidecar.jar 12:/system_ext/framework/androidx.window.extensions.jar 
+12-21 20:09:09.237 W/dex2oat64( 5919): /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw==/base.apk --oat-fd=8 --oat-location=/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:0.11.0-ci,app-version-code:12,art-version:340818082
+12-21 20:09:09.237 I/dex2oat64( 5919): /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw== --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-version-name:0.11.0-ci,app-version-code:12,art-version:340818082
+12-21 20:09:09.348 I/ArtService(  520): Dexopt result: [packageName = dev.minta.minta] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw==/base.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=133, dex2oatCpuTimeMillis=160, sizeBytes=1885784, sizeBeforeBytes=0}
+12-21 20:09:09.349 V/BackupManagerService(  520): [UserID:0] restoreAtInstall pkg=dev.minta.minta token=1 restoreSet=0
+12-21 20:09:09.372 D/CarrierSvcBindHelper( 1046): onPackageAdded: dev.minta.minta
+12-21 20:09:09.376 D/ImsResolver( 1046): maybeAddedImsService, packageName: dev.minta.minta
+12-21 20:09:09.381 I/SdkSandboxManager(  520): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='dev.minta.minta, mAppProcessToken='null'}
+12-21 20:09:09.407 I/SafetyLabelChangedBroadcastReceiver(  840): received broadcast packageName: dev.minta.minta, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-21 20:09:09.413 D/CarrierSvcBindHelper( 1046): onPackageModified: dev.minta.minta
+12-21 20:09:09.459 I/AiAiEcho( 1629): AppFetcherImplV2 updateApps package:[dev.minta.minta], userId:[0], reason:[package is added.].
+12-21 20:09:09.461 D/ImsResolver( 1046): maybeAddedImsService, packageName: dev.minta.minta
+12-21 20:09:09.492 V/BackupManagerService(  520): [UserID:0] restoreAtInstall pkg=dev.minta.testlogin token=2 restoreSet=0
+12-21 20:09:09.528 I/SdkSandboxManager(  520): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10193, mPackageName='dev.minta.testlogin, mAppProcessToken='null'}
+12-21 20:09:09.534 D/CarrierSvcBindHelper( 1046): onPackageAdded: dev.minta.testlogin
+12-21 20:09:09.608 I/AiAiEcho( 1629): AppFetcherImpl onPackageChanged dev.minta.minta.
+12-21 20:09:09.616 I/SafetyLabelChangedBroadcastReceiver(  840): received broadcast packageName: dev.minta.testlogin, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-21 20:09:09.626 D/ImsResolver( 1046): maybeAddedImsService, packageName: dev.minta.testlogin
+12-21 20:09:09.627 I/AiAiEcho( 1629): AppIndexer Package:[dev.minta.minta] UserProfile:[0] Enabled:[true].
+12-21 20:09:09.635 I/AiAiEcho( 1629): AppFetcherImplV2 updateApps package:[dev.minta.minta], userId:[0], reason:[package is updated.].
+12-21 20:09:09.676 D/CarrierSvcBindHelper( 1046): onPackageModified: dev.minta.testlogin
+12-21 20:09:09.681 I/AiAiEcho( 1629): AppFetcherImplV2 updateApps package:[dev.minta.testlogin], userId:[0], reason:[package is added.].
+12-21 20:09:09.737 D/ImsResolver( 1046): maybeAddedImsService, packageName: dev.minta.testlogin
+12-21 20:09:09.788 I/AiAiEcho( 1629): AppFetcherImpl onPackageChanged dev.minta.testlogin.
+12-21 20:09:09.791 I/AiAiEcho( 1629): AppIndexer Package:[dev.minta.testlogin] UserProfile:[0] Enabled:[true].
+12-21 20:09:09.792 I/AiAiEcho( 1629): AppFetcherImplV2 updateApps package:[dev.minta.testlogin], userId:[0], reason:[package is updated.].
+12-21 20:09:10.163 I/FontLog ( 5266): Package dev.minta.testlogin has no metadata [CONTEXT service_id=132 ]
+12-21 20:09:10.218 I/BlockstoreStorage( 5371): Clearing Blockstore Data for package dev.minta.minta [CONTEXT service_id=258 ]
+12-21 20:09:10.274 I/BlockstoreStorage( 5371): Clearing Blockstore Data for package dev.minta.testlogin [CONTEXT service_id=258 ]
+12-21 20:09:10.417 W/AiAiAutofill( 1629): Failed to set whitelist for augmented autofill service.
+12-21 20:09:10.417 W/AiAiAutofill( 1629): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at android.view.autofill.AutofillManager.setAugmentedAutofillWhitelist(AutofillManager.java:2676)
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at cjj.c(PG:7)
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at cju.g(PG:8)
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at cju.i(Unknown Source:3)
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at cju.h(PG:2)
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at cjv.a(PG:3)
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at dgq.run(PG:41)
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at dgq.run(PG:69)
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at dgq.run(PG:67)
+12-21 20:09:10.417 W/AiAiAutofill( 1629): 	at java.lang.Thread.run(Thread.java:1012)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): Failed to set whitelist for augmented autofill service.
+12-21 20:09:10.432 W/AiAiAutofill( 1629): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at android.view.autofill.AutofillManager.setAugmentedAutofillWhitelist(AutofillManager.java:2676)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at cjj.c(PG:7)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at cju.g(PG:8)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at cju.i(Unknown Source:3)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at cju.h(PG:2)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at cjv.a(PG:3)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at dgq.run(PG:41)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at dgq.run(PG:69)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at dgq.run(PG:67)
+12-21 20:09:10.432 W/AiAiAutofill( 1629): 	at java.lang.Thread.run(Thread.java:1012)
+12-21 20:09:10.434 D/AndroidRuntime( 5995): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-21 20:09:10.437 I/AndroidRuntime( 5995): Using default boot image
+12-21 20:09:10.441 I/AndroidRuntime( 5995): Leaving lock profiling enabled
+12-21 20:09:10.642 D/AndroidRuntime( 5995): Calling main entry com.github.uiautomator2.Console
+12-21 20:09:10.651 I/AppsFilter(  520): interaction: PackageSetting{a3211f1 dev.minta.testlogin/10193} -> PackageSetting{a2f41d6 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-21 20:09:11.627 D/AndroidRuntime( 6021): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-21 20:09:11.633 I/AndroidRuntime( 6021): Using default boot image
+12-21 20:09:11.633 I/AndroidRuntime( 6021): Leaving lock profiling enabled
+12-21 20:09:11.768 D/AndroidRuntime( 6021): Calling main entry com.android.commands.sm.Sm
+12-21 20:09:11.774 I/AndroidRuntime( 6021): VM exiting with result code 0.
+12-21 20:09:11.874 D/AndroidRuntime( 6037): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-21 20:09:11.878 I/AndroidRuntime( 6037): Using default boot image
+12-21 20:09:11.878 I/AndroidRuntime( 6037): Leaving lock profiling enabled
+12-21 20:09:11.984 D/AndroidRuntime( 6037): Calling main entry com.android.commands.sm.Sm
+12-21 20:09:12.004 D/StorageManagerService(  520): Volume public:7,305 broadcasting ejecting to UserHandle{0}
+12-21 20:09:12.348 I/vold    (  146): Unmounting fuse path /mnt/user/0/3A4F-1BF2
+12-21 20:09:12.350 I/vold    (  146): Unmounting pass_through_path /mnt/pass_through/0/3A4F-1BF2
+12-21 20:09:12.355 I/AndroidRuntime( 6037): VM exiting with result code 0.
+12-21 20:09:12.359 D/StorageManagerService(  520): Volume public:7,305 broadcasting unmounted to UserHandle{0}
+12-21 20:09:12.481 D/AndroidRuntime( 6052): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-21 20:09:12.485 I/AndroidRuntime( 6052): Using default boot image
+12-21 20:09:12.485 I/AndroidRuntime( 6052): Leaving lock profiling enabled
+12-21 20:09:12.620 D/AndroidRuntime( 6052): Calling main entry com.android.commands.sm.Sm
+12-21 20:09:12.625 I/AndroidRuntime( 6052): VM exiting with result code 0.
+12-21 20:09:12.670 I/ActivityManager(  520): Force stopping dev.minta.minta appid=10192 user=0: from pid 6068
+12-21 20:09:12.678 I/AppsFilter(  520): interaction: PackageSetting{a3211f1 dev.minta.testlogin/10193} -> PackageSetting{edfa99b dev.minta.minta/10192} BLOCKED
+12-21 20:09:12.685 D/CarrierSvcBindHelper( 1046): onHandleForceStop: [dev.minta.minta]
+12-21 20:09:12.819 V/WindowManagerShell(  838): Transition requested: android.os.BinderProxy@7e27c68 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=dev.minta.minta/.MainActivity } baseActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} topActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} origActivity=null realActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} numActivities=1 lastActiveTime=124281 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@dc6d881} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{867ad26 dev.minta.minta.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-21 20:09:12.827 I/ActivityTaskManager(  520): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=dev.minta.minta/.MainActivity} with LAUNCH_SINGLE_TOP from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-21 20:09:12.858 I/dev.minta.minta( 6082): Using CollectorTypeCC GC.
+12-21 20:09:12.864 I/ActivityManager(  520): Start proc 6082:dev.minta.minta/u0a192 for next-top-activity {dev.minta.minta/dev.minta.minta.MainActivity}
+12-21 20:09:12.867 W/dev.minta.minta( 6082): Unexpected CPU variant for x86: x86_64.
+12-21 20:09:12.867 W/dev.minta.minta( 6082): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-21 20:09:12.868 E/dev.minta.minta( 6082): Not starting debugger since process cannot load the jdwp agent.
+12-21 20:09:12.873 W/AiAiAutofill( 1629): Failed to set whitelist for augmented autofill service.
+12-21 20:09:12.873 W/AiAiAutofill( 1629): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at android.view.autofill.AutofillManager.setAugmentedAutofillWhitelist(AutofillManager.java:2676)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at cjj.c(PG:7)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at cju.g(PG:8)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at ckd.c(PG:18)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at eoz.g(PG:3)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at fde.a(PG:3)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at jen.t(PG:18)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at jen.c(PG:35)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at gfo.run(PG:14)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at dgq.run(PG:67)
+12-21 20:09:12.873 W/AiAiAutofill( 1629): 	at java.lang.Thread.run(Thread.java:1012)
+12-21 20:09:12.885 D/CoreBackPreview(  520): Window{b520314 u0 Splash Screen dev.minta.minta}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e3b0175, mPriority=0, mIsAnimationCallback=false}
+12-21 20:09:13.004 D/nativeloader( 6082): Configuring clns-6 for other apk /data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw==/lib/x86_64:/data/app/~~5sD2yUQSOqoWrnzHOrdv1g==/dev.minta.minta-lJRN1hFTbU2Xypa8-RrGrw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/dev.minta.minta
+12-21 20:09:13.166 V/GraphicsEnvironment( 6082): ANGLE GameManagerService for dev.minta.minta: false
+12-21 20:09:13.166 V/GraphicsEnvironment( 6082): dev.minta.minta is not listed in per-application setting
+12-21 20:09:13.196 V/WindowManager(  520): Sent Transition #8 createdAt=12-21 20:09:12.787 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=dev.minta.minta/.MainActivity } baseActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} topActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} origActivity=null realActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} numActivities=1 lastActiveTime=124281 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{a549b74 Task{f3a2f8b #8 type=standard I=dev.minta.minta/.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{d1bb89d dev.minta.minta.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-21 20:09:13.198 V/WindowManager(  520):     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{a549b74 Task{f3a2f8b #8 type=standard I=dev.minta.minta/.MainActivity}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x153e286 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{d7ba112 Task{63f0b3e #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xc75c7b8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-21 20:09:13.364 W/dev.minta.minta( 6082): type=1400 audit(0.0:48): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=82513 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=dev.minta.minta
+12-21 20:09:13.576 I/flutter ( 6082): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-21 20:09:13.662 D/CoreBackPreview(  520): Window{909ab35 u0 dev.minta.minta/dev.minta.minta.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@758ea04, mPriority=0, mIsAnimationCallback=false}
+12-21 20:09:13.910 W/UriGrantsManagerService(  520): No permission grants found for dev.minta.minta
+12-21 20:09:14.333 I/AppsFilter(  520): interaction: PackageSetting{a3211f1 dev.minta.testlogin/10193} -> PackageSetting{2ca18d0 com.google.android.gm/10146} BLOCKED
+12-21 20:09:14.368 D/CoreBackPreview(  520): Window{b520314 u0 Splash Screen dev.minta.minta EXITING}: Setting back callback null
+12-21 20:09:14.369 W/InputManager-JNI(  520): Input channel object 'b520314 Splash Screen dev.minta.minta (client)' was disposed without first being removed with the input manager!
+12-21 20:09:14.413 I/ImeTracker(  520): dev.minta.minta:3f19a065: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-21 20:09:14.414 I/ImeTracker(  520): dev.minta.minta:3f19a065: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-21 20:09:14.424 I/GoogleInputMethodService( 1528): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=dev.minta.minta fieldId=0 fieldName=null extras=null}, false)
+12-21 20:09:14.433 I/AccessibilityNodeInfoDumper( 5995): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ad2; boundsInParent: Rect(0, 0 - 1080, 128); boundsInScreen: Rect(0, 0 - 1080, 128); boundsInWindow: Rect(0, 0 - 1080, 128); packageName: dev.minta.minta; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-21 20:09:14.459 I/ActivityTaskManager(  520): Displayed dev.minta.minta/.MainActivity for user 0: +1s544ms
+12-21 20:09:14.461 I/ActivityTaskManager(  520): Fully drawn dev.minta.minta/.MainActivity: +1s544ms
+12-21 20:09:15.193 I/AccessibilityNodeInfoDumper( 5995): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ad2; boundsInParent: Rect(0, 0 - 1080, 128); boundsInScreen: Rect(0, 0 - 1080, 128); boundsInWindow: Rect(0, 0 - 1080, 128); packageName: dev.minta.minta; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-21 20:09:15.292 I/AccessibilityNodeInfoDumper( 5995): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ad2; boundsInParent: Rect(0, 0 - 1080, 128); boundsInScreen: Rect(0, 0 - 1080, 128); boundsInWindow: Rect(0, 0 - 1080, 128); packageName: dev.minta.minta; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-21 20:09:15.384 I/AccessibilityNodeInfoDumper( 5995): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ad2; boundsInParent: Rect(0, 0 - 1080, 128); boundsInScreen: Rect(0, 0 - 1080, 128); boundsInWindow: Rect(0, 0 - 1080, 128); packageName: dev.minta.minta; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-21 20:09:15.455 I/AccessibilityNodeInfoDumper( 5995): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ad2; boundsInParent: Rect(0, 0 - 1080, 128); boundsInScreen: Rect(0, 0 - 1080, 128); boundsInWindow: Rect(0, 0 - 1080, 128); packageName: dev.minta.minta; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-21 20:09:15.525 I/AccessibilityNodeInfoDumper( 5995): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ad2; boundsInParent: Rect(0, 0 - 1080, 128); boundsInScreen: Rect(0, 0 - 1080, 128); boundsInWindow: Rect(0, 0 - 1080, 128); packageName: dev.minta.minta; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-21 20:09:15.891 V/WindowManagerShell(  838): Transition requested: android.os.BinderProxy@adf1d3c TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=dev.minta.minta/.MainActivity } baseActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} topActivity=ComponentInfo{com.google.android.documentsui/com.android.documentsui.picker.PickActivity} origActivity=null realActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} numActivities=2 lastActiveTime=127354 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@44feac5} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{8ed2c1a com.android.documentsui.picker.PickActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-21 20:09:15.992 W/AiAiAutofill( 1629): Failed to set whitelist for augmented autofill service.
+12-21 20:09:15.992 W/AiAiAutofill( 1629): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at android.view.autofill.AutofillManager.setAugmentedAutofillWhitelist(AutofillManager.java:2676)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at cjj.c(PG:7)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at cju.g(PG:8)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at ckd.c(PG:18)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at eoz.g(PG:3)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at fde.a(PG:3)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at jen.t(PG:18)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at jen.c(PG:35)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at gfo.run(PG:14)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at dgq.run(PG:67)
+12-21 20:09:15.992 W/AiAiAutofill( 1629): 	at java.lang.Thread.run(Thread.java:1012)
+12-21 20:09:16.337 D/AutofillManager( 2280): notifyViewEnteredForFillDialog:1073741824
+12-21 20:09:16.343 D/AutofillManager( 2280): notifyViewEnteredForFillDialog:1073741825
+12-21 20:09:16.344 D/AutofillManager( 2280): notifyViewEnteredForFillDialog:1073741826
+12-21 20:09:16.344 D/AutofillManager( 2280): notifyViewEnteredForFillDialog:1073741827
+12-21 20:09:16.990 V/WindowManagerShell(  838): onTransitionReady android.os.BinderProxy@adf1d3c: {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{97f7cbf u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0x687e34b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{d84015a u0 dev.minta.minta/.MainActivity)/@0x61ed128 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-21 20:09:16.990 V/WindowManagerShell(  838): Transition doesn't have explicit remote, search filters for match for {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{97f7cbf u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0x687e34b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{d84015a u0 dev.minta.minta/.MainActivity)/@0x61ed128 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-21 20:09:16.990 V/WindowManagerShell(  838): start default transition animation, info = {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{97f7cbf u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0x687e34b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{d84015a u0 dev.minta.minta/.MainActivity)/@0x61ed128 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-21 20:09:17.037 V/WindowManager(  520): Sent Transition #9 createdAt=12-21 20:09:15.761 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=dev.minta.minta/.MainActivity } baseActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} topActivity=ComponentInfo{com.google.android.documentsui/com.android.documentsui.picker.PickActivity} origActivity=null realActivity=ComponentInfo{dev.minta.minta/dev.minta.minta.MainActivity} numActivities=2 lastActiveTime=127354 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{a549b74 Task{f3a2f8b #8 type=standard I=dev.minta.minta/.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{1776d5a com.android.documentsui.picker.PickActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-21 20:09:17.037 V/WindowManager(  520):     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{97f7cbf u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0xee62b50 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{d84015a u0 dev.minta.minta/.MainActivity)/@0x3d92d13 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-21 20:09:18.225 I/AppsFilter(  520): interaction: PackageSetting{a3211f1 dev.minta.testlogin/10193} -> PackageSetting{7753540 com.google.android.apps.docs/10156} BLOCKED
+12-21 20:09:18.951 D/ProfileInstaller( 6082): Installing profile for dev.minta.minta
+12-21 20:09:19.255 D/DocumentStack( 2280): Adding doc to stack: DocumentInfo{docId=57DC-1BF2:minta-stick, userId=0, name=minta-stick, mimeType=vnd.android.document/directory, isContainer=true, isDirectory=true, isArchive=false, isInArchive=false, isPartial=false, isVirtual=false, isDeleteSupported=true, isCreateSupported=true, isMoveSupported=true, isRenameSupported=true, isMetadataSupported=true, isBlockedFromTree=false} @ content://com.android.externalstorage.documents/document/57DC-1BF2%3Aminta-stick
+12-21 20:09:19.256 D/DirectoryFragment( 2280): Showing directory: content://com.android.externalstorage.documents/document/57DC-1BF2%3Aminta-stick
+12-21 20:09:19.256 D/DirectoryFragment( 2280): Creating new fragment for directory: content://com.android.externalstorage.documents/document/57DC-1BF2%3Aminta-stick
+12-21 20:09:19.284 D/AbstractActionHandler( 2280): Creating new directory loader for: content://com.android.externalstorage.documents/document/57DC-1BF2%3Aminta-stick
+12-21 20:09:19.410 D/AbstractActionHandler( 2280): Loader has finished for: content://com.android.externalstorage.documents/document/57DC-1BF2%3Aminta-stick
+12-21 20:09:19.414 D/AbstractActionHandler( 2280): Creating new directory loader for: content://com.android.externalstorage.documents/document/57DC-1BF2%3Aminta-stick
+12-21 20:09:19.665 D/AbstractActionHandler( 2280): Loader has finished for: content://com.android.externalstorage.documents/document/57DC-1BF2%3Aminta-stick
+12-21 20:09:19.895 E/vold    (  146): Failed to find mounted volume for /storage/3A4F-1BF2/Android/data/com.google.android.apps.docs/cache/
+12-21 20:09:24.700 E/vold    (  146): Failed to find mounted volume for /storage/3A4F-1BF2/Android/data/com.google.android.youtube/files/
+12-21 20:09:24.714 E/vold    (  146): Failed to find mounted volume for /storage/3A4F-1BF2/Android/data/com.google.android.youtube/files/
+12-21 20:09:32.918 E/vold    (  146): Failed to find mounted volume for /storage/3A4F-1BF2/Android/data/com.google.android.apps.youtube.music/files/
+12-21 20:09:32.941 E/vold    (  146): Failed to find mounted volume for /storage/3A4F-1BF2/Android/data/com.google.android.apps.youtube.music/files/
+12-21 20:09:36.772 I/AppsFilter(  520): interaction: PackageSetting{a3211f1 dev.minta.testlogin/10193} -> PackageSetting{4d1473d com.google.android.contacts/10154} BLOCKED
+12-21 20:09:37.805 D/AutofillManagerService(  520): onBackKeyPressed()
+12-21 20:09:37.814 D/AutofillManagerServiceImpl(  520): Set component for user 0 as ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} and info as ServiceInfo{2dcea91 com.google.android.gms.autofill.service.AutofillService}
+12-21 20:09:37.814 D/AutofillUI(  520): destroySaveUiUiThread(): already destroyed
+12-21 20:09:37.827 D/AugmentedAutofillService( 1629): handleOnConnected(): debug=true, verbose=false
+12-21 20:09:37.831 I/AiAiAutofill( 1629): Connected AiAiAugmentedAutofillService.
+12-21 20:09:38.947 D/AutofillManagerService(  520): onBackKeyPressed()
+12-21 20:09:39.082 D/AutofillManagerService(  520): onBackKeyPressed()
+12-21 20:09:39.373 D/AutofillManagerService(  520): onBackKeyPressed()
+12-21 20:09:39.770 V/WindowManagerShell(  838): onTransitionReady android.os.BinderProxy@5370119: {id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{97f7cbf u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0xd1745de sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{d84015a u0 dev.minta.minta/.MainActivity)/@0x1e693bf sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-21 20:09:39.770 V/WindowManagerShell(  838): Transition doesn't have explicit remote, search filters for match for {id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{97f7cbf u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0xd1745de sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{d84015a u0 dev.minta.minta/.MainActivity)/@0x1e693bf sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-21 20:09:39.771 V/WindowManagerShell(  838): start default transition animation, info = {id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{97f7cbf u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0xd1745de sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{d84015a u0 dev.minta.minta/.MainActivity)/@0x1e693bf sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-21 20:09:39.775 V/WindowManager(  520):     info={id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{97f7cbf u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0xee62b50 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{d84015a u0 dev.minta.minta/.MainActivity)/@0x3d92d13 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-21 20:09:39.839 I/ImeTracker(  520): dev.minta.minta:9d61cd9c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-21 20:09:39.839 I/ImeTracker(  520): dev.minta.minta:9d61cd9c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-21 20:09:39.844 I/GoogleInputMethodService( 1528): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=dev.minta.minta fieldId=0 fieldName=null extras=null}, false)
+12-21 20:09:40.147 D/AndroidRuntime( 6487): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-21 20:09:40.152 I/AndroidRuntime( 6487): Using default boot image
+12-21 20:09:40.152 I/AndroidRuntime( 6487): Leaving lock profiling enabled
+12-21 20:09:40.293 D/AndroidRuntime( 6487): Calling main entry com.android.commands.sm.Sm
+12-21 20:09:40.295 I/StorageManagerService(  520): Mounting volume VolumeInfo{public:253,81}:
+12-21 20:09:40.295 I/StorageManagerService(  520):     type=PUBLIC diskId=disk:253,80 partGuid= mountFlags=VISIBLE_FOR_WRITE 
+12-21 20:09:40.295 I/StorageManagerService(  520):     mountUserId=0 state=MOUNTED 
+12-21 20:09:40.295 I/StorageManagerService(  520):     fsType=vfat fsUuid=57DC-1BF2 fsLabel= 
+12-21 20:09:40.295 I/StorageManagerService(  520):     path=/storage/57DC-1BF2 internalPath=/mnt/media_rw/57DC-1BF2 
+12-21 20:09:40.295 W/vold    (  146): public:253,81 flags change requires state unmounted or unmountable
+12-21 20:09:40.295 W/vold    (  146): public:253,81 user change requires state unmounted or unmountable
+12-21 20:09:40.295 W/vold    (  146): public:253,81 mount requires state unmounted or unmountable
+12-21 20:09:40.295 E/StorageManagerService(  520): android.os.ServiceSpecificException:  (code -16)
+12-21 20:09:40.295 E/StorageManagerService(  520): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-21 20:09:40.295 E/StorageManagerService(  520): 	at android.os.Parcel.createException(Parcel.java:3041)
+12-21 20:09:40.295 E/StorageManagerService(  520): 	at android.os.Parcel.readException(Parcel.java:3024)
+12-21 20:09:40.295 E/StorageManagerService(  520): 	at android.os.Parcel.readException(Parcel.java:2966)
+12-21 20:09:40.295 E/StorageManagerService(  520): 	at android.os.IVold$Stub$Proxy.mount(IVold.java:1627)
+12-21 20:09:40.295 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService.mount(StorageManagerService.java:2261)
+12-21 20:09:40.295 E/StorageManagerService(  520): 	at com.android.server.StorageManagerService.mount(StorageManagerService.java:2236)
+12-21 20:09:40.295 E/StorageManagerService(  520): 	at android.os.storage.IStorageManager$Stub.onTransact(IStorageManager.java:716)
+12-21 20:09:40.295 E/StorageManagerService(  520): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-21 20:09:40.295 E/StorageManagerService(  520): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-21 20:09:40.296 I/AndroidRuntime( 6487): VM exiting with result code 0.
+12-21 20:09:40.357 D/AndroidRuntime( 6501): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-21 20:09:40.360 I/AndroidRuntime( 6501): Using default boot image
+12-21 20:09:40.360 I/AndroidRuntime( 6501): Leaving lock profiling enabled
+12-21 20:09:40.439 D/AndroidRuntime( 6501): Calling main entry com.android.commands.sm.Sm
+12-21 20:09:40.441 I/AndroidRuntime( 6501): VM exiting with result code 0.

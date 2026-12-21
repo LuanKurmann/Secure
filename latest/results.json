@@ -1,15 +1,15 @@
 [
   {
     "test": "01 Stick erkannt und freigegeben",
-    "status": "fehler",
-    "sekunden": 51.6,
-    "fehler": "IndexError: list index out of range"
+    "status": "ok",
+    "sekunden": 14.4,
+    "fehler": ""
   },
   {
     "test": "02 Tresor einrichten mit 24 Notfall-Wörtern",
-    "status": "übersprungen",
-    "sekunden": 0,
-    "fehler": ""
+    "status": "fehler",
+    "sekunden": 10.7,
+    "fehler": "Fail: „Einrichten“ zum Antippen nicht gesehen (nach 10 s)"
   },
   {
     "test": "03 Nur Kamera-Berechtigung",
