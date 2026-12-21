@@ -1,5 +1,24 @@
-/// Art eines Eintrags. Weitere Arten (Karten, 2FA, Dokumente) folgen.
-enum EntryKind { password, note }
+/// Art eines Eintrags. Dokumente und Dateien folgen.
+enum EntryKind { password, note, totp, card, identity }
+
+/// Feldnamen für Karten und Ausweise (in [VaultEntry.fields]).
+abstract final class F {
+  // Karte
+  static const holder = 'holder';
+  static const number = 'number';
+  static const expiry = 'expiry'; // MM/JJ bei Karten, TT.MM.JJJJ bei Ausweisen
+  static const cvc = 'cvc';
+  static const pin = 'pin';
+  // Ausweis
+  static const docType = 'type';
+  static const name = 'name';
+  static const birth = 'birth';
+  static const issued = 'issued';
+  static const authority = 'authority';
+
+  /// Werden nie durchsucht und verdeckt angezeigt.
+  static const secret = {number, cvc, pin};
+}
 
 /// Ein Tresor-Eintrag. Unveränderlich – Änderungen erzeugen eine Kopie.
 ///
@@ -18,6 +37,8 @@ final class VaultEntry {
     this.password = '',
     this.url = '',
     this.notes = '',
+    this.otp = '',
+    this.fields = const {},
   });
 
   /// 128 Bit zufällig, hex.
@@ -30,6 +51,12 @@ final class VaultEntry {
 
   /// Bei Notizen der Inhalt, bei Passwörtern eine Zusatznotiz.
   final String notes;
+
+  /// 2FA als `otpauth://totp/...` (bei 2FA-Einträgen und optional bei Passwörtern).
+  final String otp;
+
+  /// Zusatzfelder für Karten und Ausweise, siehe [F].
+  final Map<String, String> fields;
   final DateTime created;
   final DateTime updated;
 
@@ -39,6 +66,8 @@ final class VaultEntry {
     String? password,
     String? url,
     String? notes,
+    String? otp,
+    Map<String, String>? fields,
     DateTime? updated,
   }) => VaultEntry(
     id: id,
@@ -49,17 +78,23 @@ final class VaultEntry {
     password: password ?? this.password,
     url: url ?? this.url,
     notes: notes ?? this.notes,
+    otp: otp ?? this.otp,
+    fields: fields ?? this.fields,
     updated: updated ?? this.updated,
   );
 
-  /// Für die Suche: alles außer dem Passwort.
+  String field(String key) => fields[key] ?? '';
+
+  /// Für die Suche: alles außer Geheimnissen (Passwort, 2FA, Nummern, PIN).
   bool matches(String query) {
     final q = query.trim().toLowerCase();
     if (q.isEmpty) return true;
-    return title.toLowerCase().contains(q) ||
-        username.toLowerCase().contains(q) ||
-        url.toLowerCase().contains(q) ||
-        notes.toLowerCase().contains(q);
+    bool has(String v) => v.toLowerCase().contains(q);
+    return has(title) ||
+        has(username) ||
+        has(url) ||
+        has(notes) ||
+        fields.entries.any((f) => !F.secret.contains(f.key) && has(f.value));
   }
 
   /// Domain für die Anzeige, z. B. `bank.ch` aus `https://www.bank.ch/login`.
@@ -79,6 +114,12 @@ final class VaultEntry {
     if (password.isNotEmpty) 'pw': password,
     if (url.isNotEmpty) 'url': url,
     if (notes.isNotEmpty) 'notes': notes,
+    if (otp.isNotEmpty) 'otp': otp,
+    if (fields.isNotEmpty)
+      'f': {
+        for (final f in fields.entries)
+          if (f.value.isNotEmpty) f.key: f.value,
+      },
     'created': created.toUtc().toIso8601String(),
     'updated': updated.toUtc().toIso8601String(),
   };
@@ -91,6 +132,11 @@ final class VaultEntry {
     password: j['pw'] as String? ?? '',
     url: j['url'] as String? ?? '',
     notes: j['notes'] as String? ?? '',
+    otp: j['otp'] as String? ?? '',
+    fields: {
+      for (final f in ((j['f'] as Map<String, Object?>?) ?? const {}).entries)
+        f.key: f.value! as String,
+    },
     created: DateTime.parse(j['created']! as String),
     updated: DateTime.parse(j['updated']! as String),
   );

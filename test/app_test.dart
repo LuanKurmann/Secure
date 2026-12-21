@@ -6,6 +6,7 @@ import 'package:minta/core/crypto/dart_vault_crypto.dart';
 import 'package:minta/core/crypto/vault_crypto.dart';
 import 'package:minta/core/storage/stick_monitor.dart';
 import 'package:minta/core/storage/stick_storage.dart';
+import 'package:minta/core/vault/entry.dart';
 import 'package:minta/core/vault/vault.dart';
 import 'package:minta/core/vault/vault_repository.dart';
 
@@ -176,7 +177,7 @@ void main() {
     }
 
     await unlock();
-    expect(find.text('0 Einträge'), findsNWidgets(2));
+    expect(find.text('0 Einträge'), findsNWidgets(4));
 
     // Anlegen über +
     await tester.tap(find.byTooltip('Neu'));
@@ -296,5 +297,81 @@ void main() {
       );
       await e.services.keys.unlockWithPassword(header, pw);
     });
+  });
+
+  testWidgets('2FA per Schlüssel und Karte mit verdeckter Nummer', (tester) async {
+    final e = _env();
+    addTearDown(e.services.dispose);
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(MintaApp(services: e.services));
+    await _tapAndWait(tester, 'Tresor-Stick simulieren');
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), SimulatedStickStorage.demoPassword);
+    await tester.pump();
+    await _tapAndWait(tester, 'Entsperren', ms: 300);
+    await _waitFor(tester, find.text('Alles durchsuchen'));
+
+    // 2FA-Code über „Schlüssel eingeben“.
+    await tester.tap(find.byTooltip('Neu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('2FA-Code'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).at(0), 'Beispiel-Dienst');
+    await tester.ensureVisible(find.text('Schlüssel eingeben'));
+    await tester.tap(find.text('Schlüssel eingeben'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'jbsw y3dp ehpk 3pxp');
+    await tester.tap(find.text('Übernehmen'));
+    await tester.pumpAndSettle();
+    final code = find.byWidgetPredicate(
+      (w) => w is Text && RegExp(r'^\d{3} \d{3}$').hasMatch(w.data ?? ''),
+    );
+    expect(code, findsOneWidget);
+    await _tapAndWait(tester, 'Speichern', ms: 300);
+    await _waitFor(tester, find.byTooltip('Bearbeiten'));
+    expect(code, findsOneWidget);
+    final stored = e.services.lock.contents!.entries.single;
+    expect(stored.kind, EntryKind.totp);
+    expect(stored.otp, startsWith('otpauth://totp/'));
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    // Karte
+    await tester.tap(find.byTooltip('Neu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Karte'));
+    await tester.pumpAndSettle();
+    final f = find.byType(TextField);
+    await tester.enterText(f.at(0), 'Testkarte');
+    await tester.enterText(f.at(1), 'Max Muster');
+    await tester.enterText(f.at(2), '4111111111111111');
+    await tester.enterText(f.at(3), '1230');
+    await tester.enterText(f.at(4), '123');
+    await tester.pump();
+    expect(find.text('Visa'), findsOneWidget);
+    await _tapAndWait(tester, 'Speichern', ms: 300);
+    await _waitFor(tester, find.byTooltip('Bearbeiten'));
+
+    expect(find.text('•••• 1111'), findsOneWidget);
+    expect(find.text('4111 1111 1111 1111'), findsNothing);
+    expect(find.text('12/30'), findsWidgets);
+    await tester.tap(find.text('•••• 1111'));
+    await tester.pumpAndSettle();
+    expect(find.text('4111 1111 1111 1111'), findsWidgets);
+    final card = e.services.lock.contents!.entries.firstWhere((x) => x.kind == EntryKind.card);
+    expect(card.field('number'), '4111111111111111');
+
+    // Suche findet Inhaber, aber nie die Nummer.
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '4111');
+    await tester.pumpAndSettle();
+    expect(find.text('Nichts gefunden'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'muster');
+    await tester.pumpAndSettle();
+    expect(find.text('Testkarte'), findsOneWidget);
   });
 }

@@ -224,8 +224,13 @@ Desktop-Dateisystem.
   Domain (Digital Asset Links). Das Einfüllen öffnet eine Minta-Activity (Passwort + Stick).
 - **Scanner/OCR:** CameraX + Kantenerkennung (OpenCV) + ML Kit Text Recognition im
   „bundled“-Modus (Modell in der App, kein Netz). Bilder bleiben nur im RAM.
+- **QR-Codes (2FA):** Kamera-Plugin `camera` (CameraX) + `zxing2` (reines Dart, kein Google-Dienst,
+  kein Modell-Download). Ausgewertet wird nur der Helligkeitskanal, alle 250 ms in einem eigenen
+  Isolate; Bilder werden nie gespeichert. Die Kamera-Berechtigung fragt Android beim ersten Scannen.
+  Vom Plugin mitgebrachte Berechtigungen (`RECORD_AUDIO`, Speicher, `ACCESS_NETWORK_STATE`) werden im
+  Manifest per `tools:node="remove"` entfernt, `INTERNET` vorsorglich ebenso.
 - **Netzwerk:** Die App fordert **keine** `INTERNET`-Berechtigung an. Damit ist technisch
-  ausgeschlossen, dass Daten abfließen.
+  ausgeschlossen, dass Daten abfließen. Geprüft bei jedem Build mit `aapt2 dump permissions`.
 
 ### iOS (später)
 - Kein automatisches Erkennen eines Sticks. Der Nutzer wählt den Ordner einmal in der Dateien-App
@@ -269,6 +274,22 @@ test/                          Unit- und Widget-Tests
 | **M3 Android-App** | Alle Prototyp-Bildschirme, Scanner + OCR, 2FA, Autofill | interne Beta |
 | **M4 Härtung** | Externes Sicherheits-Review, Fuzzing des Formats, Reproducible Builds | Release Android |
 | **M5** | Desktop, danach iOS | |
+
+### 7.1 Eintragsarten (ab 0.5.0)
+
+| Art | Inhalt | verdeckt / nie durchsucht |
+|---|---|---|
+| Passwort | Benutzer, Passwort, Webseite, optional 2FA | Passwort, 2FA |
+| Notiz | Text | – |
+| 2FA-Code | `otpauth://totp/…` (RFC 6238, SHA-1/256/512, 6–8 Stellen) | Schlüssel |
+| Karte | Inhaber, Nummer (Luhn-Prüfung, Kartenart), Ablauf, CVC, PIN | Nummer, CVC, PIN |
+| Ausweis | Art, Name, Nummer, Geburtsdatum, Ausstellung, Ablauf, Behörde | Nummer |
+
+- 2FA wird als `otpauth://`-URI gespeichert, damit ein späterer Export mit anderen Apps kompatibel ist.
+  HOTP und Google-Authenticator-Sammelexporte (`otpauth-migration://`) werden noch abgelehnt.
+- Karten und Ausweise zeigen „läuft bald ab“ (≤ 60 Tage) bzw. „abgelaufen“.
+- Ältere App-Versionen kennen die neuen Arten nicht: Ein mit 0.5 beschriebener Stick sollte
+  nicht mehr mit 0.4 geöffnet werden.
 
 ## 9. Offene Fragen
 

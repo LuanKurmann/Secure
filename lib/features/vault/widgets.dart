@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/vault/card_info.dart';
 import '../../core/vault/entry.dart';
 import '../../theme/minta_colors.dart';
 import 'entry_detail_screen.dart';
 import 'entry_form_screen.dart';
+import 'kinds.dart';
+import 'totp_view.dart';
 
 /// Rundes Symbol mit Anfangsbuchstabe (Passwort) bzw. Notiz-Icon.
 class EntryAvatar extends StatelessWidget {
@@ -21,8 +24,8 @@ class EntryAvatar extends StatelessWidget {
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(color: c.mintTint, borderRadius: BorderRadius.circular(size * 0.3)),
-      child: entry.kind == EntryKind.note
-          ? Icon(Icons.sticky_note_2_rounded, color: c.accentText, size: size * 0.5)
+      child: entry.kind != EntryKind.password
+          ? Icon(entry.kind.icon, color: c.accentText, size: size * 0.5)
           : Text(
               letter,
               style: TextStyle(
@@ -37,10 +40,13 @@ class EntryAvatar extends StatelessWidget {
 }
 
 class EntryTile extends StatelessWidget {
-  const EntryTile({super.key, required this.entry, required this.onTap});
+  const EntryTile({super.key, required this.entry, required this.onTap, this.showOtp = false});
 
   final VaultEntry entry;
   final VoidCallback onTap;
+
+  /// Laufenden 2FA-Code rechts zeigen (2FA-Liste).
+  final bool showOtp;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +57,19 @@ class EntryTile extends StatelessWidget {
         entry.displayHost,
       ].where((s) => s.isNotEmpty).join(' · '),
       EntryKind.note => entry.notes.split('\n').first,
+      EntryKind.totp => entry.username,
+      EntryKind.card => [
+        CardBrand.of(entry.field(F.number)).label,
+        if (entry.field(F.number).isNotEmpty) maskCardNumber(entry.field(F.number)),
+      ].where((s) => s.isNotEmpty).join(' · '),
+      EntryKind.identity => [
+        entry.field(F.docType),
+        entry.field(F.name),
+      ].where((s) => s.isNotEmpty).join(' · '),
+    };
+    final expiry = switch (entry.kind) {
+      EntryKind.card || EntryKind.identity => expiryState(entry.field(F.expiry)),
+      _ => ExpiryState.unknown,
     };
     return InkWell(
       onTap: onTap,
@@ -84,7 +103,22 @@ class EntryTile extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.chevron_right_rounded, color: c.textMuted),
+            if (expiry == ExpiryState.soon || expiry == ExpiryState.expired)
+              Padding(
+                padding: const EdgeInsets.only(left: 6),
+                child: Tooltip(
+                  message: expiry == ExpiryState.expired ? 'Abgelaufen' : 'Läuft bald ab',
+                  child: Icon(
+                    Icons.schedule_rounded,
+                    size: 18,
+                    color: expiry == ExpiryState.expired ? c.dangerText : c.warningText,
+                  ),
+                ),
+              ),
+            if (showOtp && entry.otp.isNotEmpty)
+              TotpInline(uri: entry.otp)
+            else
+              Icon(Icons.chevron_right_rounded, color: c.textMuted),
           ],
         ),
       ),
@@ -192,29 +226,26 @@ void openEntry(BuildContext context, VaultEntry entry) => Navigator.push<void>(
   MaterialPageRoute(builder: (_) => EntryDetailScreen(id: entry.id)),
 );
 
-/// Auswahl: was neu anlegen?
-Future<void> showAddSheet(BuildContext context) async {
+/// Auswahl: was neu anlegen? [kinds] schränkt die Auswahl ein (Kategorie).
+Future<void> showAddSheet(BuildContext context, {List<EntryKind>? kinds}) async {
+  final options = kinds ?? EntryKind.values;
   final kind = await showModalBottomSheet<EntryKind>(
     context: context,
     showDragHandle: true,
+    isScrollControlled: true,
     builder: (context) => SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _AddOption(
-              icon: Icons.key_rounded,
-              title: 'Passwort',
-              body: 'Login mit Benutzer, Passwort und Webseite',
-              onTap: () => Navigator.pop(context, EntryKind.password),
-            ),
-            _AddOption(
-              icon: Icons.sticky_note_2_rounded,
-              title: 'Notiz',
-              body: 'Geheimer Text, z. B. WLAN, PINs, Codes',
-              onTap: () => Navigator.pop(context, EntryKind.note),
-            ),
+            for (final k in options)
+              _AddOption(
+                icon: k.icon,
+                title: k.label,
+                body: k.addHint,
+                onTap: () => Navigator.pop(context, k),
+              ),
           ],
         ),
       ),

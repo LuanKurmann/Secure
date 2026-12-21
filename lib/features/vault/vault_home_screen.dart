@@ -4,25 +4,29 @@ import '../../app.dart';
 import '../../core/vault/entry.dart';
 import '../../theme/minta_colors.dart';
 import 'entry_list_screen.dart';
+import 'kinds.dart';
 import 'security_screen.dart';
 import 'widgets.dart';
 
 class _Category {
-  const _Category(this.label, this.icon, [this.kind]);
+  const _Category(this.label, this.icon, [this.list]);
   final String label;
   final IconData icon;
 
   /// `null` = kommt in einem späteren Build.
-  final EntryKind? kind;
+  final EntryCategory? list;
 }
 
-const _categories = [
-  _Category('Passwörter', Icons.key_rounded, EntryKind.password),
-  _Category('Notizen', Icons.sticky_note_2_rounded, EntryKind.note),
-  _Category('Karten & Ausweise', Icons.credit_card_rounded),
-  _Category('Dokumente', Icons.description_rounded),
-  _Category('Dateien', Icons.folder_rounded),
-  _Category('2FA', Icons.timer_rounded),
+final _categories = [
+  for (final c in [
+    EntryCategory.passwords,
+    EntryCategory.otp,
+    EntryCategory.cards,
+    EntryCategory.notes,
+  ])
+    _Category(c.label, c.icon, c),
+  const _Category('Dokumente', Icons.description_rounded),
+  const _Category('Dateien', Icons.folder_rounded),
 ];
 
 /// Startseite des offenen Tresors: Suche, Status, Kategorien, zuletzt geändert.
@@ -114,9 +118,9 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> {
                             index: i,
                             child: _Tile(
                               category: cat,
-                              count: cat.kind == null
+                              count: cat.list == null
                                   ? null
-                                  : entries.where((e) => e.kind == cat.kind).length,
+                                  : entries.where(cat.list!.contains).length,
                             ),
                           ),
                       ],
@@ -218,7 +222,7 @@ class _Tile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = MintaColors.of(context);
-    final soon = category.kind == null;
+    final soon = category.list == null;
     return Opacity(
       opacity: soon ? 0.55 : 1,
       child: Material(
@@ -233,7 +237,7 @@ class _Tile extends StatelessWidget {
               ? () => showToast(context, '${category.label} kommen in einem späteren Build.')
               : () => Navigator.push<void>(
                   context,
-                  MaterialPageRoute(builder: (_) => EntryListScreen(kind: category.kind!)),
+                  MaterialPageRoute(builder: (_) => EntryListScreen(category: category.list!)),
                 ),
           child: Padding(
             padding: const EdgeInsets.all(16),

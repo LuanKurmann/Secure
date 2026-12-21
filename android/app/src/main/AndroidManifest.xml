@@ -1,7 +1,19 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Bewusst KEINE INTERNET-Berechtigung: Minta ist vollständig offline. -->
     <!-- USB-Host nur für die Erkennung; Zugriff läuft über die Dateiauswahl (SAF). -->
     <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+    <!-- Kamera nur für QR-Codes (2FA); Bilder bleiben im Speicher, nichts wird abgelegt. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false"
+        tools:replace="android:required" />
+    <!-- Vom Kamera-Plugin mitgebracht, von Minta nicht gebraucht: -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <application
         android:label="Minta"
         android:allowBackup="false"
