@@ -41,25 +41,7 @@ final class AndroidFilePort implements FilePort {
   @override
   Future<PickResult> pick() async {
     final list = await _channel.invokeListMethod<Map<Object?, Object?>>('pick') ?? const [];
-    final files = <PickedFile>[];
-    final skipped = <String>[];
-    for (final m in list) {
-      final name = m['name'] as String? ?? 'Datei';
-      final data = m['data'] as Uint8List?;
-      if (data == null) {
-        skipped.add(name);
-      } else {
-        files.add(
-          PickedFile(
-            name: name,
-            mime: m['mime'] as String? ?? 'application/octet-stream',
-            data: data,
-            token: (m['token'] as num?)?.toInt(),
-          ),
-        );
-      }
-    }
-    return PickResult(files, skipped);
+    return pickResultFromChannel(list);
   }
 
   @override
@@ -99,4 +81,32 @@ final class FakeFilePort implements FilePort {
     deleted.add(file.name);
     return true;
   }
+}
+
+/// Wandelt die Antwort des Kanals in [PickResult] um.
+///
+/// Die Bytes werden kopiert: Die Engine übergibt einen schreibgeschützten
+/// Puffer, Minta überschreibt Klartext nach Gebrauch aber mit Nullen
+/// (`fillRange`). Ohne Kopie scheitern CSV-Import und Foto-Import mit
+/// „Cannot modify an unmodifiable list“.
+PickResult pickResultFromChannel(List<Map<Object?, Object?>> list) {
+  final files = <PickedFile>[];
+  final skipped = <String>[];
+  for (final m in list) {
+    final name = m['name'] as String? ?? 'Datei';
+    final data = m['data'] as Uint8List?;
+    if (data == null) {
+      skipped.add(name);
+    } else {
+      files.add(
+        PickedFile(
+          name: name,
+          mime: m['mime'] as String? ?? 'application/octet-stream',
+          data: Uint8List.fromList(data),
+          token: (m['token'] as num?)?.toInt(),
+        ),
+      );
+    }
+  }
+  return PickResult(files, skipped);
 }
