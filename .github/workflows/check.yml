@@ -13,8 +13,9 @@ concurrency:
 
 jobs:
   check:
-    # Eigener Runner (VPS) mit Label „minta“ – verbraucht keine GitHub-Minuten.
-    runs-on: [self-hosted, linux, x64, minta]
+    # Öffentliches Repo: GitHub-Runner sind kostenlos. Keinen eigenen Runner
+    # verwenden – fremde Pull Requests könnten darauf Code ausführen.
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +23,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.3'
