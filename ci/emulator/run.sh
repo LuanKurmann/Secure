@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Läuft im gestarteten Emulator (siehe .github/workflows/emulator.yml):
+# Sticks vorbereiten, APKs installieren, Testskript starten.
+set -u
+OUT="${MINTA_OUT:-$PWD/e2e-out}"
+mkdir -p "$OUT"
+log() { echo "[run.sh] $*" | tee -a "$OUT/log.txt"; }
+
+adb root >/dev/null 2>&1 || true
+sleep 3
+adb wait-for-device
+
+# Logcat mitschreiben (hilft bei Abstürzen).
+adb logcat -c || true
+adb logcat -v time > "$OUT/logcat.txt" 2>&1 &
+LOGCAT=$!
+
+# Zwei Wechseldatenträger als USB-Stick-Ersatz: virtuelle Disk + SD-Karte des Emulators.
+adb shell sm set-virtual-disk true
+sleep 8
+log "Disks vor dem Formatieren:"; adb shell sm list-disks | tee -a "$OUT/log.txt"
+for disk in $(adb shell sm list-disks | tr -d '\r'); do
+  log "Formatiere $disk als Wechseldatenträger"
+  adb shell sm partition "$disk" public || true
+done
+sleep 8
+log "Volumes:"; adb shell sm list-volumes all | tee -a "$OUT/log.txt"
+
+# Animationen aus (Flutter folgt der Einstellung „Übergangsanimationen“).
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global animator_duration_scale 0
+adb shell settings put system screen_off_timeout 1800000
+adb shell svc power stayon true
+
+adb install -r "$MINTA_APK" | tee -a "$OUT/log.txt"
+adb install -r "$LOGIN_APK" | tee -a "$OUT/log.txt"
+
+python3 "$(dirname "$0")/minta_e2e.py"
+STATUS=$?
+
+kill "$LOGCAT" 2>/dev/null || true
+log "Testskript beendet mit $STATUS"
+echo "$STATUS" > "$OUT/exit-code"
+exit "$STATUS"

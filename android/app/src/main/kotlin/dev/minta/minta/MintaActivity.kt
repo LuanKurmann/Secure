@@ -30,11 +30,13 @@ open class MintaActivity : FlutterActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Keine Screenshots, keine Bildschirmaufnahme, leere Vorschau in
-        // „Zuletzt verwendet“.
-        window.setFlags(
-            WindowManager.LayoutParams.FLAG_SECURE,
-            WindowManager.LayoutParams.FLAG_SECURE,
-        )
+        // „Zuletzt verwendet“. Ausnahme nur im Test-Build der Emulator-Tests.
+        if (!BuildConfig.MINTA_CI) {
+            window.setFlags(
+                WindowManager.LayoutParams.FLAG_SECURE,
+                WindowManager.LayoutParams.FLAG_SECURE,
+            )
+        }
         super.onCreate(savedInstanceState)
     }
 

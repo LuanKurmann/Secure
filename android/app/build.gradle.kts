@@ -4,6 +4,8 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val mintaCi = System.getenv("MINTA_CI") == "1"
+
 android {
     namespace = "dev.minta.minta"
     compileSdk = flutter.compileSdkVersion
@@ -26,7 +28,14 @@ android {
         // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
         // flag during build.
         versionCode = flutter.versionCode
-        versionName = flutter.versionName
+        versionName = flutter.versionName + if (mintaCi) "-ci" else ""
+        // Nur für die Emulator-Tests (MINTA_CI=1): ohne FLAG_SECURE, damit bei Fehlern
+        // Bildschirmfotos möglich sind. Nie an Nutzer weitergeben.
+        buildConfigField("boolean", "MINTA_CI", mintaCi.toString())
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     // Sprachmodelle unkomprimiert, damit ihre Größe ohne Entpacken prüfbar ist.

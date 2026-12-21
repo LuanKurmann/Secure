@@ -1,0 +1,101 @@
+name: Emulator-Tests
+
+# Ganze App im Android-Emulator: Stick (virtuelle Wechseldatenträger), Einrichten,
+# Notfall-Wörter, Einträge, Import, Texterkennung, Kamera, Autofill, Backup.
+on:
+  push:
+    branches-ignore: [ci-results]
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+
+concurrency:
+  group: emulator-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write  # nur für den Bericht im Branch ci-results
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - name: KVM freischalten
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Minta-Test-Build (x86_64, ohne FLAG_SECURE)
+        env:
+          MINTA_CI: '1'
+        run: |
+          flutter pub get
+          flutter build apk --release --target-platform android-x64
+      - name: Test-Login-App bauen
+        run: android/gradlew -p ci/loginapp assembleDebug --no-daemon -q
+      - name: Python-Werkzeuge
+        run: pip install 'uiautomator2>=3.2,<4'
+      - name: Tests im Emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          MINTA_APK: ${{ github.workspace }}/build/app/outputs/flutter-apk/app-release.apk
+          LOGIN_APK: ${{ github.workspace }}/ci/loginapp/app/build/outputs/apk/debug/app-debug.apk
+          MINTA_OUT: ${{ github.workspace }}/e2e-out
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          disk-size: 8G
+          sdcard-path-or-size: 512M
+          disable-animations: true
+          emulator-options: >-
+            -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+            -camera-back virtualscene
+            -virtualscene-poster wall=${{ github.workspace }}/ci/emulator/fixtures/qr-poster.png
+          script: bash ci/emulator/run.sh
+      - name: Bericht
+        if: always()
+        run: |
+          mkdir -p e2e-out
+          cat e2e-out/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "Kein Bericht" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-out
+          path: e2e-out
+          retention-days: 14
+      - name: Bericht in Branch ci-results
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          REMOTE="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if ! git clone -q --depth 1 --branch ci-results "$REMOTE" res 2>/dev/null; then
+            mkdir res && cd res && git init -q -b ci-results && git remote add origin "$REMOTE" && cd ..
+          fi
+          rm -rf res/latest && mkdir -p res/latest
+          cp -r e2e-out/. res/latest/ || true
+          # Logcat kürzen, damit der Branch klein bleibt.
+          if [ -f res/latest/logcat.txt ]; then
+            grep -E "flutter|minta|Minta|AndroidRuntime|Autofill|DocumentsUI|StorageManager|vold" res/latest/logcat.txt | tail -n 4000 > res/latest/logcat-kurz.txt || true
+            rm res/latest/logcat.txt
+          fi
+          echo "${GITHUB_SHA} run ${GITHUB_RUN_ID} $(date -u +%FT%TZ)" > res/latest/COMMIT
+          cd res
+          git config user.name "minta-ci"
+          git config user.email "minta-ci@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Emulator-Tests ${GITHUB_SHA::7} (Lauf ${GITHUB_RUN_ID})" || exit 0
+          git push -q origin ci-results

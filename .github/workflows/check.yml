@@ -3,7 +3,7 @@ name: Prüfen
 # Bei jedem Push: Analyse, alle Dart-Tests, Release-APK bauen.
 on:
   push:
-    branches: ['**']
+    branches-ignore: [ci-results]
     paths-ignore: ['docs/**', '**.md']
   workflow_dispatch:
 

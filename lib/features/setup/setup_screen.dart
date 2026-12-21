@@ -324,15 +324,20 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
                   child: Text('${i + 1}', style: TextStyle(color: c.textMuted, fontSize: 13)),
                 ),
                 Expanded(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      w,
-                      style: const TextStyle(
-                        fontFamily: 'JetBrainsMono',
-                        fontWeight: FontWeight.w600,
-                        fontSize: 15,
+                  // Fester Name für die Emulator-Tests (Android: resource-id).
+                  child: Semantics(
+                    identifier: 'recovery-word-${i + 1}',
+                    container: true,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        w,
+                        style: const TextStyle(
+                          fontFamily: 'JetBrainsMono',
+                          fontWeight: FontWeight.w600,
+                          fontSize: 15,
+                        ),
                       ),
                     ),
                   ),
@@ -385,24 +390,28 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
       body: 'Gib diese drei Wörter von deinem Papier ein.',
       children: [
         for (var i = 0; i < 3; i++) ...[
-          TextField(
-            controller: _checks[i],
-            autocorrect: false,
-            enableSuggestions: false,
-            enableIMEPersonalizedLearning: false,
-            textInputAction: i < 2 ? TextInputAction.next : TextInputAction.done,
-            onSubmitted: i == 2 ? (_) => _verify() : null,
-            decoration: InputDecoration(
-              prefixIcon: SizedBox(
-                width: 56,
-                child: Center(
-                  child: Text(
-                    '${_checkPositions[i] + 1}.',
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+          Semantics(
+            identifier: 'recovery-check-${_checkPositions[i] + 1}',
+            container: true,
+            child: TextField(
+              controller: _checks[i],
+              autocorrect: false,
+              enableSuggestions: false,
+              enableIMEPersonalizedLearning: false,
+              textInputAction: i < 2 ? TextInputAction.next : TextInputAction.done,
+              onSubmitted: i == 2 ? (_) => _verify() : null,
+              decoration: InputDecoration(
+                prefixIcon: SizedBox(
+                  width: 56,
+                  child: Center(
+                    child: Text(
+                      '${_checkPositions[i] + 1}.',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
                   ),
                 ),
+                hintText: 'Wort ${_checkPositions[i] + 1}',
               ),
-              hintText: 'Wort ${_checkPositions[i] + 1}',
             ),
           ),
           const SizedBox(height: 12),

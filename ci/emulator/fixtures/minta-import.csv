@@ -1,0 +1,4 @@
+folder,favorite,type,name,notes,fields,reprompt,login_uri,login_username,login_password,login_totp
+,,login,CI Shop,,,0,https://shop.minta.test/login,kaeufer@minta.test,Grüße&Spaß!42,
+,,login,CI Mail,,,0,https://mail.minta.test,post@minta.test,m@il-Passw0rt,JBSWY3DPEHPK3PXP
+,,note,CI Notiz,WLAN: ci-netz,,0,,,,
