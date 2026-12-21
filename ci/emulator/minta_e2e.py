@@ -95,9 +95,36 @@ def XI(text):
             f'contains(translate(@content-desc,"{up}","{lo}"),"{t}")]')
 
 
+SYSTEM_NAGS = [
+    ("isn't responding", ['wait', 'warten']),
+    ('reagiert nicht', ['warten', 'wait']),
+    ('keeps stopping', ['close app', 'app schließen']),
+]
+
+
+def dismiss_nags():
+    """Langsamer Emulator: System-Dialoge („… reagiert nicht“) wegklicken."""
+    for text, buttons in SYSTEM_NAGS:
+        if d.xpath(XI(text)).all():
+            log(f'System-Dialog „{text}“ – klicke weg')
+            for b in buttons:
+                els = d.xpath(XI(b)).all()
+                if els:
+                    els[0].click()
+                    time.sleep(1)
+                    break
+
+
 def find(text, timeout=10, exact=False, ci=False):
     sel = d.xpath(XI(text) if ci else X(text, exact))
-    return sel.wait(timeout=timeout)
+    end = time.time() + timeout
+    while True:
+        el = sel.wait(timeout=min(3, max(0.1, end - time.time())))
+        if el is not None:
+            return el
+        dismiss_nags()
+        if time.time() >= end:
+            return None
 
 
 def see(text, timeout=10, exact=False, ci=False):
@@ -112,15 +139,23 @@ def gone(text, timeout=10):
 
 
 def tap(text, timeout=10, exact=False, ci=False, last=False):
-    see(text, timeout, exact, ci)
-    els = d.xpath(XI(text) if ci else X(text, exact)).all()
-    (els[-1] if last else els[0]).click()
-    time.sleep(0.6)
+    end = time.time() + timeout
+    while True:
+        dismiss_nags()
+        els = d.xpath(XI(text) if ci else X(text, exact)).all()
+        if els:
+            (els[-1] if last else els[0]).click()
+            time.sleep(0.6)
+            return
+        if time.time() >= end:
+            raise Fail(f'„{text}“ zum Antippen nicht gesehen (nach {timeout} s)')
+        time.sleep(0.5)
 
 
 def tap_any(texts, timeout=10, ci=True):
     end = time.time() + timeout
     while time.time() < end:
+        dismiss_nags()
         for t in texts:
             els = d.xpath(XI(t) if ci else X(t)).all()
             if els:

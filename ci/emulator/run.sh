@@ -9,6 +9,10 @@ log() { echo "[run.sh] $*" | tee -a "$OUT/log.txt"; }
 adb root >/dev/null 2>&1 || true
 sleep 3
 adb wait-for-device
+until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; do sleep 2; done
+# Absturz-/„reagiert nicht“-Dialoge des langsamen Emulators ausblenden.
+adb shell settings put global hide_error_dialogs 1
+adb shell settings put global anr_show_background 0
 
 # Logcat mitschreiben (hilft bei Abstürzen).
 adb logcat -c || true
@@ -38,6 +42,8 @@ adb shell settings put global animator_duration_scale 0
 adb shell settings put system screen_off_timeout 1800000
 adb shell svc power stayon true
 
+# System sich beruhigen lassen (Launcher, Play-Dienste starten nach dem Booten).
+sleep 45
 adb install -r "$MINTA_APK" | tee -a "$OUT/log.txt"
 adb install -r "$LOGIN_APK" | tee -a "$OUT/log.txt"
 
