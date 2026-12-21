@@ -4,10 +4,16 @@ import 'package:material_ui/material_ui.dart';
 import '../../app.dart';
 import '../../core/otp/totp.dart';
 import '../../core/vault/card_info.dart';
+import '../../core/files/file_port.dart';
 import '../../core/vault/entry.dart';
+import '../../core/vault/vault_files.dart';
 import '../../core/vault/vault_contents.dart';
 import '../../theme/minta_colors.dart';
 import '../setup/password_strength.dart';
+import '../scan/crop_screen.dart';
+import '../scan/scan_jobs.dart';
+import '../scan/scan_screen.dart';
+import 'attachments.dart';
 import 'generator_sheet.dart';
 import 'kinds.dart';
 import 'qr_scanner_screen.dart';
@@ -42,6 +48,10 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
       k: TextEditingController(text: widget.existing?.field(k)),
   };
   late String _otp = widget.existing?.otp ?? '';
+  late final List<Attachment> _attachments = [
+    for (final f in widget.existing?.files ?? const []) StoredAttachment(f),
+  ];
+  final _cache = DecryptedCache();
   bool _obscure = true;
   bool _saving = false;
 
@@ -56,6 +66,15 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
     if (_kind == EntryKind.card) {
       _f[F.number]!.text = formatCardNumber(_f[F.number]!.text);
     }
+    if (_kind == EntryKind.document && widget.existing == null) {
+      final n = DateTime.now();
+      String two(int v) => v.toString().padLeft(2, '0');
+      _title.text = 'Scan ${two(n.day)}.${two(n.month)}.${n.year}';
+      // Neues Dokument: gleich mit dem Scannen anfangen.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _scanPages();
+      });
+    }
   }
 
   @override
@@ -66,6 +85,10 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
         ..dispose();
     }
     _otp = '';
+    for (final a in _attachments) {
+      if (a is NewAttachment) a.wipe();
+    }
+    _cache.wipe();
     super.dispose();
   }
 
@@ -76,8 +99,21 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
   }
 
   Future<void> _save() async {
+    if (_kind == EntryKind.file && _title.text.trim().isEmpty && _attachments.isNotEmpty) {
+      _title.text = _attachments.first.name;
+    }
     if (_title.text.trim().isEmpty) {
       showToast(context, 'Bitte einen Titel eingeben.', error: true);
+      return;
+    }
+    if ((_kind == EntryKind.document || _kind == EntryKind.file) && _attachments.isEmpty) {
+      showToast(
+        context,
+        _kind == EntryKind.document
+            ? 'Bitte mindestens eine Seite scannen.'
+            : 'Bitte eine Datei hinzufügen.',
+        error: true,
+      );
       return;
     }
     if (_kind == EntryKind.totp && _otp.isEmpty) {
@@ -97,7 +133,18 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
               ? digitsOnly(e.value.text)
               : e.value.text.trim(),
     };
+    setState(() => _saving = true);
+    final List<FileRef> files;
+    try {
+      files = await storeAttachments(context, _attachments);
+    } on Object catch (e) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      showToast(context, 'Speichern fehlgeschlagen: $e', error: true);
+      return;
+    }
     final entry = base.copyWith(
+      files: files,
       title: _title.text.trim(),
       username: _user.text.trim(),
       password: _pw.text,
@@ -107,7 +154,6 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
       fields: fields,
       updated: now,
     );
-    setState(() => _saving = true);
     try {
       await contents.upsert(entry);
       if (!mounted) return;
@@ -118,6 +164,65 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
       setState(() => _saving = false);
       showToast(context, 'Speichern fehlgeschlagen: $e', error: true);
     }
+  }
+
+  Future<void> _scanPages() async {
+    final pages = await scanPages(context);
+    if (pages == null || !mounted) return;
+    setState(() {
+      for (final p in pages) {
+        _attachments.add(
+          NewAttachment(
+            PickedFile(name: 'Seite ${_attachments.length + 1}.jpg', mime: 'image/jpeg', data: p),
+          ),
+        );
+      }
+    });
+  }
+
+  /// Fotos vom Handy wie Scans behandeln (zuschneiden, Filter).
+  Future<void> _importPages() async {
+    final picked = await pickAttachments(context, imagesOnly: true);
+    for (final a in picked) {
+      if (!mounted) return a.wipe();
+      try {
+        final raw = await prepareFromImage(a.file.data);
+        a.wipe();
+        if (!mounted) return raw.wipe();
+        final page = await cropPage(context, raw);
+        raw.wipe();
+        if (page != null && mounted) {
+          setState(
+            () => _attachments.add(
+              NewAttachment(
+                PickedFile(
+                  name: 'Seite ${_attachments.length + 1}.jpg',
+                  mime: 'image/jpeg',
+                  data: page,
+                ),
+              ),
+            ),
+          );
+        }
+      } on Object catch (e) {
+        if (mounted) showToast(context, '${a.name}: $e', error: true);
+      }
+    }
+  }
+
+  Future<void> _addFiles() async {
+    final picked = await pickAttachments(context);
+    if (picked.isNotEmpty && mounted) setState(() => _attachments.addAll(picked));
+  }
+
+  void _removeAt(int i) => setState(() {
+    final a = _attachments.removeAt(i);
+    if (a is NewAttachment) a.wipe();
+  });
+
+  void _moveLeft(int i) {
+    if (i == 0) return;
+    setState(() => _attachments.insert(i - 1, _attachments.removeAt(i)));
   }
 
   Future<void> _generate() async {
@@ -186,10 +291,15 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
                 EntryKind.totp => 'Dienst (z. B. Bank, GitHub)',
                 EntryKind.card => 'Name der Karte (z. B. Visa Bank)',
                 EntryKind.identity => 'Titel (z. B. Meine ID)',
+                EntryKind.file => 'Titel (leer = Dateiname)',
                 _ => 'Titel',
               },
               icon: Icons.title_rounded,
-              autofocus: isNew && widget.initialOtp == null,
+              autofocus:
+                  isNew &&
+                  widget.initialOtp == null &&
+                  _kind != EntryKind.document &&
+                  _kind != EntryKind.file,
             ),
             ...switch (_kind) {
               EntryKind.password => [
@@ -215,6 +325,8 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
               ],
               EntryKind.card => _cardFields(),
               EntryKind.identity => _identityFields(),
+              EntryKind.document => [_pagesSection()],
+              EntryKind.file => [_filesSection()],
             },
             _field(
               _notes,
@@ -224,6 +336,106 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _pagesSection() {
+    final c = MintaColors.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            _attachments.isEmpty
+                ? 'Noch keine Seiten'
+                : (_attachments.length == 1 ? '1 Seite' : '${_attachments.length} Seiten'),
+            style: TextStyle(color: c.textMuted, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 8),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              childAspectRatio: 0.72,
+            ),
+            itemCount: _attachments.length,
+            itemBuilder: (context, i) => _PageTile(
+              key: ObjectKey(_attachments[i]),
+              number: i + 1,
+              thumb: AttachmentThumb(item: _attachments[i], cache: _cache),
+              onRemove: () => _removeAt(i),
+              onMoveLeft: i == 0 ? null : () => _moveLeft(i),
+            ),
+          ),
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: _scanPages,
+            icon: const Icon(Icons.document_scanner_rounded),
+            label: Text(_attachments.isEmpty ? 'Scannen' : 'Weitere Seiten scannen'),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: _importPages,
+            icon: const Icon(Icons.photo_library_rounded),
+            label: const Text('Foto importieren'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _filesSection() {
+    final c = MintaColors.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (i, a) in _attachments.indexed)
+            Container(
+              key: ObjectKey(a),
+              margin: const EdgeInsets.only(bottom: 8),
+              decoration: BoxDecoration(
+                color: c.surface,
+                border: Border.all(color: c.border),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: ListTile(
+                leading: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: SizedBox.square(
+                    dimension: 44,
+                    child: AttachmentThumb(item: a, cache: _cache),
+                  ),
+                ),
+                title: Text(a.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                subtitle: Text(
+                  a is NewAttachment ? '${formatBytes(a.size)} · neu' : formatBytes(a.size),
+                ),
+                trailing: IconButton(
+                  tooltip: 'Entfernen',
+                  icon: const Icon(Icons.close_rounded),
+                  onPressed: () => _removeAt(i),
+                ),
+              ),
+            ),
+          OutlinedButton.icon(
+            onPressed: _addFiles,
+            icon: const Icon(Icons.add_rounded),
+            label: Text(_attachments.isEmpty ? 'Datei auswählen' : 'Weitere Datei'),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Bis 64 MB pro Datei. Die Datei wird verschlüsselt auf den Stick kopiert; '
+            'das Original auf dem Handy bleibt – lösch es dort, wenn es weg soll.',
+            style: TextStyle(color: c.textMuted, fontSize: 12, height: 1.4),
+          ),
+        ],
       ),
     );
   }
@@ -584,6 +796,91 @@ class _DateFormatter extends TextInputFormatter {
     return TextEditingValue(
       text: text,
       selection: TextSelection.collapsed(offset: text.length),
+    );
+  }
+}
+
+class _PageTile extends StatelessWidget {
+  const _PageTile({
+    super.key,
+    required this.number,
+    required this.thumb,
+    required this.onRemove,
+    this.onMoveLeft,
+  });
+
+  final int number;
+  final Widget thumb;
+  final VoidCallback onRemove;
+  final VoidCallback? onMoveLeft;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = MintaColors.of(context);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(border: Border.all(color: c.border)),
+            child: thumb,
+          ),
+          Positioned(
+            left: 6,
+            bottom: 6,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+              decoration: BoxDecoration(color: c.inverse, borderRadius: BorderRadius.circular(8)),
+              child: Text('$number', style: TextStyle(color: c.onInverse, fontSize: 12)),
+            ),
+          ),
+          Positioned(
+            right: 2,
+            top: 2,
+            child: _MiniButton(
+              icon: Icons.close_rounded,
+              tooltip: 'Seite entfernen',
+              onTap: onRemove,
+            ),
+          ),
+          if (onMoveLeft != null)
+            Positioned(
+              right: 2,
+              bottom: 2,
+              child: _MiniButton(
+                icon: Icons.arrow_back_rounded,
+                tooltip: 'Nach vorne',
+                onTap: onMoveLeft!,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MiniButton extends StatelessWidget {
+  const _MiniButton({required this.icon, required this.tooltip, required this.onTap});
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = MintaColors.of(context);
+    return Material(
+      color: c.surface.withValues(alpha: 0.9),
+      shape: const CircleBorder(),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: Tooltip(
+          message: tooltip,
+          child: Padding(padding: const EdgeInsets.all(5), child: Icon(icon, size: 16)),
+        ),
+      ),
     );
   }
 }

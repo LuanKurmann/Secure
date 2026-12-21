@@ -18,6 +18,12 @@ abstract interface class StickStorage {
   /// Schreibt über eine temporäre Datei und benennt dann um, damit ein
   /// Abziehen mitten im Schreiben die alte Datei nicht zerstört.
   Future<void> write(StickInfo stick, String path, Uint8List data);
+
+  /// Datei löschen; fehlt sie, passiert nichts.
+  Future<void> delete(StickInfo stick, String path);
+
+  /// Dateinamen in einem Ordner (leer, wenn es ihn nicht gibt).
+  Future<List<String>> list(StickInfo stick, String dir);
 }
 
 /// Simulation im Arbeitsspeicher (Debug-Builds und Tests).
@@ -50,5 +56,21 @@ final class SimulatedStickStorage implements StickStorage {
   Future<void> write(StickInfo stick, String path, Uint8List data) async {
     if (!_access.contains(stick.id)) throw StateError('Kein Zugriff.');
     (_files[stick.id] ??= {})[path] = Uint8List.fromList(data);
+  }
+
+  @override
+  Future<void> delete(StickInfo stick, String path) async {
+    if (!_access.contains(stick.id)) throw StateError('Kein Zugriff.');
+    _files[stick.id]?.remove(path);
+  }
+
+  @override
+  Future<List<String>> list(StickInfo stick, String dir) async {
+    final prefix = '$dir/';
+    return [
+      for (final p in (_files[stick.id] ?? const {}).keys)
+        if (p.startsWith(prefix) && !p.substring(prefix.length).contains('/'))
+          p.substring(prefix.length),
+    ];
   }
 }

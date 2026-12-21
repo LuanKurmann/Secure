@@ -3,9 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../app.dart';
 import '../../core/vault/card_info.dart';
 import '../../core/vault/entry.dart';
+import '../../core/vault/vault_files.dart';
 import '../../theme/minta_colors.dart';
 import '../setup/password_strength.dart';
+import '../scan/scan_jobs.dart';
+import 'attachments.dart';
 import 'entry_form_screen.dart';
+import 'kinds.dart';
 import 'totp_view.dart';
 import 'widgets.dart';
 
@@ -22,6 +26,14 @@ class EntryDetailScreen extends StatefulWidget {
 
 class _EntryDetailScreenState extends State<EntryDetailScreen> {
   bool _revealed = false;
+  final _cache = DecryptedCache();
+  int _page = 0;
+
+  @override
+  void dispose() {
+    _cache.wipe();
+    super.dispose();
+  }
 
   Future<void> _copy(String label, String value) async {
     await MintaScope.of(context).clipboard.copySecret(value);
@@ -113,6 +125,8 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
                 EntryKind.totp => _totp(entry),
                 EntryKind.card => _card(entry),
                 EntryKind.identity => _identity(entry),
+                EntryKind.document => _document(entry),
+                EntryKind.file => _fileList(entry),
               },
               const SizedBox(height: 16),
               Text(
@@ -264,6 +278,135 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
     ),
     ..._notesCard(e),
   ];
+
+  List<Widget> _document(VaultEntry e) {
+    final c = MintaColors.of(context);
+    final pages = e.files;
+    if (pages.isEmpty) return const [];
+    final page = _page.clamp(0, pages.length - 1);
+    return [
+      AspectRatio(
+        aspectRatio: 0.72,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(18),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: c.surface,
+              border: Border.all(color: c.border),
+            ),
+            child: PageView.builder(
+              itemCount: pages.length,
+              onPageChanged: (i) => setState(() => _page = i),
+              itemBuilder: (context, i) => GestureDetector(
+                onTap: () => _openViewer(pages, i),
+                child: VaultImage(file: pages[i], cache: _cache, fit: BoxFit.contain),
+              ),
+            ),
+          ),
+        ),
+      ),
+      const SizedBox(height: 10),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          for (var i = 0; i < pages.length && i < 12; i++)
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              margin: const EdgeInsets.symmetric(horizontal: 3),
+              width: i == page ? 18 : 6,
+              height: 6,
+              decoration: BoxDecoration(
+                color: i == page ? c.mintStrong : c.border,
+                borderRadius: BorderRadius.circular(3),
+              ),
+            ),
+        ],
+      ),
+      const SizedBox(height: 4),
+      Center(
+        child: Text(
+          'Seite ${page + 1} von ${pages.length} · antippen zum Vergrößern',
+          style: TextStyle(color: c.textMuted, fontSize: 12),
+        ),
+      ),
+      const SizedBox(height: 16),
+      FilledButton.icon(
+        onPressed: () => exportPlain(
+          context,
+          name: '${_safeName(e.title)}.pdf',
+          mime: 'application/pdf',
+          bytes: () async {
+            final jpgs = [for (final f in pages) await _cache.load(context, f)];
+            return pagesToPdf(jpgs);
+          },
+        ),
+        icon: const Icon(Icons.picture_as_pdf_rounded),
+        label: const Text('Als PDF exportieren'),
+      ),
+      ..._notesCard(e),
+    ];
+  }
+
+  List<Widget> _fileList(VaultEntry e) {
+    final c = MintaColors.of(context);
+    return [
+      for (final f in e.files)
+        Container(
+          margin: const EdgeInsets.only(bottom: 8),
+          decoration: BoxDecoration(
+            color: c.surface,
+            border: Border.all(color: c.border),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: ListTile(
+            onTap: f.isImage
+                ? () => _openViewer(
+                    e.files.where((x) => x.isImage).toList(),
+                    e.files.where((x) => x.isImage).toList().indexOf(f),
+                  )
+                : null,
+            leading: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: SizedBox.square(
+                dimension: 48,
+                child: AttachmentThumb(item: StoredAttachment(f), cache: _cache),
+              ),
+            ),
+            title: Text(f.name, maxLines: 2, overflow: TextOverflow.ellipsis),
+            subtitle: Text(formatBytes(f.size)),
+            trailing: IconButton(
+              tooltip: 'Exportieren',
+              icon: const Icon(Icons.ios_share_rounded),
+              onPressed: () => exportPlain(
+                context,
+                name: f.name,
+                mime: f.mime,
+                bytes: () => _cache.load(context, f),
+              ),
+            ),
+          ),
+        ),
+      const SizedBox(height: 4),
+      Text(
+        'Bilder lassen sich hier ansehen. Andere Dateien (z. B. PDF) öffnest du nach dem '
+        'Export mit einer passenden App.',
+        style: TextStyle(color: c.textMuted, fontSize: 12, height: 1.4),
+      ),
+      ..._notesCard(e),
+    ];
+  }
+
+  void _openViewer(List<FileRef> images, int start) => Navigator.push<void>(
+    context,
+    MaterialPageRoute(
+      builder: (_) => _ImageViewer(images: images, start: start, cache: _cache),
+    ),
+  );
+
+  static String _safeName(String s) {
+    final t = s.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_').trim();
+    return t.isEmpty ? 'Minta-Dokument' : t;
+  }
 
   List<Widget> _expiryHint(String expiry) {
     final c = MintaColors.of(context);
@@ -527,6 +670,52 @@ class PaymentCardView extends StatelessWidget {
                 ],
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Vollbild mit Zoomen und Wischen.
+class _ImageViewer extends StatefulWidget {
+  const _ImageViewer({required this.images, required this.start, required this.cache});
+
+  final List<FileRef> images;
+  final int start;
+  final DecryptedCache cache;
+
+  @override
+  State<_ImageViewer> createState() => _ImageViewerState();
+}
+
+class _ImageViewerState extends State<_ImageViewer> {
+  late int _i = widget.start;
+  late final _pages = PageController(initialPage: widget.start);
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        title: Text('${_i + 1} / ${widget.images.length}'),
+      ),
+      body: PageView.builder(
+        controller: _pages,
+        itemCount: widget.images.length,
+        onPageChanged: (i) => setState(() => _i = i),
+        itemBuilder: (context, i) => InteractiveViewer(
+          maxScale: 6,
+          child: Center(
+            child: VaultImage(file: widget.images[i], cache: widget.cache, fit: BoxFit.contain),
           ),
         ),
       ),

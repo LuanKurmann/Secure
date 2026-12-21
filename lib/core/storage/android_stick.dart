@@ -59,6 +59,14 @@ final class AndroidStick implements StickMonitor, StickStorage, StickDiagnostics
       _methods.invokeMethod<void>('write', {'id': stick.id, 'path': path, 'data': data});
 
   @override
+  Future<void> delete(StickInfo stick, String path) =>
+      _methods.invokeMethod<void>('delete', {'id': stick.id, 'path': path});
+
+  @override
+  Future<List<String>> list(StickInfo stick, String dir) async =>
+      (await _methods.invokeListMethod<String>('list', {'id': stick.id, 'path': dir})) ?? const [];
+
+  @override
   Future<void> dispose() async {
     await _sub.cancel();
     await _controller.close();

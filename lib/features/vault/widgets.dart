@@ -66,6 +66,11 @@ class EntryTile extends StatelessWidget {
         entry.field(F.docType),
         entry.field(F.name),
       ].where((s) => s.isNotEmpty).join(' · '),
+      EntryKind.document => entry.files.length == 1 ? '1 Seite' : '${entry.files.length} Seiten',
+      EntryKind.file => [
+        entry.files.length == 1 ? entry.files.single.name : '${entry.files.length} Dateien',
+        formatBytes(entry.files.fold(0, (a, f) => a + f.size)),
+      ].join(' · '),
     };
     final expiry = switch (entry.kind) {
       EntryKind.card || EntryKind.identity => expiryState(entry.field(F.expiry)),

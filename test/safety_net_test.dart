@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:minta/core/crypto/dart_vault_crypto.dart';
 import 'package:minta/core/crypto/vault_crypto.dart';
@@ -8,6 +10,7 @@ import 'package:minta/core/vault/entry.dart';
 import 'package:minta/core/vault/recovery_phrase.dart';
 import 'package:minta/core/vault/vault.dart';
 import 'package:minta/core/vault/vault_contents.dart';
+import 'package:minta/core/vault/vault_files.dart';
 import 'package:minta/core/vault/vault_header.dart';
 import 'package:minta/core/vault/vault_index.dart';
 import 'package:minta/core/vault/vault_repository.dart';
@@ -91,7 +94,10 @@ void main() {
       timedOut = false;
     });
 
+    var pre = (objects: <String, Uint8List>{}, have: <String>{});
     BackupSync start({Duration window = const Duration(seconds: 60)}) => sync = BackupSync(
+      originObjects: pre.objects,
+      originHave: pre.have,
       origin: origin,
       originHeader: created.header.serialize(),
       vault: created.vault,
@@ -193,6 +199,69 @@ void main() {
       await until(SyncStep.done);
       final copy = await VaultContents.load(created.vault, repo, backup);
       expect(copy.entries, hasLength(2));
+    });
+
+    test('Dateien werden mitkopiert, verwaiste entfernt', () async {
+      final f1 = await contents.files.put('a.jpg', 'image/jpeg', Uint8List.fromList([1, 2, 3]));
+      final now = DateTime.utc(2026, 12, 21);
+      await contents.upsert(
+        VaultEntry(
+          id: VaultContents.newId(),
+          kind: EntryKind.document,
+          title: 'Scan',
+          files: [f1],
+          created: now,
+          updated: now,
+        ),
+      );
+      // Auf dem Backup liegt noch eine alte, nicht mehr benutzte Datei.
+      storage.preload(backup.id, {'${VaultFiles.dir}/${'0' * 32}.bin': Uint8List(10)});
+      pre = await BackupSync.readObjects(repo, origin, contents.referencedFiles);
+      expect(pre.objects.keys, [f1.id]);
+      start();
+      sync.onStick(null);
+      sync.onStick(backup);
+      await until(SyncStep.done);
+      expect(await storage.list(backup, VaultFiles.dir), ['${f1.id}.bin']);
+
+      final copy = await VaultContents.load(created.vault, repo, backup);
+      final doc = copy.entries.firstWhere((e) => e.kind == EntryKind.document);
+      expect(await copy.files.get(doc.files.single), [1, 2, 3]);
+    });
+
+    test('neuerer Backup mit neuer Datei: kommt auf den Haupt-Stick', () async {
+      // Backup-Stick: gleicher Tresor, neuere Version mit einer zusätzlichen Datei.
+      storage.preload(backup.id, {VaultRepository.headerPath: created.header.serialize()});
+      final onBackup = await VaultContents.load(created.vault, repo, backup);
+      final f = await onBackup.files.put('neu.pdf', 'application/pdf', Uint8List.fromList([9, 9]));
+      final now = DateTime.utc(2026, 12, 21);
+      final entries = [
+        ...contents.entries,
+        VaultEntry(
+          id: VaultContents.newId(),
+          kind: EntryKind.file,
+          title: 'PDF',
+          files: [f],
+          created: now,
+          updated: now,
+        ),
+      ];
+      await repo.writeIndex(
+        backup,
+        await VaultIndexCodec.encode(created.vault, contents.version + 3, entries),
+      );
+      pre = await BackupSync.readObjects(repo, origin, contents.referencedFiles);
+      start();
+      sync.onStick(null);
+      sync.onStick(backup);
+      await until(SyncStep.confirmDirection);
+      await sync.chooseTheirs(true);
+      await until(SyncStep.reinsertOrigin);
+      sync.onStick(null);
+      sync.onStick(origin);
+      await until(SyncStep.done);
+      expect(await contents.files.get(f), [9, 9]);
+      expect(contents.entries, hasLength(3));
     });
 
     test('Zeitfenster abgelaufen → sperren', () async {

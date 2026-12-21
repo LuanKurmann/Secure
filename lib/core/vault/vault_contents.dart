@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import '../storage/stick_monitor.dart';
 import 'entry.dart';
 import 'vault.dart';
+import 'vault_files.dart';
 import 'vault_index.dart';
 import 'vault_repository.dart';
 
@@ -49,13 +50,34 @@ final class VaultContents extends ChangeNotifier {
     return List.generate(16, (_) => r.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
   }
 
-  Future<void> upsert(VaultEntry entry) => _commit((list) {
-    final i = list.indexWhere((e) => e.id == entry.id);
-    if (i >= 0) list.removeAt(i);
-    list.insert(0, entry);
-  });
+  /// Verschlüsselte Dateien dieses Tresors.
+  late final files = VaultFiles(_vault, _repo, _stick);
 
-  Future<void> delete(String id) => _commit((list) => list.removeWhere((e) => e.id == id));
+  /// Speichert; Dateien, die der Eintrag nicht mehr hat, werden danach gelöscht.
+  Future<void> upsert(VaultEntry entry) async {
+    final before = byId(entry.id)?.files ?? const <FileRef>[];
+    await _commit((list) {
+      final i = list.indexWhere((e) => e.id == entry.id);
+      if (i >= 0) list.removeAt(i);
+      list.insert(0, entry);
+    });
+    final keep = {for (final f in entry.files) f.id};
+    await files.remove(before.map((f) => f.id).where((id) => !keep.contains(id)));
+  }
+
+  /// Erst aus dem Index, dann die Dateien (stürzt es dazwischen ab, bleiben
+  /// nur verwaiste, verschlüsselte Objekte zurück).
+  Future<void> delete(String id) async {
+    final gone = byId(id)?.files ?? const <FileRef>[];
+    await _commit((list) => list.removeWhere((e) => e.id == id));
+    await files.remove(gone.map((f) => f.id));
+  }
+
+  /// Alle Objekt-IDs, auf die der Index verweist.
+  Set<String> get referencedFiles => {
+    for (final e in _entries)
+      for (final f in e.files) f.id,
+  };
 
   /// Änderung anwenden → speichern → erst dann übernehmen. Schlägt das
   /// Schreiben fehl, bleibt alles wie vorher und der Fehler geht an den Aufrufer.

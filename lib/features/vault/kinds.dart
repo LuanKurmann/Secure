@@ -10,6 +10,8 @@ extension KindInfo on EntryKind {
     EntryKind.totp => '2FA-Code',
     EntryKind.card => 'Karte',
     EntryKind.identity => 'Ausweis',
+    EntryKind.document => 'Dokument',
+    EntryKind.file => 'Datei',
   };
 
   String get newTitle => switch (this) {
@@ -18,6 +20,8 @@ extension KindInfo on EntryKind {
     EntryKind.totp => 'Neuer 2FA-Code',
     EntryKind.card => 'Neue Karte',
     EntryKind.identity => 'Neuer Ausweis',
+    EntryKind.document => 'Neues Dokument',
+    EntryKind.file => 'Neue Datei',
   };
 
   String get addHint => switch (this) {
@@ -26,6 +30,8 @@ extension KindInfo on EntryKind {
     EntryKind.totp => 'Einmal-Codes per QR-Code oder Schlüssel',
     EntryKind.card => 'Kredit-, Debit- oder Kundenkarte',
     EntryKind.identity => 'ID, Pass, Führerausweis, Versicherung',
+    EntryKind.document => 'Papier scannen – mehrseitig, gerade gezogen',
+    EntryKind.file => 'PDF, Foto oder andere Datei vom Handy',
   };
 
   IconData get icon => switch (this) {
@@ -34,6 +40,8 @@ extension KindInfo on EntryKind {
     EntryKind.totp => Icons.timer_rounded,
     EntryKind.card => Icons.credit_card_rounded,
     EntryKind.identity => Icons.badge_rounded,
+    EntryKind.document => Icons.document_scanner_rounded,
+    EntryKind.file => Icons.attach_file_rounded,
   };
 }
 
@@ -77,6 +85,18 @@ final class EntryCategory {
     kinds: [EntryKind.card, EntryKind.identity],
     emptyTitle: 'Noch keine Karten oder Ausweise',
   );
+  static const documents = EntryCategory(
+    label: 'Dokumente',
+    icon: Icons.description_rounded,
+    kinds: [EntryKind.document],
+    emptyTitle: 'Noch keine Dokumente',
+  );
+  static const files = EntryCategory(
+    label: 'Dateien',
+    icon: Icons.folder_rounded,
+    kinds: [EntryKind.file],
+    emptyTitle: 'Noch keine Dateien',
+  );
   static const otp = EntryCategory(
     label: '2FA',
     icon: Icons.timer_rounded,
@@ -84,4 +104,11 @@ final class EntryCategory {
     emptyTitle: 'Noch keine 2FA-Codes',
     includeOtp: true,
   );
+}
+
+/// `1536000` → `1,5 MB`.
+String formatBytes(int n) {
+  if (n < 1024) return '$n B';
+  if (n < 1024 * 1024) return '${(n / 1024).toStringAsFixed(0)} KB';
+  return '${(n / 1024 / 1024).toStringAsFixed(1).replaceAll('.', ',')} MB';
 }

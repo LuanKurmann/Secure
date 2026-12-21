@@ -6,7 +6,10 @@ import 'package:minta/core/crypto/dart_vault_crypto.dart';
 import 'package:minta/core/crypto/vault_crypto.dart';
 import 'package:minta/core/storage/stick_monitor.dart';
 import 'package:minta/core/storage/stick_storage.dart';
+import 'package:minta/core/files/file_port.dart';
+import 'package:minta/core/scan/scan_image.dart';
 import 'package:minta/core/vault/entry.dart';
+import 'package:minta/core/vault/vault_files.dart';
 import 'package:minta/core/vault/vault.dart';
 import 'package:minta/core/vault/vault_repository.dart';
 
@@ -177,7 +180,7 @@ void main() {
     }
 
     await unlock();
-    expect(find.text('0 Einträge'), findsNWidgets(4));
+    expect(find.text('0 Einträge'), findsNWidgets(6));
 
     // Anlegen über +
     await tester.tap(find.byTooltip('Neu'));
@@ -373,5 +376,103 @@ void main() {
     await tester.enterText(find.byType(TextField), 'muster');
     await tester.pumpAndSettle();
     expect(find.text('Testkarte'), findsOneWidget);
+  });
+
+  testWidgets('Datei und gescanntes Dokument: speichern, ansehen, als PDF exportieren', (
+    tester,
+  ) async {
+    final e = _env();
+    addTearDown(e.services.dispose);
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final port = e.services.files as FakeFilePort;
+
+    // Testbild: helles Blatt auf dunklem Grund.
+    final photo = Rgb(300, 400);
+    for (var y = 0; y < 400; y++) {
+      for (var x = 0; x < 300; x++) {
+        final paper = x > 40 && x < 260 && y > 50 && y < 350;
+        final v = paper ? (y % 30 < 3 ? 30 : 230) : 40;
+        photo.data.fillRange((y * 300 + x) * 3, (y * 300 + x) * 3 + 3, v);
+      }
+    }
+    final jpg = encodeJpeg(photo);
+
+    await tester.pumpWidget(MintaApp(services: e.services));
+    await _tapAndWait(tester, 'Tresor-Stick simulieren');
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), SimulatedStickStorage.demoPassword);
+    await tester.pump();
+    await _tapAndWait(tester, 'Entsperren', ms: 300);
+    await _waitFor(tester, find.text('Alles durchsuchen'));
+
+    // --- Datei ---
+    await tester.tap(find.byTooltip('Neu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Datei'));
+    await tester.pumpAndSettle();
+    port.toPick.add(
+      PickedFile(name: 'Vertrag.pdf', mime: 'application/pdf', data: Uint8List.fromList([1, 2, 3])),
+    );
+    await _tapAndWait(tester, 'Datei auswählen', ms: 100);
+    await tester.pumpAndSettle();
+    expect(find.text('Vertrag.pdf'), findsOneWidget);
+    await _tapAndWait(tester, 'Speichern', ms: 300);
+    await _waitFor(tester, find.byTooltip('Bearbeiten'));
+    expect(find.text('Vertrag.pdf'), findsWidgets, reason: 'Titel = Dateiname');
+    final fileEntry = e.services.lock.contents!.entries.single;
+    expect(fileEntry.kind, EntryKind.file);
+    final raw = await e.storage.read(
+      e.services.lock.stick!,
+      VaultFiles.pathOf(fileEntry.files.single.id),
+    );
+    expect(raw, isNotNull);
+
+    // Export mit Bestätigung
+    await tester.tap(find.byTooltip('Exportieren'));
+    await tester.pumpAndSettle();
+    expect(find.text('Unverschlüsselt exportieren?'), findsOneWidget);
+    await _tapAndWait(tester, 'Exportieren', ms: 300);
+    await tester.pumpAndSettle();
+    expect(port.saved.single.data, [1, 2, 3]);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    // --- Dokument: Scanner öffnet sich (ohne Kamera), zurück, Foto importieren ---
+    await tester.tap(find.byTooltip('Neu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Dokument'));
+    await tester.pump();
+    await _tapAndWait(tester, 'Dokument', ms: 300); // Dialog-Schließen/Scanner-Start abwarten
+    await _waitFor(tester, find.textContaining('Kamera'));
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Noch keine Seiten'), findsOneWidget);
+
+    port.toPick.add(PickedFile(name: 'foto.jpg', mime: 'image/jpeg', data: jpg));
+    await tester.ensureVisible(find.text('Foto importieren'));
+    await _tapAndWait(tester, 'Foto importieren', ms: 1500);
+    await _waitFor(tester, find.text('Seite übernehmen'));
+    await _tapAndWait(tester, 'Seite übernehmen', ms: 1500);
+    await _waitFor(tester, find.text('1 Seite'));
+
+    await _tapAndWait(tester, 'Speichern', ms: 500);
+    await _waitFor(tester, find.text('Als PDF exportieren'));
+    final doc = e.services.lock.contents!.entries.firstWhere((x) => x.kind == EntryKind.document);
+    expect(doc.files, hasLength(1));
+    expect(doc.title, startsWith('Scan '));
+
+    await tester.ensureVisible(find.text('Als PDF exportieren'));
+    await tester.tap(find.text('Als PDF exportieren'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Exportieren'));
+    for (var i = 0; i < 60 && port.saved.length < 2; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    }
+    expect(port.saved, hasLength(2), reason: 'PDF-Export fehlt');
+    expect(port.saved.last.mime, 'application/pdf');
+    expect(String.fromCharCodes(port.saved.last.data.take(8)), '%PDF-1.4');
   });
 }

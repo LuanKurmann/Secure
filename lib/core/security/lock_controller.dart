@@ -76,6 +76,18 @@ final class LockController extends ChangeNotifier with WidgetsBindingObserver {
     return _monitor.current == null ? VaultLockState.noStick : _state;
   }
 
+  /// Führt [action] aus, während Minta kurz einen Android-Dialog zeigt
+  /// (Datei-Auswahl). Solange sperrt das Verlassen der App nicht; der Stick
+  /// sperrt weiterhin sofort beim Abziehen.
+  Future<T> whileExternal<T>(Future<T> Function() action) async {
+    _externalActivity = true;
+    try {
+      return await action();
+    } finally {
+      _externalActivity = false;
+    }
+  }
+
   /// Sync-Modus starten: Ab jetzt sperrt Abziehen 60 s lang nicht.
   Future<void> startSync() async {
     final s = stick;
@@ -84,7 +96,12 @@ final class LockController extends ChangeNotifier with WidgetsBindingObserver {
     if (s == null || v == null || c == null || _sync != null) return;
     final header = await repository.storage.read(s, VaultRepository.headerPath);
     if (header == null || _vault != v) return;
+    // Verschlüsselte Dateien vorab lesen: beim Abgleich steckt nur ein Stick.
+    final pre = await BackupSync.readObjects(repository, s, c.referencedFiles);
+    if (_vault != v) return;
     _sync = BackupSync(
+      originObjects: pre.objects,
+      originHave: pre.have,
       origin: s,
       originHeader: header,
       vault: v,
@@ -201,7 +218,8 @@ final class LockController extends ChangeNotifier with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.hidden || state == AppLifecycleState.paused) {
-      // Einzige Ausnahme: Android-Auswahldialog für den Backup-Stick.
+      // Ausnahme: ein von Minta selbst geöffneter Android-Dialog
+      // (Stick-Freigabe, Datei auswählen/speichern).
       if (_externalActivity) return;
       if (_vault != null) lock(LockReason.appLeft);
     }

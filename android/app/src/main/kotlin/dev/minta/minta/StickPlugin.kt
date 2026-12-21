@@ -319,6 +319,25 @@ class StickPlugin(
             ?: throw IllegalStateException("Umbenennen fehlgeschlagen")
     }
 
+    private fun delete(id: String, path: String) {
+        val tree = treeUri(id) ?: throw IllegalStateException("Kein Zugriff auf den Stick")
+        val docId = resolve(tree, id, path.split('/'), false) ?: return
+        DocumentsContract.deleteDocument(
+            activity.contentResolver, DocumentsContract.buildDocumentUriUsingTree(tree, docId),
+        )
+    }
+
+    private fun list(id: String, path: String): List<String> {
+        val tree = treeUri(id) ?: throw IllegalStateException("Kein Zugriff auf den Stick")
+        val dirId = resolve(tree, id, path.split('/'), false) ?: return emptyList()
+        val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, dirId)
+        val names = mutableListOf<String>()
+        activity.contentResolver.query(
+            children, arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null,
+        )?.use { c -> while (c.moveToNext()) names.add(c.getString(0)) }
+        return names
+    }
+
     // ---- Kanal -----------------------------------------------------------
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
@@ -332,6 +351,11 @@ class StickPlugin(
                 write(id!!, call.argument<String>("path")!!, call.argument<ByteArray>("data")!!)
                 null
             }
+            "delete" -> background(result) {
+                delete(id!!, call.argument<String>("path")!!)
+                null
+            }
+            "list" -> background(result) { list(id!!, call.argument<String>("path")!!) }
             else -> result.notImplemented()
         }
     }

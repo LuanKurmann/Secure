@@ -182,6 +182,16 @@ Die UI spricht nur mit `VaultCrypto`. Der Wechsel auf Rust ändert keine UI-Zeil
 - **Grenze:** Wer eine ältere `index.bin` zurückkopiert, setzt den Tresor auf einen alten Stand
   zurück. Erkennbar wird das erst mit einem zweiten Ort, dem Backup-Stick.
 
+### 5.0 Dateien (`MINTA/objects/`)
+
+- Jede Datei/Seite ist ein eigenes Objekt `MINTA/objects/<128-Bit-ID>.bin`:
+  `MINTAOB1` ‖ versiegelt(Länge u64 ‖ Daten ‖ Füllnullen), eigener DEK, AAD bindet an Tresor + ID.
+- Größenklassen: bis 1 MiB in 64-KiB-Schritten, darüber ganze MiB. Sichtbar bleibt die ungefähre
+  Größe und Anzahl der Objekte, nicht Name, Typ oder Inhalt. Max. 64 MB pro Datei (alles im RAM).
+- Objekte sind unveränderlich. Reihenfolge beim Speichern: erst Objekte schreiben, dann Index;
+  beim Löschen erst Index, dann Objekte. Ein Absturz hinterlässt höchstens verwaiste Objekte,
+  die der Abgleich aufräumt.
+
 ### 5.1 Backup-Stick (Sync-Modus)
 
 - Start aus „Sicherheit → Jetzt abgleichen“ bei offenem Tresor. Der Schlüssel bleibt im
@@ -195,6 +205,10 @@ Die UI spricht nur mit `VaultCrypto`. Der Wechsel auf Rust ändert keine UI-Zeil
   - gleicher Tresor, **neuer** → Nachfrage. „Neueren Stand übernehmen“: Haupt-Stick wieder
     anstecken, sein Index wird ersetzt. „Diesen Stand behalten“: der Backup-Stick wird überschrieben.
 - Der Kopf wird 1:1 kopiert, also gelten auf beiden Sticks dasselbe Passwort und dieselben Wörter.
+- Dateien: Weil immer nur ein Stick steckt, werden vor dem Abziehen alle (verschlüsselten)
+  Objekte des Haupt-Sticks in den Arbeitsspeicher gelesen. Auf dem Ziel werden fehlende Objekte
+  geschrieben, dann Kopf und Index, dann nicht mehr benutzte Objekte gelöscht. Bei großen
+  Tresoren braucht das entsprechend RAM und Zeit; ein schrittweiser Abgleich ist offen.
 - **Grenze:** Auf beiden Sticks getrennt gemachte Änderungen werden nicht zusammengeführt; die
   höhere Version gewinnt bzw. der Mensch entscheidet. Zusammenführen pro Eintrag ist offen.
 
@@ -224,6 +238,18 @@ Desktop-Dateisystem.
   Domain (Digital Asset Links). Das Einfüllen öffnet eine Minta-Activity (Passwort + Stick).
 - **Scanner/OCR:** CameraX + Kantenerkennung (OpenCV) + ML Kit Text Recognition im
   „bundled“-Modus (Modell in der App, kein Netz). Bilder bleiben nur im RAM.
+- **Scanner:** Bild direkt aus dem CameraX-Datenstrom (YUV, 4K-Vorgabe) – es entsteht keine
+  Datei auf dem Handy. Verarbeitung in reinem Dart in Isolaten: YUV→RGB mit Drehung,
+  Blatterkennung (verkleinern, Otsu-Schwelle, größte helle Fläche, Extrempunkte der Diagonalen),
+  perspektivisches Geradeziehen (Homographie, bilinear, max. 2400 px), Filter „Dokument“
+  (Hintergrund-Helligkeit je 16-px-Zelle schätzen → Papier weiß, Schrift kräftig), „Farbe“,
+  „Original“. Ecken lassen sich von Hand verschieben. Seiten werden als JPEG gespeichert.
+  Texterkennung (OCR) folgt.
+- **Dateien:** Import über `ACTION_OPEN_DOCUMENT`, Export über `ACTION_CREATE_DOCUMENT`
+  (`FilePort.kt`), nur auf ausdrücklichen Wunsch und mit Warnhinweis „unverschlüsselt“.
+  Während dieser Dialoge sperrt das Verlassen der App nicht (`LockController.whileExternal`);
+  das Abziehen des Sticks sperrt weiterhin sofort. PDF-Export mit eigenem Mini-PDF-Schreiber
+  (JPEG-Seiten, keine Metadaten).
 - **QR-Codes (2FA):** Kamera-Plugin `camera` (CameraX) + `zxing2` (reines Dart, kein Google-Dienst,
   kein Modell-Download). Ausgewertet wird nur der Helligkeitskanal, alle 250 ms in einem eigenen
   Isolate; Bilder werden nie gespeichert. Die Kamera-Berechtigung fragt Android beim ersten Scannen.
@@ -284,6 +310,8 @@ test/                          Unit- und Widget-Tests
 | 2FA-Code | `otpauth://totp/…` (RFC 6238, SHA-1/256/512, 6–8 Stellen) | Schlüssel |
 | Karte | Inhaber, Nummer (Luhn-Prüfung, Kartenart), Ablauf, CVC, PIN | Nummer, CVC, PIN |
 | Ausweis | Art, Name, Nummer, Geburtsdatum, Ausstellung, Ablauf, Behörde | Nummer |
+| Dokument | gescannte Seiten (JPEG-Objekte), Notiz | Seiten |
+| Datei | beliebige Dateien (Objekte) mit Name und Typ | Inhalt |
 
 - 2FA wird als `otpauth://`-URI gespeichert, damit ein späterer Export mit anderen Apps kompatibel ist.
   HOTP und Google-Authenticator-Sammelexporte (`otpauth-migration://`) werden noch abgelehnt.

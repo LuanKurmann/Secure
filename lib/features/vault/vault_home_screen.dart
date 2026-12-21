@@ -22,11 +22,11 @@ final _categories = [
     EntryCategory.passwords,
     EntryCategory.otp,
     EntryCategory.cards,
+    EntryCategory.documents,
+    EntryCategory.files,
     EntryCategory.notes,
   ])
     _Category(c.label, c.icon, c),
-  const _Category('Dokumente', Icons.description_rounded),
-  const _Category('Dateien', Icons.folder_rounded),
 ];
 
 /// Startseite des offenen Tresors: Suche, Status, Kategorien, zuletzt geändert.

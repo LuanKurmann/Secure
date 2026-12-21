@@ -69,6 +69,8 @@ class _QrScannerScreenState extends State<QrScannerScreen> with SingleTickerProv
                   'erlauben oder den Schlüssel von Hand eingeben.'
             : 'Kamera konnte nicht gestartet werden (${e.code}).',
       );
+    } on Object catch (e) {
+      if (mounted) setState(() => _error = 'Kamera ist nicht verfügbar ($e).');
     }
   }
 

@@ -1,7 +1,7 @@
 name: minta
 description: "Minta – Passwort- und Dokumenten-Tresor auf dem USB-Stick."
 publish_to: 'none'
-version: 0.5.0+6
+version: 0.6.0+7
 
 environment:
   sdk: ^3.14.3
@@ -11,6 +11,7 @@ dependencies:
   cryptography: ^2.9.0
   flutter:
     sdk: flutter
+  image: ^4.13.1
   material_ui: ^1.1.0
   zxing2: ^0.2.4
 

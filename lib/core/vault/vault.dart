@@ -185,7 +185,12 @@ final class UnlockedVault {
         aad: _aad(_Ctx.dek, objectId, version),
       );
       final data = await _crypto.seal(dek, plaintext, aad: _aad(_Ctx.object, objectId, version));
-      return Uint8List.fromList([wrapped.length >> 8, wrapped.length & 0xff, ...wrapped, ...data]);
+      return (BytesBuilder(copy: false)
+            ..addByte(wrapped.length >> 8)
+            ..addByte(wrapped.length & 0xff)
+            ..add(wrapped)
+            ..add(data))
+          .takeBytes();
     } finally {
       dek.wipe();
     }

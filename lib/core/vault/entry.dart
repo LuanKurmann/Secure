@@ -1,5 +1,7 @@
-/// Art eines Eintrags. Dokumente und Dateien folgen.
-enum EntryKind { password, note, totp, card, identity }
+import 'vault_files.dart';
+
+/// Art eines Eintrags.
+enum EntryKind { password, note, totp, card, identity, document, file }
 
 /// Feldnamen für Karten und Ausweise (in [VaultEntry.fields]).
 abstract final class F {
@@ -39,6 +41,7 @@ final class VaultEntry {
     this.notes = '',
     this.otp = '',
     this.fields = const {},
+    this.files = const [],
   });
 
   /// 128 Bit zufällig, hex.
@@ -57,6 +60,9 @@ final class VaultEntry {
 
   /// Zusatzfelder für Karten und Ausweise, siehe [F].
   final Map<String, String> fields;
+
+  /// Verschlüsselte Dateien: Seiten eines Scans (Bilder) oder Anhänge.
+  final List<FileRef> files;
   final DateTime created;
   final DateTime updated;
 
@@ -68,6 +74,7 @@ final class VaultEntry {
     String? notes,
     String? otp,
     Map<String, String>? fields,
+    List<FileRef>? files,
     DateTime? updated,
   }) => VaultEntry(
     id: id,
@@ -80,6 +87,7 @@ final class VaultEntry {
     notes: notes ?? this.notes,
     otp: otp ?? this.otp,
     fields: fields ?? this.fields,
+    files: files ?? this.files,
     updated: updated ?? this.updated,
   );
 
@@ -94,7 +102,8 @@ final class VaultEntry {
         has(username) ||
         has(url) ||
         has(notes) ||
-        fields.entries.any((f) => !F.secret.contains(f.key) && has(f.value));
+        fields.entries.any((f) => !F.secret.contains(f.key) && has(f.value)) ||
+        files.any((f) => has(f.name));
   }
 
   /// Domain für die Anzeige, z. B. `bank.ch` aus `https://www.bank.ch/login`.
@@ -120,6 +129,7 @@ final class VaultEntry {
         for (final f in fields.entries)
           if (f.value.isNotEmpty) f.key: f.value,
       },
+    if (files.isNotEmpty) 'files': [for (final f in files) f.toJson()],
     'created': created.toUtc().toIso8601String(),
     'updated': updated.toUtc().toIso8601String(),
   };
@@ -137,6 +147,10 @@ final class VaultEntry {
       for (final f in ((j['f'] as Map<String, Object?>?) ?? const {}).entries)
         f.key: f.value! as String,
     },
+    files: [
+      for (final f in (j['files'] as List<Object?>?) ?? const [])
+        FileRef.fromJson(f! as Map<String, Object?>),
+    ],
     created: DateTime.parse(j['created']! as String),
     updated: DateTime.parse(j['updated']! as String),
   );

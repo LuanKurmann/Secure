@@ -140,4 +140,8 @@ final class _FailingStorage implements StickStorage {
   @override
   Future<void> write(StickInfo stick, String path, Uint8List data) =>
       fail ? Future.error(StateError('Stick voll')) : inner.write(stick, path, data);
+  @override
+  Future<void> delete(StickInfo stick, String path) => inner.delete(stick, path);
+  @override
+  Future<List<String>> list(StickInfo stick, String dir) => inner.list(stick, dir);
 }

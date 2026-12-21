@@ -7,6 +7,7 @@ import '../storage/stick_storage.dart';
 import 'entry.dart';
 import 'vault.dart';
 import 'vault_contents.dart';
+import 'vault_files.dart';
 import 'vault_header.dart';
 import 'vault_index.dart';
 import 'vault_repository.dart';
@@ -52,7 +53,9 @@ final class BackupSync extends ChangeNotifier {
     required this.onTimeout,
     required this.onExternalActivity,
     this.window = const Duration(seconds: 60),
-  }) {
+    Map<String, Uint8List> originObjects = const {},
+    this._originHave = const {},
+  }) : _originObjects = {...originObjects} {
     _restartWindow();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
   }
@@ -63,6 +66,16 @@ final class BackupSync extends ChangeNotifier {
   final VaultContents _contents;
   final VaultRepository _repo;
   final Duration window;
+
+  /// Verschlüsselte Dateien des ersten Sticks (vorab gelesen, denn beim
+  /// Abgleich steckt immer nur ein Stick).
+  final Map<String, Uint8List> _originObjects;
+
+  /// Objektdateien, die auf dem ersten Stick liegen.
+  final Set<String> _originHave;
+
+  /// Dateien des neueren zweiten Sticks, die dem ersten fehlen.
+  final Map<String, Uint8List> _theirObjects = {};
 
   /// Zeit abgelaufen → sperren.
   final VoidCallback onTimeout;
@@ -201,6 +214,19 @@ final class BackupSync extends ChangeNotifier {
   Future<void> chooseTheirs(bool useTheirs) async {
     if (step != SyncStep.confirmDirection) return;
     if (useTheirs) {
+      _go(SyncStep.working, msg: 'Dateien vom zweiten Stick lesen …');
+      try {
+        final o = other!;
+        final theirRefs = _refs(_theirEntries!);
+        for (final id in theirRefs.difference(_originHave)) {
+          final b = await _repo.storage.read(o, VaultFiles.pathOf(id));
+          if (b == null) throw StateError('Auf dem zweiten Stick fehlt eine Datei.');
+          _theirObjects[id] = b;
+        }
+      } on Object catch (e) {
+        _go(SyncStep.failed, msg: 'Lesen fehlgeschlagen: $e');
+        return;
+      }
       _restartWindow();
       _go(SyncStep.reinsertOrigin);
     } else {
@@ -213,12 +239,24 @@ final class BackupSync extends ChangeNotifier {
     _go(SyncStep.working, msg: 'Wird auf den zweiten Stick geschrieben …');
     try {
       final version = _contents.version;
+      // 1) Fehlende Dateien zuerst, dann Kopf und Index (absturzsicher).
+      final have = await _objectIds(o);
+      final need = _contents.referencedFiles;
+      for (final id in need.difference(have)) {
+        final b = _originObjects[id];
+        if (b == null) throw StateError('Datei fehlt im Zwischenspeicher.');
+        await _repo.storage.write(o, VaultFiles.pathOf(id), b);
+      }
       await _repo.storage.write(o, VaultRepository.headerPath, _originHeader);
       final bytes = await VaultIndexCodec.encode(_vault, version, _contents.entries);
       await _repo.writeIndex(o, bytes);
       // Gegenprobe
       final back = await VaultIndexCodec.decode(_vault, (await _repo.readIndex(o))!);
       if (back.version != version) throw StateError('Gegenprobe fehlgeschlagen');
+      // 2) Nicht mehr benutzte Dateien auf dem Backup entfernen.
+      for (final id in have.difference(need)) {
+        await _repo.storage.delete(o, VaultFiles.pathOf(id));
+      }
       _finish('Backup-Stick ist aktuell (Version $version, ${back.entries.length} Einträge).');
     } on Object catch (e) {
       _go(SyncStep.failed, msg: 'Schreiben fehlgeschlagen: $e');
@@ -230,17 +268,51 @@ final class BackupSync extends ChangeNotifier {
     try {
       final version = theirVersion!;
       final entries = _theirEntries!;
+      for (final MapEntry(key: id, value: b) in _theirObjects.entries) {
+        await _repo.storage.write(origin, VaultFiles.pathOf(id), b);
+      }
       final bytes = await VaultIndexCodec.encode(_vault, version, entries);
       await _repo.writeIndex(origin, bytes);
       _contents.adoptSynced(version, entries);
+      for (final id in _originHave.difference(_refs(entries))) {
+        await _repo.storage.delete(origin, VaultFiles.pathOf(id));
+      }
       _finish('Beide Sticks sind aktuell (Version $version, ${entries.length} Einträge).');
     } on Object catch (e) {
       _go(SyncStep.failed, msg: 'Schreiben fehlgeschlagen: $e');
     }
   }
 
+  /// Liest die verschlüsselten Dateien [wanted] vom Stick (für den Abgleich).
+  static Future<({Map<String, Uint8List> objects, Set<String> have})> readObjects(
+    VaultRepository repo,
+    StickInfo stick,
+    Set<String> wanted,
+  ) async {
+    final have = {
+      for (final n in await repo.storage.list(stick, VaultFiles.dir)) ?VaultFiles.idOfName(n),
+    };
+    final objects = <String, Uint8List>{};
+    for (final id in wanted.intersection(have)) {
+      final b = await repo.storage.read(stick, VaultFiles.pathOf(id));
+      if (b != null) objects[id] = b;
+    }
+    return (objects: objects, have: have);
+  }
+
+  static Set<String> _refs(List<VaultEntry> entries) => {
+    for (final e in entries)
+      for (final f in e.files) f.id,
+  };
+
+  Future<Set<String>> _objectIds(StickInfo s) async => {
+    for (final n in await _repo.storage.list(s, VaultFiles.dir)) ?VaultFiles.idOfName(n),
+  };
+
   void _finish(String msg) {
     _theirEntries = null;
+    _originObjects.clear();
+    _theirObjects.clear();
     _restartWindow();
     _go(SyncStep.done, msg: msg);
   }
@@ -250,6 +322,8 @@ final class BackupSync extends ChangeNotifier {
     _closed = true;
     _ticker.cancel();
     _theirEntries = null;
+    _originObjects.clear();
+    _theirObjects.clear();
     super.dispose();
   }
 }

@@ -15,6 +15,7 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private var stick: StickPlugin? = null
+    private var files: FilePort? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Keine Screenshots, keine Bildschirmaufnahme, leere Vorschau in
@@ -29,6 +30,7 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         stick = StickPlugin(this, flutterEngine.dartExecutor.binaryMessenger)
+        files = FilePort(this, flutterEngine.dartExecutor.binaryMessenger)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "minta/clipboard")
             .setMethodCallHandler { call, result ->
                 val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
@@ -69,7 +71,9 @@ class MainActivity : FlutterActivity() {
 
     @Deprecated("Activity-Result-API von FlutterActivity")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (stick?.onActivityResult(requestCode, resultCode, data) != true) {
+        if (stick?.onActivityResult(requestCode, resultCode, data) != true &&
+            files?.onActivityResult(requestCode, resultCode, data) != true
+        ) {
             @Suppress("DEPRECATION")
             super.onActivityResult(requestCode, resultCode, data)
         }
@@ -78,6 +82,8 @@ class MainActivity : FlutterActivity() {
     override fun onDestroy() {
         stick?.dispose()
         stick = null
+        files?.dispose()
+        files = null
         super.onDestroy()
     }
 }
