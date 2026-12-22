@@ -50,6 +50,7 @@ adb install -r "$LOGIN_APK" | tee -a "$OUT/log.txt"
 python3 "$(dirname "$0")/minta_e2e.py"
 STATUS=$?
 
+sudo dmesg 2>/dev/null | grep -iE "oom|killed process|segfault|qemu" | tail -10 | tee -a "$OUT/log.txt"
 kill "$LOGCAT" 2>/dev/null || true
 log "Testskript beendet mit $STATUS"
 echo "$STATUS" > "$OUT/exit-code"

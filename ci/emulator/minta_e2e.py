@@ -74,6 +74,18 @@ def stick(which, mounted):
     log(f'WARNUNG: Stick {which} ({vid}) nicht {want}: {volumes()}')
 
 
+def host_memory():
+    """Speicher des Runners und des Emulators – hilft, wenn der Emulator wegbricht."""
+    try:
+        with open('/proc/meminfo') as f:
+            free = int(re.search(r'MemAvailable:\s+(\d+)', f.read()).group(1)) // 1024
+        rss = subprocess.run("ps -eo rss,comm | awk '/qemu/{s+=$1} END{print int(s/1024)}'",
+                             shell=True, capture_output=True, text=True, timeout=10).stdout.strip()
+        return f'frei {free} MB, Emulator {rss} MB'
+    except Exception as e:  # noqa: BLE001
+        return f'Speicher unbekannt: {e}'
+
+
 _seen_errors = 0
 
 
@@ -623,105 +635,11 @@ def t_ocr():
     gone('Text wird erkannt', 120)
     fill(0, 'CI Brief', 'Titel')
     save_form()
-    see('Text · Seite 1', 20)
+    see('Als PDF exportieren', 20)
+    scroll_to('Text · Seite 1')
     snap('10-detail')
     search('Zitronenbaum')
     see('CI Brief', 10)
-
-
-@test('11 Kamera: Erlaubnis und Seite scannen', soft=True)
-def t_camera():
-    adb(f'pm revoke {PKG} android.permission.CAMERA')
-    new_entry('Dokument')
-    tap_button(['while using the app', 'während der app-nutzung'], timeout=15)
-    see('Seite aufnehmen', 20)
-    time.sleep(4)  # Virtual Scene braucht einen Moment
-    snap('11-kamera')
-    if find('Stick erkannt', 1):
-        raise Fail('Erlaubnis-Dialog hat gesperrt')
-    tap('Seite aufnehmen')
-    see('Zuschneiden', 30)
-    tap('Seite übernehmen', 15)
-    tap('Fertig (1)', 15)
-    fill(0, 'CI Kamera-Scan', 'Titel')
-    save_form()
-    see('CI Kamera-Scan', 15)
-
-
-def walk_to_poster():
-    """Virtuelle Kamera mit dem mitgelieferten Makro des Emulators vor das Wandbild führen."""
-    root = os.environ.get('ANDROID_HOME') or os.environ.get('ANDROID_SDK_ROOT') or ''
-    macros = sorted(glob.glob(os.path.join(root, 'emulator', 'resources', 'macros', '*')))
-    log(f'Makros: {[os.path.basename(m) for m in macros]}')
-    for m in macros:
-        if 'image' in os.path.basename(m).lower():
-            r = subprocess.run(['adb', 'emu', 'automation', 'play', m],
-                               capture_output=True, text=True, timeout=60)
-            log(f'Makro {os.path.basename(m)}: {(r.stdout + r.stderr).strip()}')
-            for i in range(10):
-                if d.xpath(X('Minta CI')).all():
-                    return
-                snap(f'12-weg-{i}')
-                time.sleep(2)
-            return
-
-
-@test('12 2FA per QR-Code (Virtual Scene)', soft=True)
-def t_qr():
-    new_entry('2FA-Code')
-    tap('QR-Code scannen')
-    time.sleep(6)
-    walk_to_poster()
-    snap('12-qr')
-    if not find('Minta CI', 20):
-        d.press('back')
-        raise Fail('QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)')
-    save_form()
-
-
-@test('22 Leiste: Reiter, Zurück und Scan-Knopf')
-def t_nav():
-    home()
-    tap('2FA', exact=True)
-    see('CI 2FA', 10)
-    snap('22-2fa')
-    d.press('back')
-    time.sleep(1)
-    if not on_home():
-        raise Fail('Zurück im Reiter 2FA führt nicht zum Tresor')
-    tap('Passwörter')
-    see('CI Testbank', 10)
-    tap('CI Testbank')
-    see('Bearbeiten', 10)
-    see('Sicherheit', 5, exact=True)
-    snap('22-detail')
-    d.press('back')
-    time.sleep(1)
-    d.press('back')
-    time.sleep(1)
-    if not on_home():
-        raise Fail('Zurück aus Detail und Liste führt nicht zum Tresor')
-    snap('22-start')
-    tap('Scannen', exact=True)
-    see('Seite aufnehmen', 20)
-    d.press('back')
-    time.sleep(1)
-    see('Speichern', 10, exact=True)
-    time.sleep(1.5)
-    # Sofort zu, wieder auf: Die Kamera muss trotzdem starten.
-    tap('Scannen', exact=True)
-    see('Seite aufnehmen', 20)
-    d.press('back')
-    gone('Seite aufnehmen', 10)
-    tap('Scannen', 10, exact=True)
-    see('Seite aufnehmen', 20)
-    time.sleep(8)
-    snap('22-scanner')
-    if find('Kamera konnte nicht', 1) or find('Kamera ist nicht', 1):
-        raise Fail('Kamera startet nach schnellem Zu und Auf nicht')
-    d.press('back')
-    time.sleep(1)
-    d.press('back')
 
 
 @test('13 Autofill einschalten')
@@ -869,6 +787,103 @@ def t_recovery():
     unlock(PW3)
 
 
+# Kamera zuletzt: Die virtuelle Kamera belastet den Emulator am stärksten.
+
+@test('11 Kamera: Erlaubnis und Seite scannen', soft=True)
+def t_camera():
+    adb(f'pm revoke {PKG} android.permission.CAMERA')
+    new_entry('Dokument')
+    tap_button(['while using the app', 'während der app-nutzung'], timeout=15)
+    see('Seite aufnehmen', 20)
+    time.sleep(4)  # Virtual Scene braucht einen Moment
+    snap('11-kamera')
+    if find('Stick erkannt', 1):
+        raise Fail('Erlaubnis-Dialog hat gesperrt')
+    tap('Seite aufnehmen')
+    see('Zuschneiden', 30)
+    tap('Seite übernehmen', 15)
+    tap('Fertig (1)', 15)
+    fill(0, 'CI Kamera-Scan', 'Titel')
+    save_form()
+    see('CI Kamera-Scan', 15)
+
+
+def walk_to_poster():
+    """Virtuelle Kamera mit dem mitgelieferten Makro des Emulators vor das Wandbild führen."""
+    root = os.environ.get('ANDROID_HOME') or os.environ.get('ANDROID_SDK_ROOT') or ''
+    macros = sorted(glob.glob(os.path.join(root, 'emulator', 'resources', 'macros', '*')))
+    log(f'Makros: {[os.path.basename(m) for m in macros]}')
+    for m in macros:
+        if 'image' in os.path.basename(m).lower():
+            r = subprocess.run(['adb', 'emu', 'automation', 'play', m],
+                               capture_output=True, text=True, timeout=60)
+            log(f'Makro {os.path.basename(m)}: {(r.stdout + r.stderr).strip()}')
+            for i in range(10):
+                if d.xpath(X('Minta CI')).all():
+                    return
+                snap(f'12-weg-{i}')
+                time.sleep(2)
+            return
+
+
+@test('12 2FA per QR-Code (Virtual Scene)', soft=True)
+def t_qr():
+    new_entry('2FA-Code')
+    tap('QR-Code scannen')
+    time.sleep(6)
+    walk_to_poster()
+    snap('12-qr')
+    if not find('Minta CI', 20):
+        d.press('back')
+        raise Fail('QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)')
+    save_form()
+
+
+@test('22 Leiste: Reiter, Zurück und Scan-Knopf')
+def t_nav():
+    home()
+    tap('2FA', exact=True)
+    see('CI 2FA', 10)
+    snap('22-2fa')
+    d.press('back')
+    time.sleep(1)
+    if not on_home():
+        raise Fail('Zurück im Reiter 2FA führt nicht zum Tresor')
+    tap('Passwörter')
+    see('CI Testbank', 10)
+    tap('CI Testbank')
+    see('Bearbeiten', 10)
+    see('Sicherheit', 5, exact=True)
+    snap('22-detail')
+    d.press('back')
+    time.sleep(1)
+    d.press('back')
+    time.sleep(1)
+    if not on_home():
+        raise Fail('Zurück aus Detail und Liste führt nicht zum Tresor')
+    snap('22-start')
+    tap('Scannen', exact=True)
+    see('Seite aufnehmen', 20)
+    d.press('back')
+    time.sleep(1)
+    see('Speichern', 10, exact=True)
+    time.sleep(1.5)
+    # Sofort zu, wieder auf: Die Kamera muss trotzdem starten.
+    tap('Scannen', exact=True)
+    see('Seite aufnehmen', 20)
+    d.press('back')
+    gone('Seite aufnehmen', 10)
+    tap('Scannen', 10, exact=True)
+    see('Seite aufnehmen', 20)
+    time.sleep(8)
+    snap('22-scanner')
+    if find('Kamera konnte nicht', 1) or find('Kamera ist nicht', 1):
+        raise Fail('Kamera startet nach schnellem Zu und Auf nicht')
+    d.press('back')
+    time.sleep(1)
+    d.press('back')
+
+
 # ---------------------------------------------------------------- Runner
 
 def main():
@@ -897,7 +912,7 @@ def main():
             continue
         if only and not any(name.startswith(o.strip()) for o in only.split(',')):
             continue
-        log(f'▶ {name}')
+        log(f'▶ {name}  [{host_memory()}]')
         started = time.time()
         try:
             app_errors()  # Altes verwerfen
