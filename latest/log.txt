@@ -5,111 +5,81 @@ disk:7,304
 [run.sh] Formatiere disk:7,304 als Wechseldatenträger
 [run.sh] Volumes:
 private mounted null
-public:7,305 mounted F964-171A
+public:7,305 mounted 8BBC-17F7
 emulated;0 mounted null
-public:253,81 mounted B69D-171A
-[run.sh] Ordner minta-stick auf F964-171A
-[run.sh] Ordner minta-stick auf B69D-171A
+public:253,81 mounted 6BBF-17F7
+[run.sh] Ordner minta-stick auf 8BBC-17F7
+[run.sh] Ordner minta-stick auf 6BBF-17F7
 Performing Streamed Install
 Success
 Performing Streamed Install
 Success
-[15:49:10] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
-[15:49:10] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': 'B69D-171A'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': 'F964-171A'}]
-[15:49:11] Stick stick_b (public:7,305) → unmounted
-[15:49:11] ▶ 01 Stick erkannt und freigegeben
-[15:49:26]   → ok (15 s) 
-[15:49:26] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern
-[15:50:12]   → ok (47 s) 
-[15:50:12] ▶ 03 Nur Kamera-Berechtigung
-[15:50:12] Berechtigungen: ['android.permission.CAMERA', 'dev.minta.minta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
-[15:50:12]   → ok (0 s) 
-[15:50:12] ▶ 04 Verlassen sperrt, Entsperren klappt
-[15:50:29] Entsperrt in 12.3 s
-[15:50:30]   → ok (18 s) 
-[15:50:30] ▶ 05 Login anlegen und finden
-[15:50:49]   → ok (19 s) 
-[15:50:49] ▶ 06 2FA-Code per Schlüssel
-[15:51:09]   → ok (20 s) 
-[15:51:09] ▶ 07 Karte: Prüfziffer, Kartenart, verdeckte Nummer
-[15:51:26]   → ok (17 s) 
-[15:51:26] ▶ 08 Suche findet Inhaber, nie Kartennummern
-[15:51:50]   → ok (24 s) 
-[15:51:50] ▶ 09 CSV-Import mit Löschen der Datei
-[15:52:50]   → ok (60 s) 
-[15:52:50] ▶ 10 Dokument aus Foto, Texterkennung, Suche
-[15:53:21] Traceback (most recent call last):
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 864, in main
+[16:14:22] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
+[16:14:23] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '6BBF-17F7'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': '8BBC-17F7'}]
+[16:14:23] Stick stick_b (public:7,305) → unmounted
+[16:14:23] ▶ 01 Stick erkannt und freigegeben
+[16:14:48]   → ok (24 s) 
+[16:14:48] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern
+[16:15:50]   → ok (62 s) 
+[16:15:50] ▶ 03 Nur Kamera-Berechtigung
+[16:15:50] Berechtigungen: ['android.permission.CAMERA', 'dev.minta.minta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
+[16:15:50]   → ok (0 s) 
+[16:15:50] ▶ 04 Verlassen sperrt, Entsperren klappt
+[16:16:15] Entsperrt in 20.0 s
+[16:16:16]   → ok (26 s) 
+[16:16:16] ▶ 05 Login anlegen und finden
+[16:16:36]   → ok (20 s) 
+[16:16:36] ▶ 06 2FA-Code per Schlüssel
+[16:16:58]   → ok (21 s) 
+[16:16:58] ▶ 07 Karte: Prüfziffer, Kartenart, verdeckte Nummer
+[16:17:15]   → ok (17 s) 
+[16:17:15] ▶ 08 Suche findet Inhaber, nie Kartennummern
+[16:17:40]   → ok (25 s) 
+[16:17:40] ▶ 09 CSV-Import mit Löschen der Datei
+[16:18:42]   → ok (62 s) 
+[16:18:42] ▶ 10 Dokument aus Foto, Texterkennung, Suche
+[16:19:31] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 904, in main
     fn()
     ~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 598, in t_ocr
-    pick_document('minta-brief.png')
-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 393, in pick_document
-    tap_any(['downloads'], timeout=10)
-    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 168, in tap_any
-    raise Fail(f'Keiner von {texts} gesehen')
-Fail: Keiner von ['downloads'] gesehen
-
-[15:53:22]   → fehler (32 s) Fail: Keiner von ['downloads'] gesehen
-[15:53:24] Stick stick_a (public:253,81) → mounted
-[15:53:24] ▶ 11 Kamera: Erlaubnis und Seite scannen
-[15:53:42] Entsperrt in 12.7 s
-[15:54:16]   → ok (52 s) 
-[15:54:16] ▶ 12 2FA per QR-Code (Virtual Scene)
-[15:54:56] Traceback (most recent call last):
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 864, in main
-    fn()
-    ~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 639, in t_qr
-    raise Fail('QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)')
-Fail: QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)
-
-[15:54:57]   → unsicher (41 s) Fail: QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)
-[15:54:59] Stick stick_a (public:253,81) → mounted
-[15:54:59] ▶ 22 Leiste: Reiter, Zurück und Scan-Knopf
-[15:55:14] Entsperrt in 10.1 s
-[15:55:47]   → ok (48 s) 
-[15:55:47] ▶ 13 Autofill einschalten
-[15:55:52]   → ok (6 s) 
-[15:55:52] ▶ 14 Autofill: neuen Login in Minta speichern
-[15:56:16] Entsperrt in 12.2 s
-[15:56:22]   → ok (30 s) 
-[15:56:22] ▶ 15 Autofill: mit Minta ausfüllen
-[15:56:40] Entsperrt in 12.3 s
-[15:56:50]   → ok (28 s) 
-[15:56:50] ▶ 16 Stick abziehen sperrt sofort
-[15:57:08] Entsperrt in 13.4 s
-[15:57:10] Stick stick_a (public:253,81) → unmounted
-[15:57:13] Stick stick_a (public:253,81) → mounted
-[15:57:28] Entsperrt in 12.6 s
-[15:57:29]   → ok (39 s) 
-[15:57:29] ▶ 17 Stick-Pflege: Prüfung
-[15:57:36]   → ok (7 s) 
-[15:57:36] ▶ 18 Backup abgleichen und Backup-Stick öffnen
-[15:57:46] Stick stick_a (public:253,81) → unmounted
-[15:57:47] Stick stick_b (public:7,305) → mounted
-[15:58:12] Entsperrt in 12.9 s
-[15:58:39] Traceback (most recent call last):
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 864, in main
-    fn()
-    ~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 782, in t_backup
-    see('CI Brief', 10)
-    ~~~^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 135, in see
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 626, in t_ocr
+    see('Text · Seite 1', 20)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 155, in see
     raise Fail(f'„{text}“ nicht gesehen (nach {timeout} s)')
-Fail: „CI Brief“ nicht gesehen (nach 10 s)
+Fail: „Text · Seite 1“ nicht gesehen (nach 20 s)
 
-[15:58:40]   → fehler (64 s) Fail: „CI Brief“ nicht gesehen (nach 10 s)
-[15:58:43] Stick stick_a (public:253,81) → mounted
-[15:58:43] ▶ 19 Abgleich-Zeitfenster läuft nach 60 s ab
-[15:59:00] Entsperrt in 11.8 s
-[16:00:06]   → ok (83 s) 
-[16:00:06] ▶ 20 Master-Passwort ändern
-[16:00:21] Entsperrt in 12.0 s
-[16:02:12] Traceback (most recent call last):
+[16:19:31]   → fehler (49 s) Fail: „Text · Seite 1“ nicht gesehen (nach 20 s)
+[16:19:35] Stick stick_a (public:253,81) → mounted
+[16:19:35] ▶ 11 Kamera: Erlaubnis und Seite scannen
+[16:19:57] Entsperrt in 16.7 s
+[16:20:35]   → ok (60 s) 
+[16:20:35] ▶ 12 2FA per QR-Code (Virtual Scene)
+[16:20:49] Makros: ['Reset_position', 'Track_horizontal_plane', 'Track_vertical_plane', 'Walk_to_image_room']
+[16:20:49] Makro Walk_to_image_room: OK
+[16:21:08]   → ok (33 s) 
+[16:21:08] ▶ 22 Leiste: Reiter, Zurück und Scan-Knopf
+[16:21:45]   → ok (37 s) 
+[16:21:45] ▶ 13 Autofill einschalten
+[16:21:51]   → ok (6 s) 
+[16:21:51] ▶ 14 Autofill: neuen Login in Minta speichern
+[16:22:19] Entsperrt in 14.1 s
+[16:22:25]   → ok (34 s) 
+[16:22:25] ▶ 15 Autofill: mit Minta ausfüllen
+[16:22:50] Entsperrt in 16.8 s
+[16:23:02]   → ok (37 s) 
+[16:23:02] ▶ 16 Stick abziehen sperrt sofort
+[16:23:23] Entsperrt in 15.5 s
+[16:23:25] Stick stick_a (public:253,81) → unmounted
+[16:23:29] Stick stick_a (public:253,81) → mounted
+[16:23:48] Entsperrt in 16.8 s
+[16:23:49]   → ok (47 s) 
+[16:23:49] ▶ 17 Stick-Pflege: Prüfung
+[16:23:56]   → ok (7 s) 
+[16:23:56] ▶ 18 Backup abgleichen und Backup-Stick öffnen
+[16:24:07] Stick stick_a (public:253,81) → unmounted
+[16:24:09] Stick stick_b (public:7,305) → mounted
+[16:25:26] Traceback (most recent call last):
   File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 230, in connect
     self.sock = self.__device.create_connection(adbutils.Network.TCP, self.__port)
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -184,18 +154,15 @@ adbutils.errors.AdbError: device offline
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 864, in main
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 904, in main
     fn()
     ~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 806, in t_change_pw
-    lock()
-    ~~~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 326, in lock
-    see('Stick erkannt', 15)
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 816, in t_backup
+    see('Stick erkannt', 20)
     ~~~^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 133, in see
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 153, in see
     el = find(text, timeout, exact, ci)
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 123, in find
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 143, in find
     if sel.wait(timeout=min(3, max(0.1, end - time.time()))):
        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/xpath.py", line 532, in wait
@@ -238,7 +205,7 @@ Traceback (most recent call last):
     raise ConnectError(f"device {serial} not online")
 uiautomator2.exceptions.ConnectError: device emulator-5554 not online
 
-[16:02:22] Screenshot fehlgeschlagen: device emulator-5554 not online
-[16:02:33] UI-Baum fehlgeschlagen: device emulator-5554 not online
-[16:02:33]   → fehler (147 s) ConnectError: device emulator-5554 not online
+[16:25:36] Screenshot fehlgeschlagen: device emulator-5554 not online
+[16:25:46] UI-Baum fehlgeschlagen: device emulator-5554 not online
+[16:25:46]   → fehler (110 s) ConnectError: device emulator-5554 not online
 [run.sh] Testskript beendet mit 1
