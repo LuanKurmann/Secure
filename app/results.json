@@ -1,0 +1,110 @@
+[
+  {
+    "test": "01 Stick erkannt und freigegeben",
+    "status": "ok",
+    "sekunden": 17.3,
+    "fehler": ""
+  },
+  {
+    "test": "02 Tresor einrichten mit 24 Notfall-Wörtern",
+    "status": "ok",
+    "sekunden": 45.8,
+    "fehler": ""
+  },
+  {
+    "test": "03 Nur Kamera-Berechtigung",
+    "status": "ok",
+    "sekunden": 0.1,
+    "fehler": ""
+  },
+  {
+    "test": "04 Verlassen sperrt, Entsperren klappt",
+    "status": "ok",
+    "sekunden": 18.6,
+    "fehler": ""
+  },
+  {
+    "test": "05 Login anlegen und finden",
+    "status": "ok",
+    "sekunden": 19.3,
+    "fehler": ""
+  },
+  {
+    "test": "06 2FA-Code per Schlüssel",
+    "status": "ok",
+    "sekunden": 20.4,
+    "fehler": ""
+  },
+  {
+    "test": "07 Karte: Prüfziffer, Kartenart, verdeckte Nummer",
+    "status": "ok",
+    "sekunden": 16.9,
+    "fehler": ""
+  },
+  {
+    "test": "08 Suche findet Inhaber, nie Kartennummern",
+    "status": "ok",
+    "sekunden": 23.9,
+    "fehler": ""
+  },
+  {
+    "test": "09 CSV-Import mit Löschen der Datei",
+    "status": "ok",
+    "sekunden": 63.9,
+    "fehler": ""
+  },
+  {
+    "test": "10 Dokument aus Foto, Texterkennung, Suche",
+    "status": "ok",
+    "sekunden": 36.2,
+    "fehler": ""
+  },
+  {
+    "test": "13 Autofill einschalten",
+    "status": "ok",
+    "sekunden": 13.7,
+    "fehler": ""
+  },
+  {
+    "test": "14 Autofill: neuen Login in Minta speichern",
+    "status": "ok",
+    "sekunden": 29.9,
+    "fehler": ""
+  },
+  {
+    "test": "15 Autofill: mit Minta ausfüllen",
+    "status": "ok",
+    "sekunden": 26.6,
+    "fehler": ""
+  },
+  {
+    "test": "16 Stick abziehen sperrt sofort",
+    "status": "ok",
+    "sekunden": 36.0,
+    "fehler": ""
+  },
+  {
+    "test": "17 Stick-Pflege: Prüfung",
+    "status": "ok",
+    "sekunden": 7.0,
+    "fehler": ""
+  },
+  {
+    "test": "11 Kamera: Erlaubnis und Seite scannen",
+    "status": "ok",
+    "sekunden": 47.8,
+    "fehler": ""
+  },
+  {
+    "test": "12 2FA per QR-Code (Virtual Scene)",
+    "status": "ok",
+    "sekunden": 30.5,
+    "fehler": ""
+  },
+  {
+    "test": "22 Leiste: Reiter, Zurück und Scan-Knopf",
+    "status": "ok",
+    "sekunden": 35.8,
+    "fehler": ""
+  }
+]

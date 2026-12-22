@@ -1,0 +1,400 @@
+12-22 17:45:13.633 D/CXCP    ( 9093): Update RepeatingRequest: Request(streams=[Stream-13], template=RequestTemplate(value=1))@f200c3d
+12-22 17:45:13.633 D/CXCP    ( 9093): UseCaseCameraRequestControlImpl#updateCamera2ConfigAsync
+12-22 17:45:13.633 D/CXCP    ( 9093): UseCaseCameraState#updateState: parameters = {CaptureRequest.Key(android.control.aeExposureCompensation)=0, CaptureRequest.Key(android.control.aeMode)=1, CaptureRequest.Key(android.control.afMode)=1, CaptureRequest.Key(android.control.awbMode)=1, CaptureRequest.Key(android.control.zoomRatio)=1.0}, internalParameters = {Metadata.Key(camerax.tag_bundle)=android.hardware.camera2.CaptureRequest.setTag.CX}, streams = null, template = RequestTemplate(value=1)
+12-22 17:45:13.633 D/CXCP    ( 9093): Update RepeatingRequest: Request(streams=[Stream-13], template=RequestTemplate(value=1))@7f7cd83
+12-22 17:45:13.634 D/CXCP    ( 9093): Configured Surface(name=null)/@0x7dfbedf for Stream-13
+12-22 17:45:13.634 I/CXCP    ( 9093): Configured Stream-13 with Surface(name=null)/@0x7dfbedf
+12-22 17:45:13.634 D/CXCP    ( 9093): SurfaceActive y20@6e95134 in rs0@b44df8a
+12-22 17:45:13.634 D/DeferrableSurface( 9093): use count+1, useCount=3 y20@6e95134
+12-22 17:45:13.634 D/CXCP    ( 9093): Configured Surface(name=null)/@0x5e6672c for Stream-14
+12-22 17:45:13.634 I/CXCP    ( 9093): Configured Stream-14 with Surface(name=null)/@0x5e6672c
+12-22 17:45:13.634 D/CXCP    ( 9093): SurfaceActive y20@a57c41e in rs0@b44df8a
+12-22 17:45:13.634 D/DeferrableSurface( 9093): use count+1, useCount=2 y20@a57c41e
+12-22 17:45:13.634 D/CXCP    ( 9093): Configured Surface(name=null)/@0xe9185f5 for Stream-15
+12-22 17:45:13.634 I/CXCP    ( 9093): Configured Stream-15 with Surface(name=null)/@0xe9185f5
+12-22 17:45:13.634 D/CXCP    ( 9093): SurfaceActive y20@dbdd915 in rs0@b44df8a
+12-22 17:45:13.634 D/DeferrableSurface( 9093): use count+1, useCount=2 y20@dbdd915
+12-22 17:45:13.634 I/CXCP    ( 9093): Creating CameraCaptureSession from CameraId-10 using CaptureSessionState-5 with {Stream-13=Surface(name=null)/@0x7dfbedf, Stream-14=Surface(name=null)/@0x5e6672c, Stream-15=Surface(name=null)/@0xe9185f5}
+12-22 17:45:13.634 D/CXCP    ( 9093): CaptureSessionState-4 session disconnecting
+12-22 17:45:13.635 I/CXCP    ( 9093): Surface setup complete
+12-22 17:45:13.635 D/DeferrableSurface( 9093): use count-1,  useCount=2 closed=false y20@6e95134
+12-22 17:45:13.635 D/DeferrableSurface( 9093): use count-1,  useCount=1 closed=false y20@a57c41e
+12-22 17:45:13.635 D/DeferrableSurface( 9093): use count-1,  useCount=1 closed=false y20@dbdd915
+12-22 17:45:13.635 W/cameraserver(  455): createSurfaceFromGbp: Camera 10 with consumer usage flag: 256: Forcing asynchronous mode forstream
+12-22 17:45:13.636 D/camera.provider.ranchu(  343): CameraDeviceSession:configureStreams:176 cfg={ .streams.size=3, .operationMode=0, .cfg.sessionParams.size()=64,  .streamConfigCounter=3, .multiResolutionInputImage=false }
+12-22 17:45:13.636 D/camera.provider.ranchu(  343): CameraDeviceSession:configureStreams:199 stream={ .id=4, .streamType=0, .width=1280, .height=720, .format=IMPLEMENTATION_DEFINED, .usage=0x100, .dataSpace={ .low=0x0, .s=0, .t=0, .r=0 }, .rotation=0, .physicalCameraId='', .bufferSize=0, .groupId=-1, .dynamicRangeProfile=0x1 }
+12-22 17:45:13.636 D/camera.provider.ranchu(  343): CameraDeviceSession:configureStreams:199 stream={ .id=5, .streamType=0, .width=1280, .height=720, .format=BLOB, .usage=0x3, .dataSpace={ .low=0x0, .s=2, .t=3, .r=1 }, .rotation=0, .physicalCameraId='', .bufferSize=987144, .groupId=-1, .dynamicRangeProfile=0x1 }
+12-22 17:45:13.636 D/camera.provider.ranchu(  343): CameraDeviceSession:configureStreams:199 stream={ .id=6, .streamType=0, .width=1280, .height=720, .format=YCBCR_420_888, .usage=0x3, .dataSpace={ .low=0x0, .s=2, .t=3, .r=1 }, .rotation=0, .physicalCameraId='', .bufferSize=0, .groupId=-1, .dynamicRangeProfile=0x1 }
+12-22 17:45:13.657 D/Camera3-Device(  455): Set real time priority for request queue thread (tid 9623)
+12-22 17:45:13.658 D/CXCP    ( 9093): CXCP#createCaptureSession-10 - 23.099 ms
+12-22 17:45:13.658 D/CXCP    ( 9093): CaptureSessionState-5 Configured
+12-22 17:45:13.658 I/CXCP    ( 9093): Configured CaptureSessionState-5 in 23.462 ms
+12-22 17:45:13.658 D/CXCP    ( 9093): GraphProcessor(cameraGraph: CameraGraph-5) onGraphStarted
+12-22 17:45:13.658 D/CXCP    ( 9093): CameraGraph-5 state updated to GRAPH_STARTED
+12-22 17:45:13.658 D/CXCP    ( 9093): Updated current camera internal state to CombinedCameraState(state=OPEN, error=null)
+12-22 17:45:13.658 D/CXCP    ( 9093): CaptureSessionState-5 Ready
+12-22 17:45:13.659 D/CXCP    ( 9093): Building CaptureRequest for Request(streams=[Stream-13], template=RequestTemplate(value=1))@7f7cd83
+12-22 17:45:13.659 D/CXCP    ( 9093): CXCP#createCaptureRequest-10 - 0.163 ms
+12-22 17:45:13.659 D/CXCP    ( 9093): GraphRequestProcessor-5 submitting Camera2CaptureSequence-8
+12-22 17:45:13.660 I/BpBinder( 9093): onLastStrongRef automatically unlinking death recipients: 
+12-22 17:45:13.682 D/CXCP    ( 9093): CXCP#setRepeatingRequest-10 - 22.903 ms
+12-22 17:45:13.683 D/CXCP    ( 9093): GraphRequestProcessor-5 submitted Camera2CaptureSequence-8
+12-22 17:45:13.692 I/RefreshRateSelector(  401): Display 4619827259835644672 policy changed
+12-22 17:45:13.692 I/RefreshRateSelector(  401): Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}}
+12-22 17:45:13.692 I/RefreshRateSelector(  401): Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[60.00 Hz, inf Hz], render=[60.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[60.00 Hz, inf Hz], render=[60.00 Hz, 60.00 Hz]}}
+12-22 17:45:13.692 I/RefreshRateSelector(  401): 0 mode changes were performed under the previous policy
+12-22 17:45:13.692 D/CXCP    ( 9093): CaptureSessionState-5 Active
+12-22 17:45:13.863 D/audioserver(  398): FGS Logger Transaction failed
+12-22 17:45:13.863 D/audioserver(  398): -129
+12-22 17:45:13.900 D/EGL_emulation( 9093): app_time_stats: avg=119.96ms min=9.04ms max=476.97ms count=8
+12-22 17:45:14.003 D/EGL_emulation(  837): app_time_stats: avg=1183.70ms min=372.10ms max=1995.29ms count=2
+12-22 17:45:14.241 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:14.294 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:14.295 E/IPCThreadState(  521): Binder transaction failure: 1214027/29201/-28
+12-22 17:45:14.295 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:14.296 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:14.296 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:14.300 E/IPCThreadState(  521): Binder transaction failure: 1214058/29201/-28
+12-22 17:45:14.300 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:14.301 E/IPCThreadState(  521): Binder transaction failure: 1214073/29201/-28
+12-22 17:45:14.301 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:14.302 E/IPCThreadState(  521): Binder transaction failure: 1214079/29201/-28
+12-22 17:45:14.302 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:14.352 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:14.530 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:14.531 E/IPCThreadState(  521): Binder transaction failure: 1214337/29201/-28
+12-22 17:45:14.531 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:14.531 E/IPCThreadState(  521): Binder transaction failure: 1214343/29201/-28
+12-22 17:45:14.531 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:14.532 E/IPCThreadState(  521): Binder transaction failure: 1214358/29201/-28
+12-22 17:45:14.532 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:14.532 E/IPCThreadState(  521): Binder transaction failure: 1214364/29201/-28
+12-22 17:45:14.532 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:14.547 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:14.553 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:14.920 D/EGL_emulation( 9093): app_time_stats: avg=67.53ms min=30.08ms max=132.67ms count=13
+12-22 17:45:15.299 D/StatusBarIconController(  837): ignoring old pipeline callback because the new wifi icon is enabled
+12-22 17:45:15.965 D/EGL_emulation( 9093): app_time_stats: avg=64.93ms min=29.88ms max=108.35ms count=15
+12-22 17:45:16.695 D/android.hardware.audio@7.1-impl.ranchu(  341): threadLoop: entering standby, frames: 7474560
+12-22 17:45:16.989 D/EGL_emulation( 9093): app_time_stats: avg=59.71ms min=31.87ms max=116.06ms count=15
+12-22 17:45:18.030 D/EGL_emulation( 9093): app_time_stats: avg=58.32ms min=30.85ms max=96.16ms count=15
+12-22 17:45:19.045 D/EGL_emulation( 9093): app_time_stats: avg=68.60ms min=29.89ms max=107.27ms count=14
+12-22 17:45:20.081 D/EGL_emulation( 9093): app_time_stats: avg=60.22ms min=29.92ms max=100.77ms count=15
+12-22 17:45:21.129 D/EGL_emulation( 9093): app_time_stats: avg=59.74ms min=31.91ms max=111.29ms count=14
+12-22 17:45:21.135 D/OomAdjuster(  521): Not killing cached processes
+12-22 17:45:21.135 W/ProcessStats(  521): Tracking association SourceState{8317daf com.google.android.gms/10130 BFgs #16738} whose proc state 4 is better than process ProcessState{7871fe com.google.android.gms.persistent/10130 pkg=com.google.android.gms} proc state 9 (63 skipped)
+12-22 17:45:21.140 I/GmscoreIpa( 5603): Starting mediastore instant index [CONTEXT service_id=255 ]
+12-22 17:45:21.886 D/StatusBarIconController(  837): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-22 17:45:21.956 D/EGL_emulation(  837): app_time_stats: avg=2212.98ms min=2.21ms max=8115.36ms count=4
+12-22 17:45:22.175 D/EGL_emulation( 9093): app_time_stats: avg=64.16ms min=29.45ms max=96.24ms count=15
+12-22 17:45:22.614 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:22.700 D/WindowManager(  521): captureDisplay
+12-22 17:45:23.246 D/EGL_emulation( 9093): app_time_stats: avg=75.35ms min=45.64ms max=102.59ms count=14
+12-22 17:45:23.390 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:23.585 W/binder_debug(    0): 94 callbacks suppressed
+12-22 17:45:23.585 I/binder  (    0): cannot allocate buffer: no space left
+12-22 17:45:23.587 I/binder  (    0): 521:521 transaction async to 1758:0 failed 1218281/29201/-28, size 136-0 line 3406
+12-22 17:45:23.393 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:23.409 E/IPCThreadState(  521): Binder transaction failure: 1218281/29201/-28
+12-22 17:45:23.409 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:23.410 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:23.410 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:23.603 W/debug_low_async_space_locked(    0): 16 callbacks suppressed
+12-22 17:45:23.603 I/binder_alloc(    0): 1049: pid 521 spamming oneway? 2090 buffers allocated for a total size of 501928
+12-22 17:45:23.432 E/IPCThreadState(  521): Binder transaction failure: 1218315/29201/-28
+12-22 17:45:23.433 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:23.621 I/binder  (    0): cannot allocate buffer: no space left
+12-22 17:45:23.621 I/binder  (    0): 521:521 transaction async to 1748:0 failed 1218315/29201/-28, size 136-0 line 3406
+12-22 17:45:23.488 E/IPCThreadState(  521): Binder transaction failure: 1218474/29201/-28
+12-22 17:45:23.488 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:23.676 I/binder  (    0): cannot allocate buffer: no space left
+12-22 17:45:23.676 I/binder  (    0): 521:521 transaction async to 1758:0 failed 1218474/29201/-28, size 136-0 line 3406
+12-22 17:45:23.683 I/binder_alloc(    0): 1049: pid 521 spamming oneway? 2091 buffers allocated for a total size of 502168
+12-22 17:45:23.690 I/binder  (    0): cannot allocate buffer: no space left
+12-22 17:45:23.690 I/binder  (    0): 521:521 transaction async to 1748:0 failed 1218481/29201/-28, size 136-0 line 3406
+12-22 17:45:23.502 E/IPCThreadState(  521): Binder transaction failure: 1218481/29201/-28
+12-22 17:45:23.502 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:23.514 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:23.524 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:23.716 I/binder  (    0): cannot allocate buffer: no space left
+12-22 17:45:23.716 I/binder  (    0): 521:521 transaction async to 1758:0 failed 1218505/29201/-28, size 136-0 line 3406
+12-22 17:45:23.536 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:23.537 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:23.609 E/IPCThreadState(  521): Binder transaction failure: 1218505/29201/-28
+12-22 17:45:23.611 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:23.617 E/IPCThreadState(  521): Binder transaction failure: 1218624/29201/-28
+12-22 17:45:23.617 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:23.804 I/binder_alloc(    0): 1049: pid 521 spamming oneway? 2092 buffers allocated for a total size of 502408
+12-22 17:45:23.624 E/IPCThreadState(  521): Binder transaction failure: 1218644/29201/-28
+12-22 17:45:23.624 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:23.628 E/IPCThreadState(  521): Binder transaction failure: 1218668/29201/-28
+12-22 17:45:23.628 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:23.816 I/binder_alloc(    0): 1049: pid 521 spamming oneway? 2093 buffers allocated for a total size of 502648
+12-22 17:45:23.874 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:23.917 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:23.921 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:23.921 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:23.922 E/IPCThreadState(  521): Binder transaction failure: 1218836/29201/-28
+12-22 17:45:23.922 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:23.928 E/IPCThreadState(  521): Binder transaction failure: 1218855/29201/-28
+12-22 17:45:23.928 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:23.928 E/IPCThreadState(  521): Binder transaction failure: 1218870/29201/-28
+12-22 17:45:23.928 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:24.114 I/binder_alloc(    0): 1049: pid 521 spamming oneway? 2094 buffers allocated for a total size of 502888
+12-22 17:45:24.121 I/binder_alloc(    0): 1049: pid 521 spamming oneway? 2095 buffers allocated for a total size of 503128
+12-22 17:45:23.975 E/IPCThreadState(  521): Binder transaction failure: 1218904/29201/-28
+12-22 17:45:23.979 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:24.042 W/System  ( 6205): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-22 17:45:24.042 W/System  ( 6205): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-22 17:45:24.042 W/System  ( 6205): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-22 17:45:24.042 W/System  ( 6205): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-22 17:45:24.042 W/System  ( 6205): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-22 17:45:24.286 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:24.308 D/EGL_emulation( 9093): app_time_stats: avg=62.92ms min=34.61ms max=97.76ms count=15
+12-22 17:45:24.394 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:24.395 E/IPCThreadState(  521): Binder transaction failure: 1219267/29201/-28
+12-22 17:45:24.395 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:24.397 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:24.398 E/IPCThreadState(  521): Binder transaction failure: 1219276/29201/-28
+12-22 17:45:24.398 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:24.398 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:24.398 E/IPCThreadState(  521): Binder transaction failure: 1219301/29201/-28
+12-22 17:45:24.400 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:24.587 I/binder_alloc(    0): 1049: pid 521 spamming oneway? 2096 buffers allocated for a total size of 503368
+12-22 17:45:24.592 I/binder_alloc(    0): 1049: pid 521 spamming oneway? 2097 buffers allocated for a total size of 503608
+12-22 17:45:24.406 E/IPCThreadState(  521): Binder transaction failure: 1219321/29201/-28
+12-22 17:45:24.406 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:24.552 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:24.596 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:24.597 E/IPCThreadState(  521): Binder transaction failure: 1219462/29201/-28
+12-22 17:45:24.598 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:24.598 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:24.599 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:24.608 E/IPCThreadState(  521): Binder transaction failure: 1219474/29201/-28
+12-22 17:45:24.608 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:24.609 E/IPCThreadState(  521): Binder transaction failure: 1219489/29201/-28
+12-22 17:45:24.609 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:24.791 I/binder_alloc(    0): 1049: pid 521 spamming oneway? 2098 buffers allocated for a total size of 503848
+12-22 17:45:24.801 I/binder_alloc(    0): 1049: pid 521 spamming oneway? 2099 buffers allocated for a total size of 504088
+12-22 17:45:24.678 E/IPCThreadState(  521): Binder transaction failure: 1219524/29201/-28
+12-22 17:45:24.678 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:24.782 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:24.874 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:24.876 E/IPCThreadState(  521): Binder transaction failure: 1219760/29201/-28
+12-22 17:45:24.877 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:24.877 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:24.878 E/IPCThreadState(  521): Binder transaction failure: 1219771/29201/-28
+12-22 17:45:24.878 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:24.878 E/IPCThreadState(  521): Binder transaction failure: 1219786/29201/-28
+12-22 17:45:24.878 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:24.879 E/IPCThreadState(  521): Binder transaction failure: 1219792/29201/-28
+12-22 17:45:24.879 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:24.881 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:24.959 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:25.074 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:25.074 E/IPCThreadState(  521): Binder transaction failure: 1220035/29201/-28
+12-22 17:45:25.074 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.075 E/IPCThreadState(  521): Binder transaction failure: 1220041/29201/-28
+12-22 17:45:25.075 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.075 E/IPCThreadState(  521): Binder transaction failure: 1220056/29201/-28
+12-22 17:45:25.075 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.078 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:25.099 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:25.102 E/IPCThreadState(  521): Binder transaction failure: 1220099/29201/-28
+12-22 17:45:25.102 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.147 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:25.245 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:25.246 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:25.247 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:25.248 E/IPCThreadState(  521): Binder transaction failure: 1220374/29201/-28
+12-22 17:45:25.251 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.252 E/IPCThreadState(  521): Binder transaction failure: 1220392/29201/-28
+12-22 17:45:25.252 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.252 E/IPCThreadState(  521): Binder transaction failure: 1220407/29201/-28
+12-22 17:45:25.268 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.269 E/IPCThreadState(  521): Binder transaction failure: 1220530/29201/-28
+12-22 17:45:25.269 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.381 D/EGL_emulation( 9093): app_time_stats: avg=66.55ms min=32.44ms max=108.52ms count=15
+12-22 17:45:25.521 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:25.664 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:25.664 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:25.664 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:25.665 E/IPCThreadState(  521): Binder transaction failure: 1220755/29201/-28
+12-22 17:45:25.665 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.667 E/IPCThreadState(  521): Binder transaction failure: 1220761/29201/-28
+12-22 17:45:25.667 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.667 E/IPCThreadState(  521): Binder transaction failure: 1220776/29201/-28
+12-22 17:45:25.667 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.667 E/IPCThreadState(  521): Binder transaction failure: 1220782/29201/-28
+12-22 17:45:25.667 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.794 D/ConnectivityService(  521): releasing NetworkRequest [ REQUEST id=157, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
+12-22 17:45:25.794 I/ConnectivityService(  521): Update capabilities for net 101 : -FOREGROUND
+12-22 17:45:25.796 I/netd    (  335): networkSetPermissionForNetwork(101, 1) <1.67ms>
+12-22 17:45:25.797 E/IPCThreadState(  521): Binder transaction failure: 1220978/29201/-28
+12-22 17:45:25.797 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 564)
+12-22 17:45:25.797 E/ConnectivityService(  521): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=63, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-22 17:45:25.926 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:25.972 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:25.972 E/IPCThreadState(  521): Binder transaction failure: 1221106/29201/-28
+12-22 17:45:25.972 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.974 E/IPCThreadState(  521): Binder transaction failure: 1221112/29201/-28
+12-22 17:45:25.974 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.980 E/IPCThreadState(  521): Binder transaction failure: 1221127/29201/-28
+12-22 17:45:25.980 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.981 E/IPCThreadState(  521): Binder transaction failure: 1221133/29201/-28
+12-22 17:45:25.981 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:25.999 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:26.001 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:26.318 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:26.380 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:26.381 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:26.384 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:26.387 E/IPCThreadState(  521): Binder transaction failure: 1221487/29201/-28
+12-22 17:45:26.387 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:26.388 E/IPCThreadState(  521): Binder transaction failure: 1221494/29201/-28
+12-22 17:45:26.389 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:26.390 E/IPCThreadState(  521): Binder transaction failure: 1221513/29201/-28
+12-22 17:45:26.390 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:26.390 E/IPCThreadState(  521): Binder transaction failure: 1221519/29201/-28
+12-22 17:45:26.390 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:26.450 D/EGL_emulation( 9093): app_time_stats: avg=62.57ms min=33.25ms max=82.34ms count=15
+12-22 17:45:26.737 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:26.788 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:26.788 E/IPCThreadState(  521): Binder transaction failure: 1221823/29201/-28
+12-22 17:45:26.788 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:26.789 E/IPCThreadState(  521): Binder transaction failure: 1221830/29201/-28
+12-22 17:45:26.789 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:26.790 E/IPCThreadState(  521): Binder transaction failure: 1221845/29201/-28
+12-22 17:45:26.790 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:26.790 E/IPCThreadState(  521): Binder transaction failure: 1221851/29201/-28
+12-22 17:45:26.791 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:26.793 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:26.805 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:26.943 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:27.014 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:27.015 E/IPCThreadState(  521): Binder transaction failure: 1222127/29201/-28
+12-22 17:45:27.015 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:27.016 E/IPCThreadState(  521): Binder transaction failure: 1222133/29201/-28
+12-22 17:45:27.016 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:27.016 E/IPCThreadState(  521): Binder transaction failure: 1222148/29201/-28
+12-22 17:45:27.017 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:27.017 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:27.020 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:27.021 E/IPCThreadState(  521): Binder transaction failure: 1222160/29201/-28
+12-22 17:45:27.022 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:27.109 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:27.214 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:45:27.215 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:27.215 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:27.215 E/IPCThreadState(  521): Binder transaction failure: 1222374/29201/-28
+12-22 17:45:27.220 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:27.220 E/IPCThreadState(  521): Binder transaction failure: 1222380/29201/-28
+12-22 17:45:27.220 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:27.221 E/IPCThreadState(  521): Binder transaction failure: 1222395/29201/-28
+12-22 17:45:27.221 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:27.221 E/IPCThreadState(  521): Binder transaction failure: 1222401/29201/-28
+12-22 17:45:27.221 E/JavaBinder(  521): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-22 17:45:27.318 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:27.408 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:27.408 D/UiDevice( 6205): Pressing back button.
+12-22 17:45:27.448 I/GoogleInputMethodService( 1548): GoogleInputMethodService.onKeyDown():2444 Received KEYCODE_BACK. isAllViewsInvisible=false
+12-22 17:45:27.450 D/AutofillManagerService(  521): onBackKeyPressed()
+12-22 17:45:27.508 D/EGL_emulation( 9093): app_time_stats: avg=59.35ms min=28.28ms max=118.85ms count=15
+12-22 17:45:27.545 D/EGL_emulation(  837): app_time_stats: avg=5588.22ms min=5588.22ms max=5588.22ms count=1
+12-22 17:45:27.546 W/Looper  (  837): Slow delivery took 77ms wmshell.main h=android.os.Handler c=null m=19
+12-22 17:45:27.678 D/DeferrableSurface( 9093): surface closed,  useCount=2 closed=true y20@6e95134
+12-22 17:45:27.679 D/DeferrableSurface( 9093): surface closed,  useCount=0 closed=true lo0@dad7488
+12-22 17:45:27.679 D/DeferrableSurface( 9093): Surface terminated[total_surfaces=3, used_surfaces=3](lo0@dad7488}
+12-22 17:45:27.679 D/DeferrableSurface( 9093): use count-1,  useCount=1 closed=true y20@6e95134
+12-22 17:45:27.679 W/ScreenFlashWrapper( 9093): completePendingScreenFlashClear: none pending!
+12-22 17:45:27.679 D/ImageCapture( 9093): clearPipeline
+12-22 17:45:27.679 D/DeferrableSurface( 9093): surface closed,  useCount=1 closed=true y20@a57c41e
+12-22 17:45:27.679 D/DeferrableSurface( 9093): surface closed,  useCount=1 closed=true y20@dbdd915
+12-22 17:45:27.679 D/CXCP    ( 9093): Detaching [Preview:wd0-09cd9528-cd2b-4bbb-8257-5bdae3087fde, ImageCapture:z10-68383094-f2ff-457b-9718-52b749da451d, ImageAnalysis:o10-52391289-aaad-44b9-839c-f1d2a725c65a] from UseCaseManager<CameraGraphConfigProvider<CameraId-10>>
+12-22 17:45:27.679 W/ScreenFlashWrapper( 9093): completePendingScreenFlashClear: none pending!
+12-22 17:45:27.680 D/CXCP    ( 9093): reset: videoUsage = 0
+12-22 17:45:27.680 D/CXCP    ( 9093): LowLightBoostControl#setLowLightBoostAsync: lowLightBoost = false
+12-22 17:45:27.680 D/CXCP    ( 9093): setFlashAsync: flashMode = 2, requestControl = null
+12-22 17:45:27.680 D/CXCP    ( 9093): setFlashAsync: flashMode = 2, requestControl = null
+12-22 17:45:27.680 W/CXCP    ( 9093): Attach [] from UseCaseManager<CameraGraphConfigProvider<CameraId-10>> (Ignored)
+12-22 17:45:27.680 W/CXCP    ( 9093): Detaching [] from UseCaseManager<CameraGraphConfigProvider<CameraId-10>> (Ignored)
+12-22 17:45:27.683 E/BufferQueueProducer( 9093): [ImageReader-1280x720f22m7-9093-19](id:238500000015,api:4,p:455,c:9093) dequeueBuffer: BufferQueue has been abandoned
+12-22 17:45:27.708 E/BufferQueueProducer( 9093): [ImageReader-1280x720f22m7-9093-19](id:238500000015,api:4,p:455,c:9093) queueBuffer: BufferQueue has been abandoned
+12-22 17:45:27.708 E/Camera3-OutputStream(  455): getBufferLockedCommon: Stream 4: Can't dequeue next output buffer: No such device (-19)
+12-22 17:45:27.708 E/Surface (  455): queueBuffer: error queuing buffer, -19
+12-22 17:45:27.709 D/CXCP    ( 9093): UseCaseCameraRequestControl: closed
+12-22 17:45:27.715 D/CXCP    ( 9093): Closing UseCaseCamera-5
+12-22 17:45:27.716 I/CXCP    ( 9093): Closing CameraGraph-5
+12-22 17:45:27.716 D/CXCP    ( 9093): Closed Camera2CameraController(CameraGraph-5)
+12-22 17:45:27.717 D/CXCP    ( 9093): Closing GraphRequestProcessor-5
+12-22 17:45:27.717 D/CXCP    ( 9093): Closing GraphRequestProcessor-5
+12-22 17:45:27.717 E/BufferQueueProducer( 9093): [ImageReader-1280x720f22m7-9093-19](id:238500000015,api:4,p:455,c:9093) queueBuffer: BufferQueue has been abandoned
+12-22 17:45:27.717 E/Surface (  455): queueBuffer: error queuing buffer, -19
+12-22 17:45:27.717 D/CXCP    ( 9093): GraphProcessor(cameraGraph: CameraGraph-5) onGraphStopping
+12-22 17:45:27.717 D/CXCP    ( 9093): CameraGraph-5 state updated to GRAPH_STOPPING
+12-22 17:45:27.718 D/CXCP    ( 9093): Updated current camera internal state to CombinedCameraState(state=CLOSING, error=null)
+12-22 17:45:27.718 D/CXCP    ( 9093): CaptureSessionState-5 Shutdown
+12-22 17:45:27.718 D/CXCP    ( 9093): Camera2CaptureSequenceProcessor-5#stopRepeating
+12-22 17:45:27.718 D/CXCP    ( 9093): CXCP#stopRepeating-10 - 0.008 ms
+12-22 17:45:27.718 D/CXCP    ( 9093): Camera2CaptureSequenceProcessor-5#abortCaptures
+12-22 17:45:27.721 D/CXCP    ( 9093): CXCP#abortCaptures-10 - 2.746 ms
+12-22 17:45:27.721 D/CXCP    ( 9093): Closing capture session for CaptureSessionState-5
+12-22 17:45:27.721 D/CXCP    ( 9093): CaptureSessionState-5 Closed
+12-22 17:45:27.722 D/CXCP    ( 9093): CaptureSessionState-5 session finalizing
+12-22 17:45:27.722 D/CXCP    ( 9093): Finalizing CaptureSessionState-5
+12-22 17:45:27.722 D/CXCP    ( 9093): SurfaceInactive y20@6e95134 in rs0@b44df8a
+12-22 17:45:27.722 D/DeferrableSurface( 9093): use count-1,  useCount=0 closed=true y20@6e95134
+12-22 17:45:27.722 D/DeferrableSurface( 9093): Surface no longer in use[total_surfaces=3, used_surfaces=2](y20@6e95134}
+12-22 17:45:27.722 D/DeferrableSurface( 9093): Surface terminated[total_surfaces=2, used_surfaces=2](y20@6e95134}
+12-22 17:45:27.722 D/CXCP    ( 9093): SurfaceInactive y20@a57c41e in rs0@b44df8a
+12-22 17:45:27.722 D/DeferrableSurface( 9093): use count-1,  useCount=0 closed=true y20@a57c41e
+12-22 17:45:27.722 D/DeferrableSurface( 9093): Surface no longer in use[total_surfaces=2, used_surfaces=1](y20@a57c41e}
+12-22 17:45:27.722 D/DeferrableSurface( 9093): Surface terminated[total_surfaces=1, used_surfaces=1](y20@a57c41e}
+12-22 17:45:27.722 D/CXCP    ( 9093): SurfaceInactive y20@dbdd915 in rs0@b44df8a
+12-22 17:45:27.722 D/DeferrableSurface( 9093): use count-1,  useCount=0 closed=true y20@dbdd915
+12-22 17:45:27.722 D/DeferrableSurface( 9093): Surface no longer in use[total_surfaces=1, used_surfaces=0](y20@dbdd915}
+12-22 17:45:27.722 D/DeferrableSurface( 9093): Surface terminated[total_surfaces=0, used_surfaces=0](y20@dbdd915}
+12-22 17:45:27.722 D/CXCP    ( 9093): GraphProcessor(cameraGraph: CameraGraph-5) onGraphStopped
+12-22 17:45:27.722 D/CXCP    ( 9093): CameraGraph-5 state updated to GRAPH_STOPPED
+12-22 17:45:27.723 D/CXCP    ( 9093): Updated current camera internal state to CombinedCameraState(state=CLOSED, error=null)
+12-22 17:45:27.732 I/CXCP    ( 9093): Disconnecting VirtualCamera-5
+12-22 17:45:27.732 D/CXCP    ( 9093): Camera2CameraController(CameraGraph-5) is closed
+12-22 17:45:27.732 D/CXCP    ( 9093): Camera2CameraController(CameraGraph-5) finalized
+12-22 17:45:27.732 E/BufferQueueProducer( 9093): [ImageReader-1280x720f22m7-9093-19](id:238500000015,api:4,p:455,c:9093) queueBuffer: BufferQueue has been abandoned
+12-22 17:45:27.732 E/Surface (  455): queueBuffer: error queuing buffer, -19
+12-22 17:45:27.734 D/CXCP    ( 9093): rs0@b44df8a remove surface listener
+12-22 17:45:27.735 D/CXCP    ( 9093): CaptureSessionState-5 Ready
+12-22 17:45:27.735 I/CameraLatencyHistogram(  455): Stream 4 dequeueBuffer latency histogram (261) samples:
+12-22 17:45:27.735 I/CameraLatencyHistogram(  455):         5     10     15     20     25     30     35     40     45    inf (max ms)
+12-22 17:45:27.735 I/CameraLatencyHistogram(  455):      83.52   4.98   3.07   1.92   1.92   1.15   0.77   0.77   0.00   1.92 (%)
+12-22 17:45:27.735 I/CameraLatencyHistogram(  455): Stream 4 latency histogram for wait on max_buffers (387) samples:
+12-22 17:45:27.736 I/CameraLatencyHistogram(  455):        33     66     99    132    165    198    231    264    297    inf (max ms)
+12-22 17:45:27.736 I/CameraLatencyHistogram(  455):      59.69   23.26   11.89   2.84   2.07   0.26   0.00   0.00   0.00   0.00 (%)
+12-22 17:45:27.736 D/camera.provider.ranchu(  343): CameraDeviceSession:configureStreams:176 cfg={ .streams.size=1, .operationMode=0, .cfg.sessionParams.size()=64,  .streamConfigCounter=4, .multiResolutionInputImage=false }
+12-22 17:45:27.736 D/camera.provider.ranchu(  343): CameraDeviceSession:configureStreams:199 stream={ .id=7, .streamType=0, .width=320, .height=240, .format=IMPLEMENTATION_DEFINED, .usage=0x800, .dataSpace={ .low=0x0, .s=0, .t=0, .r=0 }, .rotation=0, .physicalCameraId='', .bufferSize=0, .groupId=-1, .dynamicRangeProfile=0x1 }
+12-22 17:45:27.740 I/RefreshRateSelector(  401): Display 4619827259835644672 policy changed
+12-22 17:45:27.740 I/RefreshRateSelector(  401): Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[60.00 Hz, inf Hz], render=[60.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[60.00 Hz, inf Hz], render=[60.00 Hz, 60.00 Hz]}}
+12-22 17:45:27.740 I/RefreshRateSelector(  401): Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}}
+12-22 17:45:27.740 I/RefreshRateSelector(  401): 0 mode changes were performed under the previous policy
+12-22 17:45:27.750 D/Camera3-Device(  455): Set real time priority for request queue thread (tid 9623)
+12-22 17:45:27.751 I/BpBinder( 9093): onLastStrongRef automatically unlinking death recipients: 
+12-22 17:45:27.752 I/BpBinder( 9093): onLastStrongRef automatically unlinking death recipients: 
+12-22 17:45:27.830 D/EGL_emulation(  837): app_time_stats: avg=8130.95ms min=386.56ms max=15875.35ms count=2
+12-22 17:45:28.145 D/OomAdjuster(  521): Not killing cached processes
+12-22 17:45:28.481 D/TrafficStats( 6205): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 17:45:28.522 W/QueryController( 6205): Could not detect idle state.
+12-22 17:45:28.522 D/UiDevice( 6205): Pressing back button.
+12-22 17:45:28.546 I/GoogleInputMethodService( 1548): GoogleInputMethodService.onKeyDown():2444 Received KEYCODE_BACK. isAllViewsInvisible=false
+12-22 17:45:28.554 D/AutofillManagerService(  521): onBackKeyPressed()
+12-22 17:45:28.624 D/EGL_emulation( 9093): app_time_stats: avg=213.33ms min=21.08ms max=834.34ms count=5
+12-22 17:45:28.739 D/CXCP    ( 9093): PruningProcessingQueue: Pruning [RequestClose(activeCamera=ActiveCamera(cameraId=CameraId-10)@c25c4d6)]
+12-22 17:45:28.739 D/CXCP    ( 9093): PruningProcessingQueue: Processing RequestClose(activeCamera=ActiveCamera(cameraId=CameraId-10)@c25c4d6)
+12-22 17:45:28.739 I/CXCP    ( 9093): PruningCamera2DeviceManager#processRequestClose(CameraId-10)
+12-22 17:45:28.739 D/CXCP    ( 9093): handleQuirksBeforeClosing(android.hardware.camera2.impl.CameraDeviceImpl@79020f0)
+12-22 17:45:28.739 D/CXCP    ( 9093): CaptureSessionState-5 session disconnecting
+12-22 17:45:28.739 D/CXCP    ( 9093): closeCameraDevice(10)
+12-22 17:45:28.741 I/CXCP    ( 9093): Closing Camera 10
+12-22 17:45:28.742 D/Camera2ClientBase(  455): Camera 10: start to disconnect
+12-22 17:45:28.742 D/Camera2ClientBase(  455): Camera 10: serializationLock acquired
+12-22 17:45:28.743 D/Camera2ClientBase(  455): Camera 10: Shutting down
+12-22 17:45:28.743 D/Camera2ClientBase(  455): Camera 10: start to cacheDump

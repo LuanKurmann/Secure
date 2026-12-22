@@ -1,0 +1,72 @@
+[run.sh] Disks vor dem Formatieren:
+disk:253,80
+disk:7,304
+[run.sh] Formatiere disk:253,80 als Wechseldatenträger
+[run.sh] Formatiere disk:7,304 als Wechseldatenträger
+[run.sh] Volumes:
+private mounted null
+public:7,305 mounted 437D-190E
+emulated;0 mounted null
+public:253,81 mounted EB75-190E
+[run.sh] Ordner minta-stick auf 437D-190E
+[run.sh] Ordner minta-stick auf EB75-190E
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+[17:37:18] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
+[17:37:18] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': 'EB75-190E'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': '437D-190E'}]
+[17:37:19] Stick stick_b (public:7,305) → unmounted
+[17:37:19] ▶ 01 Stick erkannt und freigegeben  [frei 5201 MB, Emulator 4927 MB]
+[17:37:36]   → ok (17 s) 
+[17:37:36] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern  [frei 4984 MB, Emulator 5148 MB]
+[17:38:22]   → ok (46 s) 
+[17:38:22] ▶ 03 Nur Kamera-Berechtigung  [frei 4873 MB, Emulator 5247 MB]
+[17:38:22] Berechtigungen: ['android.permission.CAMERA', 'dev.minta.minta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
+[17:38:22]   → ok (0 s) 
+[17:38:22] ▶ 04 Verlassen sperrt, Entsperren klappt  [frei 4872 MB, Emulator 5247 MB]
+[17:38:39] Entsperrt in 12.8 s
+[17:38:40]   → ok (19 s) 
+[17:38:40] ▶ 05 Login anlegen und finden  [frei 4869 MB, Emulator 5247 MB]
+[17:39:00]   → ok (19 s) 
+[17:39:00] ▶ 06 2FA-Code per Schlüssel  [frei 4841 MB, Emulator 5297 MB]
+[17:39:20]   → ok (20 s) 
+[17:39:20] ▶ 07 Karte: Prüfziffer, Kartenart, verdeckte Nummer  [frei 4808 MB, Emulator 5306 MB]
+[17:39:37]   → ok (17 s) 
+[17:39:37] ▶ 08 Suche findet Inhaber, nie Kartennummern  [frei 4804 MB, Emulator 5306 MB]
+[17:40:01]   → ok (24 s) 
+[17:40:01] ▶ 09 CSV-Import mit Löschen der Datei  [frei 4787 MB, Emulator 5306 MB]
+[17:41:05]   → ok (64 s) 
+[17:41:05] ▶ 10 Dokument aus Foto, Texterkennung, Suche  [frei 4812 MB, Emulator 5327 MB]
+[17:41:41]   → ok (36 s) 
+[17:41:41] ▶ 13 Autofill einschalten  [frei 4740 MB, Emulator 5380 MB]
+[17:41:55]   → ok (14 s) 
+[17:41:55] ▶ 14 Autofill: neuen Login in Minta speichern  [frei 4738 MB, Emulator 5380 MB]
+[17:42:19] Entsperrt in 12.3 s
+[17:42:25]   → ok (30 s) 
+[17:42:25] ▶ 15 Autofill: mit Minta ausfüllen  [frei 4570 MB, Emulator 5538 MB]
+[17:42:41] Entsperrt in 10.5 s
+[17:42:51]   → ok (27 s) 
+[17:42:51] ▶ 16 Stick abziehen sperrt sofort  [frei 4449 MB, Emulator 5667 MB]
+[17:43:07] Entsperrt in 10.8 s
+[17:43:09] Stick stick_a (public:253,81) → unmounted
+[17:43:13] Stick stick_a (public:253,81) → mounted
+[17:43:26] Entsperrt in 12.2 s
+[17:43:27]   → ok (36 s) 
+[17:43:27] ▶ 17 Stick-Pflege: Prüfung  [frei 4285 MB, Emulator 5825 MB]
+[17:43:34]   → ok (7 s) 
+[17:43:34] ▶ 11 Kamera: Erlaubnis und Seite scannen  [frei 4284 MB, Emulator 5825 MB]
+[17:43:50] Entsperrt in 10.6 s
+[17:44:22]   → ok (48 s) 
+[17:44:22] ▶ 12 2FA per QR-Code (Virtual Scene)  [frei 4231 MB, Emulator 5943 MB]
+[17:44:36] Makros: ['Reset_position', 'Track_horizontal_plane', 'Track_vertical_plane', 'Walk_to_image_room']
+[17:44:36] Makro Walk_to_image_room: OK
+[17:44:53]   → ok (31 s) 
+[17:44:53] ▶ 22 Leiste: Reiter, Zurück und Scan-Knopf  [frei 4235 MB, Emulator 5943 MB]
+[17:45:28]   → ok (36 s) 
+[run.sh] Emulator-Prozess und Gerät am Ende:
+   3773 Sl         10:07 6092412 qemu-system-x86
+List of devices attached
+emulator-5554	device
+
+[run.sh] Testskript beendet mit 0
