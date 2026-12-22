@@ -563,3 +563,18 @@ class MintGlow extends StatelessWidget {
     );
   }
 }
+
+/// Kopfzeile für schwarze Vollbild-Seiten (Kamera, Zuschneiden, Bildansicht).
+AppBar darkAppBar({required String title, List<Widget>? actions}) => AppBar(
+  backgroundColor: Colors.transparent,
+  foregroundColor: Colors.white,
+  systemOverlayStyle: mintaSystemBars(Brightness.dark),
+  titleTextStyle: const TextStyle(
+    fontFamily: MintaFonts.display,
+    fontWeight: FontWeight.w600,
+    fontSize: 20,
+    color: Colors.white,
+  ),
+  title: Text(title),
+  actions: actions,
+);

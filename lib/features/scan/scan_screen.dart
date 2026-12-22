@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/scan/scan_image.dart';
 import '../../theme/minta_colors.dart';
 import '../../theme/minta_icons.dart';
+import '../../widgets/minta_ui.dart';
+import 'camera_gate.dart';
 import 'crop_screen.dart';
 import 'scan_jobs.dart';
 
@@ -42,23 +44,23 @@ class _ScanScreenState extends State<ScanScreen> {
         setState(() => _error = 'Keine Rückkamera gefunden.');
         return;
       }
-      final cam = CameraController(
-        back,
-        ResolutionPreset.ultraHigh,
-        enableAudio: false,
-        imageFormatGroup: ImageFormatGroup.yuv420,
+      final cam = await CameraGate.open(
+        () => CameraController(
+          back,
+          ResolutionPreset.ultraHigh,
+          enableAudio: false,
+          imageFormatGroup: ImageFormatGroup.yuv420,
+        ),
+        wanted: () => mounted,
       );
-      await cam.initialize();
-      if (!mounted) {
-        await cam.dispose();
-        return;
-      }
+      if (cam == null) return;
+      if (!mounted) return await CameraGate.close(cam);
       await cam.lockCaptureOrientation(DeviceOrientation.portraitUp).catchError((_) {});
       setState(() => _camera = cam);
     } on CameraException catch (e) {
       if (!mounted) return;
       setState(
-        () => _error = e.code.contains('Access') || e.code.contains('ermission')
+        () => _error = CameraGate.isDenied(e)
             ? 'Minta darf die Kamera nicht verwenden. Du kannst das in den Android-Einstellungen '
                   'erlauben.'
             : 'Kamera konnte nicht gestartet werden (${e.code}).',
@@ -154,12 +156,7 @@ class _ScanScreenState extends State<ScanScreen> {
   void dispose() {
     final cam = _camera;
     _camera = null;
-    if (cam != null) {
-      () async {
-        if (cam.value.isStreamingImages) await cam.stopImageStream().catchError((_) {});
-        await cam.dispose();
-      }();
-    }
+    if (cam != null) CameraGate.close(cam);
     super.dispose();
   }
 
@@ -182,10 +179,8 @@ class _ScanScreenState extends State<ScanScreen> {
       child: Scaffold(
         backgroundColor: Colors.black,
         extendBodyBehindAppBar: true,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          foregroundColor: Colors.white,
-          title: const Text('Scannen'),
+        appBar: darkAppBar(
+          title: 'Scannen',
           actions: [
             if (cam != null)
               IconButton(

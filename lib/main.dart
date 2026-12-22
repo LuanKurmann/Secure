@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -31,6 +32,7 @@ Future<void> autofillMain() async {
 
 void _run({AutofillPort? autofill, AutofillRequest? request}) {
   WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   final keys = VaultKeys(DartVaultCrypto());
 
   final MintaServices services;

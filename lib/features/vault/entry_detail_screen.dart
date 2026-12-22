@@ -771,11 +771,7 @@ class _ImageViewerState extends State<_ImageViewer> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        title: Text('${_i + 1} / ${widget.images.length}'),
-      ),
+      appBar: darkAppBar(title: '${_i + 1} / ${widget.images.length}'),
       body: PageView.builder(
         controller: _pages,
         itemCount: widget.images.length,

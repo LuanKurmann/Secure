@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/scan/scan_image.dart';
 import '../../theme/minta_colors.dart';
 import '../../theme/minta_icons.dart';
+import '../../widgets/minta_ui.dart';
 import 'scan_jobs.dart';
 
 /// Ecken anpassen, Filter wählen, drehen. Gibt die fertige JPEG-Seite zurück.
@@ -44,10 +45,8 @@ class _CropScreenState extends State<CropScreen> {
     final aspect = full.width / full.height;
     return Scaffold(
       backgroundColor: const Color(0xFF0E1412),
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        foregroundColor: Colors.white,
-        title: const Text('Zuschneiden'),
+      appBar: darkAppBar(
+        title: 'Zuschneiden',
         actions: [
           IconButton(
             tooltip: 'Ecken zurücksetzen',

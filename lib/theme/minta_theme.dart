@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'minta_colors.dart';
@@ -8,6 +9,19 @@ abstract final class MintaFonts {
   static const body = 'Inter';
   static const display = 'SpaceGrotesk';
   static const mono = 'JetBrainsMono';
+}
+
+/// Durchsichtige Statusleiste und Gestenleiste mit lesbaren Symbolen.
+SystemUiOverlayStyle mintaSystemBars(Brightness brightness) {
+  final icons = brightness == Brightness.dark ? Brightness.light : Brightness.dark;
+  return SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: icons,
+    statusBarBrightness: brightness,
+    systemNavigationBarColor: Colors.transparent,
+    systemNavigationBarIconBrightness: icons,
+    systemNavigationBarContrastEnforced: false,
+  );
 }
 
 /// Baut das Material-Theme aus den Minta-Tokens.
@@ -152,6 +166,7 @@ ThemeData buildMintaTheme(Brightness brightness) {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
     ),
     appBarTheme: AppBarTheme(
+      systemOverlayStyle: mintaSystemBars(brightness),
       backgroundColor: c.background,
       surfaceTintColor: Colors.transparent,
       scrolledUnderElevation: 0,

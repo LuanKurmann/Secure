@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/autofill/autofill_port.dart';
@@ -96,9 +97,13 @@ class MintaApp extends StatelessWidget {
         theme: buildMintaTheme(Brightness.light),
         darkTheme: buildMintaTheme(Brightness.dark),
         home: const _Root(),
-        builder: services.autofillRequest == null
-            ? null
-            : (context, child) => AutofillFrame(request: services.autofillRequest!, child: child!),
+        builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+          value: mintaSystemBars(Theme.of(context).brightness),
+          child: switch (services.autofillRequest) {
+            null => child!,
+            final request => AutofillFrame(request: request, child: child!),
+          },
+        ),
       ),
     );
   }

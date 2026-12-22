@@ -591,7 +591,9 @@ def t_ocr():
     snap('10-scanner')
     if find('Seite aufnehmen', 5):
         d.press('back')  # Scanner ohne Seiten schliessen → Formular
-        time.sleep(1)
+        gone('Seite aufnehmen', 10)
+        time.sleep(2)  # Übergang abwarten, sonst trifft der Tipp daneben
+    snap('10-formular')
     tap('Foto importieren', 15)
     pick_document('minta-brief.png')
     see('Zuschneiden', 20)
@@ -666,6 +668,20 @@ def t_nav():
     d.press('back')
     time.sleep(1)
     see('Speichern', 10, exact=True)
+    time.sleep(1.5)
+    # Sofort zu, wieder auf: Die Kamera muss trotzdem starten.
+    tap('Scannen', exact=True)
+    see('Seite aufnehmen', 20)
+    d.press('back')
+    gone('Seite aufnehmen', 10)
+    tap('Scannen', 10, exact=True)
+    see('Seite aufnehmen', 20)
+    time.sleep(8)
+    snap('22-scanner')
+    if find('Kamera konnte nicht', 1) or find('Kamera ist nicht', 1):
+        raise Fail('Kamera startet nach schnellem Zu und Auf nicht')
+    d.press('back')
+    time.sleep(1)
     d.press('back')
 
 
