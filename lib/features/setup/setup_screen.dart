@@ -4,10 +4,13 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import '../../core/generator/password_generator.dart';
 import '../../core/vault/recovery_phrase.dart';
 import '../../core/vault/vault.dart';
 import '../../core/vault/vault_contents.dart';
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
+import '../../widgets/minta_ui.dart';
 import 'password_strength.dart';
 
 enum _Step { intro, password, creating, words, check, saving, done }
@@ -35,6 +38,10 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
   Duration? _kdfTime;
   bool _wordsVisible = false;
   String? _error;
+
+  /// Wie oft eine Passphrase vorgeschlagen wurde (0 = nie).
+  int _suggested = 0;
+  String _phrase = '';
 
   @override
   void initState() {
@@ -87,6 +94,7 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
       return;
     }
     _pw.clear();
+    _phrase = '';
     _pw2.clear();
     _created = created;
     _kdfTime = watch.elapsed;
@@ -156,23 +164,8 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
-                child: Row(
-                  children: [
-                    if (_step == _Step.password || _step == _Step.check)
-                      IconButton(
-                        tooltip: 'Zurück',
-                        onPressed: () => _go(_step == _Step.password ? _Step.intro : _Step.words),
-                        icon: const Icon(Icons.arrow_back_rounded),
-                      )
-                    else
-                      const SizedBox(width: 48, height: 48),
-                    Expanded(
-                      child: _Progress(step: _step.index, of: _Step.values.length - 1),
-                    ),
-                    const SizedBox(width: 48),
-                  ],
-                ),
+                padding: const EdgeInsets.fromLTRB(22, 14, 22, 0),
+                child: _Progress(step: _number, label: _stepLabel),
               ),
               Expanded(
                 child: AnimatedSwitcher(
@@ -198,6 +191,23 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
     );
   }
 
+  /// Sichtbarer Schritt 1–5; Warten zählt zum Schritt davor.
+  int get _number => switch (_step) {
+    _Step.intro => 1,
+    _Step.password || _Step.creating => 2,
+    _Step.words => 3,
+    _Step.check || _Step.saving => 4,
+    _Step.done => 5,
+  };
+
+  String get _stepLabel => switch (_number) {
+    1 => 'Schritt 1 von 5 · Stick',
+    2 => 'Schritt 2 von 5 · Master-Passwort',
+    3 => 'Schritt 3 von 5 · Notfall-Wörter',
+    4 => 'Schritt 4 von 5 · Prüfen',
+    _ => 'Fertig',
+  };
+
   Widget _body() => switch (_step) {
     _Step.intro => _intro(),
     _Step.password => _password(),
@@ -219,6 +229,7 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
     required String body,
     required List<Widget> children,
     required Widget action,
+    VoidCallback? onBack,
   }) {
     final text = Theme.of(context).textTheme;
     final c = MintaColors.of(context);
@@ -226,11 +237,11 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
       children: [
         Expanded(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(28, 24, 28, 16),
+            padding: const EdgeInsets.fromLTRB(22, 18, 22, 16),
             children: [
               Text(title, style: text.headlineMedium),
               const SizedBox(height: 8),
-              Text(body, style: text.bodyMedium?.copyWith(height: 1.5)),
+              Text(body, style: text.bodyMedium?.copyWith(color: c.textSecondary, height: 1.5)),
               const SizedBox(height: 24),
               ...children,
               if (_error != null) ...[
@@ -240,7 +251,23 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
             ],
           ),
         ),
-        Padding(padding: const EdgeInsets.fromLTRB(28, 0, 28, 24), child: action),
+        Padding(
+          padding: EdgeInsets.fromLTRB(22, 0, 22, onBack == null ? 24 : 8),
+          child: Column(
+            children: [
+              action,
+              if (onBack != null)
+                TextButton(
+                  onPressed: onBack,
+                  style: TextButton.styleFrom(
+                    foregroundColor: c.textSecondary,
+                    minimumSize: const Size.fromHeight(48),
+                  ),
+                  child: const Text('Zurück'),
+                ),
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -251,17 +278,47 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
       title: 'Neuen Tresor einrichten',
       body:
           'Auf „${lock.stick?.label ?? 'Stick'}“ liegt noch kein Minta-Tresor. '
-          'Es wird ein Ordner MINTA angelegt.',
+          'Minta legt einen Ordner MINTA an.',
       children: [
+        MintaCard(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              IconBox(
+                MintaIcons.stick,
+                size: 46,
+                radius: 14,
+                color: MintaColors.of(context).textSecondary,
+                background: MintaColors.of(context).surfaceMuted,
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      lock.stick?.label ?? 'Stick',
+                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Vorhandene Dateien bleiben unverändert',
+                      style: TextStyle(color: MintaColors.of(context).textMuted, fontSize: 12.5),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
         const _Note(
-          icon: Icons.info_outline_rounded,
-          text:
-              'Test-Build: Der Stick wird noch nicht formatiert. Vorhandene Dateien bleiben '
-              'unverändert.',
+          icon: MintaIcons.info,
+          text: 'Der Stick wird nicht formatiert. Was schon darauf liegt, ist nicht geschützt.',
         ),
         const SizedBox(height: 12),
         const _Note(
-          icon: Icons.key_rounded,
+          icon: MintaIcons.key,
           text:
               'Du brauchst ein Master-Passwort. Es wird nirgends gespeichert – vergessen '
               'heißt: nur die 24 Notfall-Wörter helfen noch.',
@@ -271,6 +328,16 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
     );
   }
 
+  /// Sechs zufällige Wörter (rund 66 Bit), sichtbar zum Einprägen.
+  void _suggest() => setState(() {
+    _phrase = PasswordGenerator()
+        .generate(const GeneratorOptions(mode: GeneratorMode.words, wordCount: 6))
+        .value;
+    _pw.text = _phrase;
+    _pw2.clear();
+    _suggested++;
+  });
+
   Widget _password() {
     return ListenableBuilder(
       listenable: Listenable.merge([_pw, _pw2]),
@@ -279,18 +346,57 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
         final match = _pw.text.isNotEmpty && _pw.text == _pw2.text;
         final ok = strength.acceptable && match;
         return _page(
-          title: 'Master-Passwort',
-          body: 'Mindestens 12 Zeichen. Am besten ein Satz aus mehreren Wörtern.',
+          title: 'Master-Passwort festlegen',
+          body:
+              'Das einzige Passwort, das du dir merken musst. Mehrere Wörter hintereinander '
+              'sind sicher und gut merkbar.',
+          onBack: () => _go(_Step.intro),
           children: [
-            _PasswordField(controller: _pw, hint: 'Master-Passwort'),
+            _PasswordField(
+              key: ValueKey(_suggested),
+              controller: _pw,
+              label: 'Master-Passwort',
+              hint: 'mind. 12 Zeichen',
+              visible: _suggested > 0,
+            ),
             const SizedBox(height: 12),
             _StrengthBar(strength: strength),
             const SizedBox(height: 16),
             _PasswordField(
               controller: _pw2,
-              hint: 'Wiederholen',
+              label: 'Wiederholen',
               error: _pw2.text.isNotEmpty && !match ? 'Stimmt nicht überein.' : null,
             ),
+            const SizedBox(height: 16),
+            DashedButton(label: 'Passphrase vorschlagen', onPressed: _suggest),
+            if (_suggested > 0) ...[
+              const SizedBox(height: 12),
+              MintaCard(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (_pw.text == _phrase)
+                      Text(
+                        _phrase,
+                        style: const TextStyle(
+                          fontFamily: 'JetBrainsMono',
+                          fontSize: 15,
+                          height: 1.6,
+                        ),
+                      ),
+                    Text(
+                      'Präg dir die Wörter mit den Strichen ein und tippe sie bei „Wiederholen“ selbst.',
+                      style: TextStyle(
+                        color: MintaColors.of(context).textMuted,
+                        fontSize: 12.5,
+                        height: 1.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ],
           action: FilledButton(onPressed: ok ? _create : null, child: const Text('Weiter')),
         );
@@ -305,7 +411,7 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       crossAxisCount: 2,
-      childAspectRatio: 3.6,
+      childAspectRatio: 3.8,
       mainAxisSpacing: 8,
       crossAxisSpacing: 8,
       children: [
@@ -366,7 +472,7 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
               FilledButton.icon(
                 style: FilledButton.styleFrom(minimumSize: const Size(200, 50)),
                 onPressed: () => setState(() => _wordsVisible = true),
-                icon: const Icon(Icons.visibility_rounded),
+                icon: const Icon(MintaIcons.eye),
                 label: const Text('Wörter anzeigen'),
               ),
           ],
@@ -388,6 +494,7 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
     return _page(
       title: 'Kurz prüfen',
       body: 'Gib diese drei Wörter von deinem Papier ein.',
+      onBack: () => _go(_Step.words),
       children: [
         for (var i = 0; i < 3; i++) ...[
           Semantics(
@@ -423,68 +530,120 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
 
   Widget _done() {
     final c = MintaColors.of(context);
-    final secs = (_kdfTime!.inMilliseconds / 1000).toStringAsFixed(1);
-    return _page(
-      title: 'Tresor bereit',
-      body: 'Der Tresor liegt jetzt auf dem Stick. Auf diesem Handy ist nichts gespeichert.',
+    final secs = (_kdfTime!.inMilliseconds / 1000).toStringAsFixed(1).replaceAll('.', ',');
+    return Column(
       children: [
-        Center(
-          child: TweenAnimationBuilder<double>(
-            tween: Tween(begin: 0, end: 1),
-            duration: const Duration(milliseconds: 600),
-            curve: Curves.elasticOut,
-            builder: (context, t, child) => Transform.scale(scale: t, child: child),
-            child: Container(
-              width: 96,
-              height: 96,
-              decoration: BoxDecoration(color: c.mintTint, shape: BoxShape.circle),
-              child: Icon(Icons.check_rounded, size: 52, color: c.accentText),
-            ),
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(22, 28, 22, 16),
+            children: [
+              Center(
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: Duration(
+                    milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 600,
+                  ),
+                  curve: Curves.elasticOut,
+                  builder: (context, t, child) => Transform.scale(scale: t, child: child),
+                  child: Container(
+                    width: 96,
+                    height: 96,
+                    margin: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: c.navActive,
+                      shape: BoxShape.circle,
+                      boxShadow: [BoxShadow(color: c.mintTint, spreadRadius: 12)],
+                    ),
+                    child: Icon(MintaIcons.shieldCheck, size: 42, color: c.accentText),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Dein Tresor ist bereit',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              const SizedBox(height: 20),
+              MintaCard(
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                child: Column(
+                  children: [
+                    KeyValueRow(
+                      'Tresor',
+                      MintaScope.of(context).lock.stick?.label ?? 'Stick',
+                      mono: false,
+                    ),
+                    const KeyValueRow('Verschlüsselung', 'XChaCha20-Poly1305', mono: false),
+                    KeyValueRow('Schlüsselableitung', 'Argon2id · $secs s', mono: false),
+                    KeyValueRow('Notfall-Wörter', 'geprüft', mono: false, color: c.accentText),
+                    KeyValueRow('Backup-Stick', 'noch nicht', mono: false, color: c.warningText),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              const _Note(
+                icon: MintaIcons.lock,
+                text: 'Abziehen oder App verlassen sperrt sofort.',
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: 24),
-        _Note(icon: Icons.speed_rounded, text: 'Schlüssel-Ableitung auf diesem Handy: $secs s'),
-        const SizedBox(height: 12),
-        const _Note(
-          icon: Icons.lock_clock_rounded,
-          text: 'Abziehen oder App verlassen sperrt sofort.',
+        Padding(
+          padding: const EdgeInsets.fromLTRB(22, 0, 22, 24),
+          child: FilledButton(
+            style: mintButton(context, height: 56),
+            onPressed: _finish,
+            child: const Text('Tresor öffnen'),
+          ),
         ),
       ],
-      action: FilledButton(onPressed: _finish, child: const Text('Tresor öffnen')),
     );
   }
 }
 
 class _PasswordField extends StatefulWidget {
-  const _PasswordField({required this.controller, required this.hint, this.error});
+  const _PasswordField({
+    super.key,
+    required this.controller,
+    required this.label,
+    this.hint,
+    this.error,
+    this.visible = false,
+  });
 
   final TextEditingController controller;
-  final String hint;
+  final String label;
+  final String? hint;
   final String? error;
+  final bool visible;
 
   @override
   State<_PasswordField> createState() => _PasswordFieldState();
 }
 
 class _PasswordFieldState extends State<_PasswordField> {
-  bool _obscure = true;
+  late bool _obscure = !widget.visible;
 
   @override
-  Widget build(BuildContext context) => TextField(
-    controller: widget.controller,
-    obscureText: _obscure,
-    autocorrect: false,
-    enableSuggestions: false,
-    enableIMEPersonalizedLearning: false,
-    keyboardType: TextInputType.visiblePassword,
-    decoration: InputDecoration(
-      hintText: widget.hint,
-      errorText: widget.error,
-      prefixIcon: const Icon(Icons.key_rounded),
-      suffixIcon: IconButton(
-        tooltip: _obscure ? 'Anzeigen' : 'Verbergen',
-        icon: Icon(_obscure ? Icons.visibility_rounded : Icons.visibility_off_rounded),
-        onPressed: () => setState(() => _obscure = !_obscure),
+  Widget build(BuildContext context) => Labeled(
+    label: widget.label,
+    child: TextField(
+      controller: widget.controller,
+      obscureText: _obscure,
+      autocorrect: false,
+      enableSuggestions: false,
+      enableIMEPersonalizedLearning: false,
+      keyboardType: TextInputType.visiblePassword,
+      style: const TextStyle(fontFamily: 'JetBrainsMono', fontSize: 15),
+      decoration: InputDecoration(
+        hintText: widget.hint,
+        errorText: widget.error,
+        suffixIcon: IconButton(
+          tooltip: _obscure ? 'Anzeigen' : 'Verbergen',
+          icon: Icon(_obscure ? MintaIcons.eye : MintaIcons.eyeOff, size: 20),
+          onPressed: () => setState(() => _obscure = !_obscure),
+        ),
       ),
     ),
   );
@@ -498,59 +657,53 @@ class _StrengthBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = MintaColors.of(context);
-    final color = switch (strength.level) {
-      0 => c.border,
-      1 => c.dangerText,
-      2 => c.warningText,
-      _ => c.mintStrong,
-    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(99),
-          child: TweenAnimationBuilder<double>(
-            tween: Tween(end: strength.level / 4),
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeOutCubic,
-            builder: (context, v, _) => LinearProgressIndicator(
-              value: v,
-              minHeight: 6,
-              color: color,
-              backgroundColor: c.divider,
-            ),
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(strength.label, style: TextStyle(color: c.textMuted, fontSize: 13)),
+        StrengthBars(level: strength.level),
+        const SizedBox(height: 7),
+        Text(strength.label, style: TextStyle(color: c.textMuted, fontSize: 12.5)),
       ],
     );
   }
 }
 
+/// Fünf Balken und die Zeile „SCHRITT 2 VON 5 · …“.
 class _Progress extends StatelessWidget {
-  const _Progress({required this.step, required this.of});
+  const _Progress({required this.step, required this.label});
 
   final int step;
-  final int of;
+  final String label;
 
   @override
   Widget build(BuildContext context) {
     final c = MintaColors.of(context);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (var i = 0; i < of; i++)
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 300),
-            margin: const EdgeInsets.symmetric(horizontal: 3),
-            width: i == step ? 22 : 7,
-            height: 7,
-            decoration: BoxDecoration(
-              color: i <= step ? c.mintStrong : c.border,
-              borderRadius: BorderRadius.circular(99),
-            ),
-          ),
+        Row(
+          children: [
+            for (var i = 1; i <= 5; i++) ...[
+              if (i > 1) const SizedBox(width: 5),
+              Expanded(
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  height: 5,
+                  decoration: BoxDecoration(
+                    color: i < step || step == 5
+                        ? c.mintStrong
+                        : i == step
+                        ? c.mint
+                        : c.disabled,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 12),
+        SectionCaption(label),
       ],
     );
   }
@@ -578,7 +731,11 @@ class _Busy extends StatelessWidget {
           const SizedBox(height: 28),
           Text(title, style: text.headlineSmall, textAlign: TextAlign.center),
           const SizedBox(height: 8),
-          Text(body, style: text.bodyMedium, textAlign: TextAlign.center),
+          Text(
+            body,
+            style: text.bodyMedium?.copyWith(color: c.textSecondary),
+            textAlign: TextAlign.center,
+          ),
         ],
       ),
     );

@@ -1,7 +1,7 @@
 name: minta
 description: "Minta – Passwort- und Dokumenten-Tresor auf dem USB-Stick."
 publish_to: 'none'
-version: 0.11.1+13
+version: 0.12.0+14
 
 environment:
   sdk: ^3.14.3
@@ -33,3 +33,6 @@ flutter:
     - family: JetBrainsMono
       fonts:
         - asset: assets/fonts/JetBrainsMono.ttf
+    - family: MintaIcons
+      fonts:
+        - asset: assets/fonts/MintaIcons.otf

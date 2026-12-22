@@ -140,8 +140,8 @@ void main() {
       await c.upsert(_login('b', 'Forum', url: 'forum.net'));
     });
     await tester.pumpAndSettle();
-    expect(find.text('Vielleicht passend'), findsOneWidget);
-    expect(find.text('Weitere Logins'), findsOneWidget);
+    expect(find.text('VIELLEICHT PASSEND'), findsOneWidget);
+    expect(find.text('WEITERE LOGINS'), findsOneWidget);
 
     // Nicht bestätigt → Rückfrage mit Paketname.
     await tester.tap(find.text('Bank'));
@@ -169,7 +169,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 900));
     });
     await tester.pumpAndSettle();
-    expect(find.text('Passend'), findsOneWidget);
+    expect(find.text('PASSEND'), findsOneWidget);
     expect(services.lock.contents!.byId('a')!.apps, ['ch.bank.mobile']);
 
     await tester.tap(find.text('Abbrechen'));

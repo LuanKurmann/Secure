@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zxing2/qrcode.dart';
 
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
 
 /// Liest einen QR-Code mit der Kamera. Alles passiert auf dem Gerät:
 /// Bilder werden nur im Speicher ausgewertet und nie gespeichert.
@@ -174,7 +175,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> with SingleTickerProv
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.no_photography_rounded, color: Colors.white, size: 48),
+                    const Icon(MintaIcons.cameraOff, color: Colors.white, size: 48),
                     const SizedBox(height: 16),
                     Text(
                       _error!,

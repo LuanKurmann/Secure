@@ -1,0 +1,85 @@
+import 'package:flutter/widgets.dart';
+
+/// Linien-Symbole aus dem Prototyp (Strich 1.9, runde Enden).
+///
+/// Erzeugt von `tool/icons/build.js` – nicht von Hand ändern.
+abstract final class MintaIcons {
+  static const _family = 'MintaIcons';
+
+  static const key = IconData(0xe000, fontFamily: _family);
+  static const note = IconData(0xe001, fontFamily: _family);
+  static const card = IconData(0xe002, fontFamily: _family);
+  static const document = IconData(0xe003, fontFamily: _family);
+  static const folder = IconData(0xe004, fontFamily: _family);
+  static const photo = IconData(0xe005, fontFamily: _family);
+  static const otp = IconData(0xe006, fontFamily: _family);
+  static const vault = IconData(0xe007, fontFamily: _family);
+  static const search = IconData(0xe008, fontFamily: _family);
+  static const shield = IconData(0xe009, fontFamily: _family);
+  static const scan = IconData(0xe00a, fontFamily: _family);
+  static const capture = IconData(0xe00b, fontFamily: _family);
+  static const stick = IconData(0xe00c, fontFamily: _family);
+  static const stickCheck = IconData(0xe00d, fontFamily: _family);
+  static const back = IconData(0xe00e, fontFamily: _family);
+  static const lock = IconData(0xe00f, fontFamily: _family);
+  static const unlock = IconData(0xe010, fontFamily: _family);
+  static const plus = IconData(0xe011, fontFamily: _family);
+  static const close = IconData(0xe012, fontFamily: _family);
+  static const copy = IconData(0xe013, fontFamily: _family);
+  static const eye = IconData(0xe014, fontFamily: _family);
+  static const check = IconData(0xe015, fontFamily: _family);
+  static const warning = IconData(0xe016, fontFamily: _family);
+  static const refresh = IconData(0xe017, fontFamily: _family);
+  static const eyeOff = IconData(0xe018, fontFamily: _family);
+  static const person = IconData(0xe019, fontFamily: _family);
+  static const shieldCheck = IconData(0xe01a, fontFamily: _family);
+  static const password = IconData(0xe01b, fontFamily: _family);
+  static const title = IconData(0xe01c, fontFamily: _family);
+  static const searchEmpty = IconData(0xe01d, fontFamily: _family);
+  static const storage = IconData(0xe01e, fontFamily: _family);
+  static const chevronRight = IconData(0xe01f, fontFamily: _family);
+  static const checkCircle = IconData(0xe020, fontFamily: _family);
+  static const imageOff = IconData(0xe021, fontFamily: _family);
+  static const idCard = IconData(0xe022, fontFamily: _family);
+  static const offline = IconData(0xe023, fontFamily: _family);
+  static const video = IconData(0xe024, fontFamily: _family);
+  static const toggle = IconData(0xe025, fontFamily: _family);
+  static const text = IconData(0xe026, fontFamily: _family);
+  static const gauge = IconData(0xe027, fontFamily: _family);
+  static const download = IconData(0xe028, fontFamily: _family);
+  static const rotate = IconData(0xe029, fontFamily: _family);
+  static const remove = IconData(0xe02a, fontFamily: _family);
+  static const qr = IconData(0xe02b, fontFamily: _family);
+  static const play = IconData(0xe02c, fontFamily: _family);
+  static const number = IconData(0xe02d, fontFamily: _family);
+  static const cameraOff = IconData(0xe02e, fontFamily: _family);
+  static const import_ = IconData(0xe02f, fontFamily: _family);
+  static const chip = IconData(0xe030, fontFamily: _family);
+  static const link = IconData(0xe031, fontFamily: _family);
+  static const unlink = IconData(0xe032, fontFamily: _family);
+  static const share = IconData(0xe033, fontFamily: _family);
+  static const file = IconData(0xe034, fontFamily: _family);
+  static const info = IconData(0xe035, fontFamily: _family);
+  static const hourglass = IconData(0xe036, fontFamily: _family);
+  static const help = IconData(0xe037, fontFamily: _family);
+  static const health = IconData(0xe038, fontFamily: _family);
+  static const maximize = IconData(0xe039, fontFamily: _family);
+  static const folderOpen = IconData(0xe03a, fontFamily: _family);
+  static const torch = IconData(0xe03b, fontFamily: _family);
+  static const torchOff = IconData(0xe03c, fontFamily: _family);
+  static const checklist = IconData(0xe03d, fontFamily: _family);
+  static const expired = IconData(0xe03e, fontFamily: _family);
+  static const error = IconData(0xe03f, fontFamily: _family);
+  static const alert = IconData(0xe040, fontFamily: _family);
+  static const eject = IconData(0xe041, fontFamily: _family);
+  static const edit = IconData(0xe042, fontFamily: _family);
+  static const trash = IconData(0xe043, fontFamily: _family);
+  static const swap = IconData(0xe044, fontFamily: _family);
+  static const clean = IconData(0xe045, fontFamily: _family);
+  static const circle = IconData(0xe046, fontFamily: _family);
+  static const bug = IconData(0xe047, fontFamily: _family);
+  static const sparkles = IconData(0xe048, fontFamily: _family);
+  static const audio = IconData(0xe049, fontFamily: _family);
+  static const attach = IconData(0xe04a, fontFamily: _family);
+  static const authority = IconData(0xe04b, fontFamily: _family);
+}

@@ -5,12 +5,19 @@ import '../../core/vault/card_info.dart';
 import '../../core/vault/entry.dart';
 import '../../core/vault/vault_files.dart';
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
+import '../../theme/minta_theme.dart';
+import '../../widgets/minta_ui.dart';
 import '../setup/password_strength.dart';
 import '../scan/scan_jobs.dart';
 import 'attachments.dart';
+import 'card_views.dart';
 import 'entry_form_screen.dart';
+import 'generator_sheet.dart';
 import 'kinds.dart';
+import 'stick_care_screen.dart';
 import 'totp_view.dart';
+import 'vault_nav.dart';
 import 'widgets.dart';
 
 /// Detail eines Eintrags. Liest live aus dem Tresor, damit Bearbeiten
@@ -45,7 +52,7 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
   Future<void> _delete(VaultEntry entry) async {
     final c = MintaColors.of(context);
     final ok = await showDialog<bool>(
-      context: context,
+      context: VaultNav.fullContext(context),
       useRootNavigator: false,
       builder: (context) => AlertDialog(
         title: const Text('Eintrag löschen?'),
@@ -84,135 +91,172 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
       builder: (context, _) {
         final entry = contents.byId(widget.id);
         if (entry == null) return const Scaffold();
-        return Scaffold(
-          appBar: AppBar(
-            actions: [
-              IconButton(
-                tooltip: 'Bearbeiten',
-                icon: const Icon(Icons.edit_rounded),
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => EntryFormScreen(kind: entry.kind, existing: entry),
-                  ),
-                ),
-              ),
-              IconButton(
-                tooltip: 'Löschen',
-                icon: const Icon(Icons.delete_outline_rounded),
-                onPressed: () => _delete(entry),
-              ),
-              const SizedBox(width: 4),
-            ],
-          ),
-          body: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
-            children: [
-              Row(
+        final visual = entry.kind == EntryKind.card || entry.kind == EntryKind.identity;
+        return VaultPage(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+            child: Enter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Hero(
-                    tag: 'avatar-${entry.id}',
-                    child: EntryAvatar(entry: entry, size: 56),
+                  if (!visual) ...[_head(entry), const SizedBox(height: 18)],
+                  ...switch (entry.kind) {
+                    EntryKind.password => _password(entry),
+                    EntryKind.note => _note(entry),
+                    EntryKind.totp => _totp(entry),
+                    EntryKind.card => _card(entry),
+                    EntryKind.identity => _identity(entry),
+                    EntryKind.document => _document(entry),
+                    EntryKind.file => _fileList(entry),
+                  },
+                  const SizedBox(height: 12),
+                  OutlinedButton(
+                    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
+                    onPressed: () => _edit(entry),
+                    child: const Text('Bearbeiten'),
                   ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Text(entry.title, style: Theme.of(context).textTheme.headlineSmall),
+                  const SizedBox(height: 4),
+                  Center(
+                    child: TextButton(
+                      onPressed: () => _delete(entry),
+                      style: TextButton.styleFrom(
+                        foregroundColor: MintaColors.of(context).dangerText,
+                      ),
+                      child: const Text('Löschen'),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Geändert ${_date(entry.updated)} · erstellt ${_date(entry.created)}',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: MintaColors.of(context).textMuted, fontSize: 12),
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
-              ...switch (entry.kind) {
-                EntryKind.password => _password(entry),
-                EntryKind.note => _note(entry),
-                EntryKind.totp => _totp(entry),
-                EntryKind.card => _card(entry),
-                EntryKind.identity => _identity(entry),
-                EntryKind.document => _document(entry),
-                EntryKind.file => _fileList(entry),
-              },
-              const SizedBox(height: 16),
-              Text(
-                'Geändert ${_date(entry.updated)} · erstellt ${_date(entry.created)}',
-                style: TextStyle(color: MintaColors.of(context).textMuted, fontSize: 12),
-              ),
-            ],
+            ),
           ),
         );
       },
     );
   }
 
+  Widget _head(VaultEntry entry) {
+    final c = MintaColors.of(context);
+    final title = Text(
+      entry.title.isEmpty ? 'Ohne Titel' : entry.title,
+      style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontSize: 26, height: 1.15),
+    );
+    if (entry.kind == EntryKind.note) return title;
+    return Row(
+      children: [
+        Hero(
+          tag: 'avatar-${entry.id}',
+          child: EntryAvatar(entry: entry, size: 60),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              title,
+              const SizedBox(height: 3),
+              Text(
+                'geändert ${ago(entry.updated)}',
+                style: TextStyle(color: c.textMuted, fontSize: 13),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _edit(VaultEntry entry, {String? newPassword}) => Navigator.push<void>(
+    VaultNav.fullContext(context),
+    MaterialPageRoute(
+      builder: (_) =>
+          EntryFormScreen(kind: entry.kind, existing: entry, initialPassword: newPassword),
+    ),
+  );
+
+  /// Neues Passwort erzeugen. Gespeichert wird erst im Formular, damit das
+  /// alte nicht verloren geht, bevor es auf der Webseite geändert ist.
+  Future<void> _regenerate(VaultEntry entry) async {
+    final value = await showGeneratorSheet(VaultNav.fullContext(context));
+    if (value != null && mounted) _edit(entry, newPassword: value);
+  }
+
   List<Widget> _password(VaultEntry e) {
     final c = MintaColors.of(context);
     final strength = PasswordStrength.of(e.password);
-    return [
-      _Card(
-        children: [
-          if (e.username.isNotEmpty)
-            _Row(
-              label: 'Benutzer',
-              value: e.username,
-              trailing: _CopyButton(onPressed: () => _copy('Benutzername', e.username)),
+    final rows = [
+      if (e.username.isNotEmpty)
+        _Row(
+          label: 'Benutzername',
+          value: e.username,
+          actions: [_CopyButton(onPressed: () => _copy('Benutzername', e.username))],
+        ),
+      if (e.password.isNotEmpty) _secretRow('Passwort', e.password, dots: 14),
+      if (e.url.isNotEmpty) _Row(label: 'Webseite', value: e.url),
+      for (final app in e.apps)
+        _Row(
+          label: 'Autofill für',
+          value: app,
+          mono: true,
+          icon: MintaIcons.check,
+          actions: [
+            SquareButton(
+              tooltip: 'Verknüpfung entfernen',
+              icon: MintaIcons.unlink,
+              onPressed: () => _unlinkApp(e, app),
             ),
-          if (e.password.isNotEmpty)
-            _Row(
-              label: 'Passwort',
-              value: _revealed ? e.password : '•' * 12,
-              mono: true,
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
+          ],
+        ),
+      if (e.password.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 13, 16, 15),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Stärke', style: TextStyle(color: c.textMuted, fontSize: 12)),
+              const SizedBox(height: 7),
+              Row(
                 children: [
-                  IconButton(
-                    tooltip: _revealed ? 'Verbergen' : 'Anzeigen',
-                    icon: Icon(_revealed ? Icons.visibility_off_rounded : Icons.visibility_rounded),
-                    onPressed: () => setState(() => _revealed = !_revealed),
+                  StrengthBars(level: strength.level, barWidth: 38),
+                  const SizedBox(width: 10),
+                  Text(
+                    strength.short,
+                    style: TextStyle(
+                      color: switch (strength.level) {
+                        1 => c.dangerText,
+                        2 => c.warningText,
+                        _ => c.accentText,
+                      },
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                    ),
                   ),
-                  _CopyButton(onPressed: () => _copy('Passwort', e.password)),
                 ],
               ),
-            ),
-          if (e.url.isNotEmpty) _Row(label: 'Webseite', value: e.url),
-        ],
-      ),
-      if (e.otp.isNotEmpty) ...[const SizedBox(height: 12), TotpCard(uri: e.otp)],
-      if (e.password.isNotEmpty) ...[
+            ],
+          ),
+        ),
+    ];
+    return [
+      if (rows.isNotEmpty) GroupCard(children: rows),
+      if (isWeak(e)) ...[
         const SizedBox(height: 12),
-        Row(
-          children: [
-            Icon(
-              strength.level >= 3 ? Icons.verified_rounded : Icons.warning_amber_rounded,
-              size: 18,
-              color: strength.level >= 3 ? c.mintStrong : c.warningText,
-            ),
-            const SizedBox(width: 8),
-            Text(strength.label, style: TextStyle(color: c.textMuted, fontSize: 13)),
-          ],
-        ),
+        const NoticeBar(text: 'Dieses Passwort ist leicht zu erraten. Ersetze es am besten jetzt.'),
       ],
-      if (e.notes.isNotEmpty) ...[
-        const SizedBox(height: 16),
-        _Card(
-          children: [_Row(label: 'Notiz', value: e.notes)],
-        ),
-      ],
-      if (e.apps.isNotEmpty) ...[
-        const SizedBox(height: 16),
-        _Card(
-          children: [
-            for (final app in e.apps)
-              _Row(
-                label: 'Ausfüllen in App',
-                value: app,
-                mono: true,
-                trailing: IconButton(
-                  tooltip: 'Verknüpfung entfernen',
-                  icon: const Icon(Icons.link_off_rounded),
-                  onPressed: () => _unlinkApp(e, app),
-                ),
-              ),
-          ],
-        ),
-      ],
+      if (e.otp.isNotEmpty) ...[const SizedBox(height: 12), TotpCard(uri: e.otp)],
+      ..._notesCard(e),
+      const SizedBox(height: 18),
+      FilledButton.icon(
+        style: mintButton(context),
+        onPressed: () => _regenerate(e),
+        icon: const Icon(MintaIcons.refresh, size: 18),
+        label: const Text('Neues Passwort generieren'),
+      ),
     ];
   }
 
@@ -227,22 +271,19 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
   }
 
   List<Widget> _note(VaultEntry e) => [
-    _Card(
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Text(e.notes, style: const TextStyle(fontSize: 16, height: 1.5)),
-        ),
-      ],
-    ),
-    const SizedBox(height: 8),
-    Align(
-      alignment: Alignment.centerLeft,
-      child: TextButton.icon(
-        onPressed: () => _copy('Notiz', e.notes),
-        icon: const Icon(Icons.copy_rounded, size: 18),
-        label: const Text('Kopieren'),
+    MintaCard(
+      padding: const EdgeInsets.all(18),
+      child: Text(
+        e.notes,
+        style: const TextStyle(fontFamily: MintaFonts.mono, fontSize: 14, height: 1.65),
       ),
+    ),
+    const SizedBox(height: 12),
+    FilledButton.icon(
+      style: mintButton(context),
+      onPressed: () => _copy('Notiz', e.notes),
+      icon: const Icon(MintaIcons.copy, size: 18),
+      label: const Text('Kopieren'),
     ),
   ];
 
@@ -250,12 +291,12 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
     TotpCard(uri: e.otp),
     if (e.username.isNotEmpty) ...[
       const SizedBox(height: 12),
-      _Card(
+      GroupCard(
         children: [
           _Row(
             label: 'Konto',
             value: e.username,
-            trailing: _CopyButton(onPressed: () => _copy('Konto', e.username)),
+            actions: [_CopyButton(onPressed: () => _copy('Konto', e.username))],
           ),
         ],
       ),
@@ -263,50 +304,68 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
     ..._notesCard(e),
   ];
 
-  List<Widget> _card(VaultEntry e) {
-    final number = e.field(F.number);
-    return [
-      GestureDetector(
-        onTap: () => setState(() => _revealed = !_revealed),
-        child: PaymentCardView(entry: e, revealed: _revealed),
-      ),
-      const SizedBox(height: 8),
-      Center(
-        child: Text(
-          _revealed ? 'Tippen zum Verbergen' : 'Karte antippen zum Anzeigen',
-          style: TextStyle(color: MintaColors.of(context).textMuted, fontSize: 12),
-        ),
-      ),
-      const SizedBox(height: 12),
-      ..._expiryHint(e.field(F.expiry)),
-      _Card(
-        children: [
-          if (number.isNotEmpty)
-            _secretRow('Kartennummer', formatCardNumber(number), copyValue: digitsOnly(number)),
-          if (e.field(F.holder).isNotEmpty) _plainRow('Inhaber', e.field(F.holder)),
-          if (e.field(F.expiry).isNotEmpty) _plainRow('Gültig bis', e.field(F.expiry)),
-          if (e.field(F.cvc).isNotEmpty) _secretRow('CVC', e.field(F.cvc)),
-          if (e.field(F.pin).isNotEmpty) _secretRow('PIN', e.field(F.pin)),
-        ],
-      ),
-      ..._notesCard(e),
-    ];
-  }
+  List<Widget> _card(VaultEntry e) => [
+    ..._visual(e),
+    ..._rows([
+      if (e.field(F.holder).isNotEmpty) _plainRow('Inhaber', e.field(F.holder)),
+      if (e.field(F.expiry).isNotEmpty) _plainRow('Gültig bis', e.field(F.expiry)),
+      if (e.field(F.cvc).isNotEmpty) _secretRow('Prüfnummer', e.field(F.cvc), dots: 3),
+      if (e.field(F.pin).isNotEmpty) _secretRow('PIN', e.field(F.pin), dots: 4),
+    ]),
+    ..._notesCard(e),
+    ..._cardActions(e, digitsOnly(e.field(F.number))),
+  ];
 
   List<Widget> _identity(VaultEntry e) => [
+    ..._visual(e),
+    ..._rows([
+      if (e.field(F.docType).isNotEmpty) _Row(label: 'Art', value: e.field(F.docType)),
+      if (e.field(F.name).isNotEmpty) _plainRow('Name', e.field(F.name)),
+      if (e.field(F.birth).isNotEmpty) _Row(label: 'Geburtsdatum', value: e.field(F.birth)),
+      if (e.field(F.issued).isNotEmpty) _Row(label: 'Ausgestellt', value: e.field(F.issued)),
+      if (e.field(F.expiry).isNotEmpty) _Row(label: 'Gültig bis', value: e.field(F.expiry)),
+      if (e.field(F.authority).isNotEmpty) _Row(label: 'Behörde', value: e.field(F.authority)),
+    ]),
+    ..._notesCard(e),
+    ..._cardActions(e, e.field(F.number)),
+  ];
+
+  List<Widget> _visual(VaultEntry e) => [
+    GestureDetector(
+      onTap: () => setState(() => _revealed = !_revealed),
+      child: PaymentCardView(entry: e, revealed: _revealed, height: 210),
+    ),
+    const SizedBox(height: 16),
     ..._expiryHint(e.field(F.expiry)),
-    _Card(
+  ];
+
+  List<Widget> _rows(List<Widget> rows) => [if (rows.isNotEmpty) GroupCard(children: rows)];
+
+  List<Widget> _cardActions(VaultEntry e, String number) => [
+    const SizedBox(height: 16),
+    Row(
       children: [
-        if (e.field(F.docType).isNotEmpty) _Row(label: 'Art', value: e.field(F.docType)),
-        if (e.field(F.name).isNotEmpty) _plainRow('Name', e.field(F.name)),
-        if (e.field(F.number).isNotEmpty) _secretRow('Ausweisnummer', e.field(F.number)),
-        if (e.field(F.birth).isNotEmpty) _Row(label: 'Geburtsdatum', value: e.field(F.birth)),
-        if (e.field(F.issued).isNotEmpty) _Row(label: 'Ausgestellt', value: e.field(F.issued)),
-        if (e.field(F.expiry).isNotEmpty) _Row(label: 'Gültig bis', value: e.field(F.expiry)),
-        if (e.field(F.authority).isNotEmpty) _Row(label: 'Behörde', value: e.field(F.authority)),
+        Expanded(
+          child: OutlinedButton(
+            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
+            onPressed: () => setState(() => _revealed = !_revealed),
+            child: Text(_revealed ? 'Verbergen' : 'Anzeigen'),
+          ),
+        ),
+        if (number.isNotEmpty) ...[
+          const SizedBox(width: 10),
+          Expanded(
+            child: FilledButton(
+              style: mintButton(context, height: 50).copyWith(
+                padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 8)),
+              ),
+              onPressed: () => _copy('Nummer', number),
+              child: const Text('Nummer kopieren', maxLines: 1, overflow: TextOverflow.ellipsis),
+            ),
+          ),
+        ],
       ],
     ),
-    ..._notesCard(e),
   ];
 
   List<Widget> _document(VaultEntry e) {
@@ -364,6 +423,7 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
       ),
       const SizedBox(height: 16),
       FilledButton.icon(
+        style: mintButton(context),
         onPressed: () => exportPlain(
           context,
           name: '${_safeName(e.title)}.pdf',
@@ -373,7 +433,7 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
             return pagesToPdf(jpgs);
           },
         ),
-        icon: const Icon(Icons.picture_as_pdf_rounded),
+        icon: const Icon(MintaIcons.document),
         label: const Text('Als PDF exportieren'),
       ),
       const SizedBox(height: 16),
@@ -399,7 +459,7 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.text_snippet_rounded, size: 18, color: c.accentText),
+              Icon(MintaIcons.text, size: 18, color: c.accentText),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -448,7 +508,7 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
             const SizedBox(height: 8),
             TextButton.icon(
               onPressed: () => _recognize(e),
-              icon: const Icon(Icons.document_scanner_outlined, size: 18),
+              icon: const Icon(MintaIcons.scan, size: 18),
               label: Text(missing == 1 ? 'Text erkennen' : 'Text erkennen ($missing Seiten)'),
             ),
           ],
@@ -530,7 +590,7 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
             subtitle: Text(formatBytes(f.size)),
             trailing: IconButton(
               tooltip: 'Exportieren',
-              icon: const Icon(Icons.ios_share_rounded),
+              icon: const Icon(MintaIcons.share),
               onPressed: () => exportPlain(
                 context,
                 name: f.name,
@@ -551,7 +611,7 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
   }
 
   void _openViewer(List<FileRef> images, int start) => Navigator.push<void>(
-    context,
+    VaultNav.fullContext(context),
     MaterialPageRoute(
       builder: (_) => _ImageViewer(images: images, start: start, cache: _cache),
     ),
@@ -563,68 +623,43 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
   }
 
   List<Widget> _expiryHint(String expiry) {
-    final c = MintaColors.of(context);
     final state = expiryState(expiry);
     if (state != ExpiryState.soon && state != ExpiryState.expired) return const [];
     final expired = state == ExpiryState.expired;
     return [
-      Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: expired ? c.dangerBg : c.warningBg,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Row(
-          children: [
-            Icon(
-              expired ? Icons.event_busy_rounded : Icons.schedule_rounded,
-              size: 20,
-              color: expired ? c.dangerText : c.warningText,
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                expired ? 'Abgelaufen' : 'Läuft bald ab ($expiry)',
-                style: TextStyle(
-                  color: expired ? c.dangerText : c.warningText,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ],
-        ),
+      NoticeBar(
+        text: expired ? 'Abgelaufen' : 'Läuft bald ab ($expiry)',
+        icon: expired ? MintaIcons.expired : MintaIcons.otp,
+        danger: expired,
       ),
+      const SizedBox(height: 12),
     ];
   }
 
   Widget _plainRow(String label, String value) => _Row(
     label: label,
     value: value,
-    trailing: _CopyButton(onPressed: () => _copy(label, value)),
+    actions: [_CopyButton(onPressed: () => _copy(label, value))],
   );
 
-  Widget _secretRow(String label, String value, {String? copyValue}) => _Row(
+  Widget _secretRow(String label, String value, {int dots = 8}) => _Row(
     label: label,
-    value: _revealed ? value : '•' * 8,
+    value: _revealed ? value : '•' * dots,
     mono: true,
-    trailing: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        IconButton(
-          tooltip: _revealed ? 'Verbergen' : 'Anzeigen',
-          icon: Icon(_revealed ? Icons.visibility_off_rounded : Icons.visibility_rounded),
-          onPressed: () => setState(() => _revealed = !_revealed),
-        ),
-        _CopyButton(onPressed: () => _copy(label, copyValue ?? value)),
-      ],
-    ),
+    actions: [
+      SquareButton(
+        tooltip: _revealed ? 'Verbergen' : 'Anzeigen',
+        icon: _revealed ? MintaIcons.eyeOff : MintaIcons.eye,
+        onPressed: () => setState(() => _revealed = !_revealed),
+      ),
+      _CopyButton(onPressed: () => _copy(label, value)),
+    ],
   );
 
   List<Widget> _notesCard(VaultEntry e) => [
     if (e.notes.isNotEmpty) ...[
-      const SizedBox(height: 16),
-      _Card(
+      const SizedBox(height: 12),
+      GroupCard(
         children: [_Row(label: 'Notiz', value: e.notes)],
       ),
     ],
@@ -637,45 +672,26 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
   }
 }
 
-class _Card extends StatelessWidget {
-  const _Card({required this.children});
-
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = MintaColors.of(context);
-    return Container(
-      decoration: BoxDecoration(
-        color: c.surface,
-        border: Border.all(color: c.border),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Column(
-        children: [
-          for (final (i, child) in children.indexed) ...[
-            if (i > 0) Divider(height: 1, color: c.divider),
-            child,
-          ],
-        ],
-      ),
-    );
-  }
-}
-
 class _Row extends StatelessWidget {
-  const _Row({required this.label, required this.value, this.trailing, this.mono = false});
+  const _Row({
+    required this.label,
+    required this.value,
+    this.actions = const [],
+    this.mono = false,
+    this.icon,
+  });
 
   final String label;
   final String value;
-  final Widget? trailing;
+  final List<Widget> actions;
   final bool mono;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
     final c = MintaColors.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 6, 12),
+      padding: const EdgeInsets.fromLTRB(16, 13, 16, 13),
       child: Row(
         children: [
           Expanded(
@@ -683,23 +699,36 @@ class _Row extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(label, style: TextStyle(color: c.textMuted, fontSize: 12)),
-                const SizedBox(height: 2),
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 180),
-                  child: Text(
-                    value,
-                    key: ValueKey(value),
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontFamily: mono ? 'JetBrainsMono' : null,
-                      fontWeight: mono ? FontWeight.w600 : FontWeight.w500,
+                const SizedBox(height: 3),
+                Row(
+                  children: [
+                    if (icon != null) ...[
+                      Icon(icon, size: 15, color: c.accentText),
+                      const SizedBox(width: 6),
+                    ],
+                    Flexible(
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 180),
+                        layoutBuilder: (current, previous) => Stack(
+                          alignment: Alignment.centerLeft,
+                          children: [...previous, ?current],
+                        ),
+                        child: Text(
+                          value,
+                          key: ValueKey(value),
+                          style: TextStyle(
+                            fontSize: mono ? 14 : 15,
+                            fontFamily: mono ? MintaFonts.mono : null,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ],
             ),
           ),
-          ?trailing,
+          for (final a in actions) ...[const SizedBox(width: 8), a],
         ],
       ),
     );
@@ -713,122 +742,7 @@ class _CopyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      IconButton(tooltip: 'Kopieren', icon: const Icon(Icons.copy_rounded), onPressed: onPressed);
-}
-
-/// Zahlungskarte als Bild (Verlauf in Minta-Farben).
-class PaymentCardView extends StatelessWidget {
-  const PaymentCardView({super.key, required this.entry, required this.revealed});
-
-  final VaultEntry entry;
-  final bool revealed;
-
-  @override
-  Widget build(BuildContext context) {
-    final number = entry.field(F.number);
-    final brand = CardBrand.of(number);
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    const fg = Colors.white;
-    return AspectRatio(
-      aspectRatio: 1.586, // ISO/IEC 7810 ID-1
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: dark
-                ? const [Color(0xFF0E5E52), Color(0xFF123A35)]
-                : const [Color(0xFF18B89A), Color(0xFF0B6F62)],
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF0B6F62).withValues(alpha: 0.25),
-              blurRadius: 24,
-              offset: const Offset(0, 10),
-            ),
-          ],
-        ),
-        child: DefaultTextStyle.merge(
-          style: const TextStyle(color: fg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      entry.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-                    ),
-                  ),
-                  Text(
-                    brand.label,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontStyle: FontStyle.italic,
-                      fontSize: 15,
-                    ),
-                  ),
-                ],
-              ),
-              const Spacer(),
-              Container(
-                width: 40,
-                height: 30,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE9D58C).withValues(alpha: 0.9),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-              ),
-              const SizedBox(height: 14),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 250),
-                  child: Text(
-                    number.isEmpty
-                        ? '•••• •••• •••• ••••'
-                        : (revealed ? formatCardNumber(number) : maskCardNumber(number)),
-                    key: ValueKey(revealed),
-                    style: const TextStyle(
-                      fontFamily: 'JetBrainsMono',
-                      fontSize: 22,
-                      letterSpacing: 1.5,
-                      fontWeight: FontWeight.w600,
-                      color: fg,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      entry.field(F.holder).toUpperCase(),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 13, letterSpacing: 1),
-                    ),
-                  ),
-                  if (entry.field(F.expiry).isNotEmpty)
-                    Text(
-                      entry.field(F.expiry),
-                      style: const TextStyle(fontFamily: 'JetBrainsMono', fontSize: 13),
-                    ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+      SquareButton(tooltip: 'Kopieren', icon: MintaIcons.copy, onPressed: onPressed);
 }
 
 /// Vollbild mit Zoomen und Wischen.

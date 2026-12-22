@@ -6,6 +6,7 @@ import '../../app.dart';
 import '../../core/storage/stick_storage.dart';
 import '../../core/vault/backup_sync.dart';
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
 
 /// Abgleich mit dem Backup-Stick. Der Tresor bleibt offen, solange das
 /// 60-Sekunden-Fenster läuft.
@@ -65,7 +66,7 @@ class SyncScreen extends StatelessWidget {
                           const SizedBox(height: 10),
                           Text(
                             body,
-                            style: text.bodyMedium?.copyWith(height: 1.5),
+                            style: text.bodyMedium?.copyWith(color: c.textSecondary, height: 1.5),
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -85,40 +86,40 @@ class SyncScreen extends StatelessWidget {
 
   (IconData, String, String) _copy(BackupSync s) => switch (s.step) {
     SyncStep.removeOrigin => (
-      Icons.eject_rounded,
+      MintaIcons.eject,
       'Stick abziehen',
       s.message ?? 'Zieh den Stick „${s.origin.label}“ ab. Der Tresor bleibt dabei offen.',
     ),
     SyncStep.insertOther => (
-      Icons.usb_rounded,
+      MintaIcons.stick,
       'Zweiten Stick anstecken',
       s.message ?? 'Steck jetzt den Backup-Stick an. Ein leerer Stick wird zum Backup.',
     ),
     SyncStep.otherNeedsAccess => (
-      Icons.folder_open_rounded,
+      MintaIcons.folderOpen,
       'Zweiten Stick freigeben',
       'Wähle im nächsten Fenster den Stick selbst (oberste Ebene) und tippe auf '
           '„Zugriff erlauben“.',
     ),
     SyncStep.confirmDirection => (
-      Icons.compare_arrows_rounded,
+      MintaIcons.swap,
       'Der zweite Stick ist neuer',
       'Zweiter Stick: Version ${s.theirVersion} mit ${s.theirCount} Einträgen.\n'
           'Dieser Tresor: Version ${s.ourVersion}.\n\n'
           'Welcher Stand soll auf beiden Sticks gelten?',
     ),
     SyncStep.reinsertOrigin => (
-      Icons.usb_rounded,
+      MintaIcons.stick,
       'Ersten Stick wieder anstecken',
       'Damit auch „${s.origin.label}“ den neueren Stand bekommt.',
     ),
-    SyncStep.working => (Icons.sync_rounded, 'Einen Moment …', s.message ?? ''),
+    SyncStep.working => (MintaIcons.refresh, 'Einen Moment …', s.message ?? ''),
     SyncStep.done => (
-      Icons.check_rounded,
+      MintaIcons.check,
       'Abgeglichen',
       '${s.message}\n\nSteck „${s.origin.label}“ wieder an, um weiterzuarbeiten.',
     ),
-    SyncStep.failed => (Icons.error_outline_rounded, 'Abgleich gestoppt', s.message ?? ''),
+    SyncStep.failed => (MintaIcons.alert, 'Abgleich gestoppt', s.message ?? ''),
   };
 
   List<Widget> _actions(BuildContext context, BackupSync s, MintaColors c) {
@@ -136,7 +137,7 @@ class SyncScreen extends StatelessWidget {
               }
             }
           },
-          icon: const Icon(Icons.usb_rounded),
+          icon: const Icon(MintaIcons.stick),
           label: const Text('Stick auswählen'),
         ),
       ],
@@ -154,7 +155,7 @@ class SyncScreen extends StatelessWidget {
       SyncStep.done || SyncStep.failed => [
         FilledButton.icon(
           onPressed: lock.endSync,
-          icon: const Icon(Icons.lock_rounded),
+          icon: const Icon(MintaIcons.lock),
           label: const Text('Fertig – sperren'),
         ),
       ],

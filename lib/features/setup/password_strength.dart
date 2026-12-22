@@ -33,6 +33,15 @@ final class PasswordStrength {
     _ => 'Sehr stark',
   };
 
+  /// Ein bis zwei Worte, für Balken und Listen.
+  String get short => switch (level) {
+    0 => 'Leer',
+    1 => 'Schwach',
+    2 => 'Okay',
+    3 => 'Stark',
+    _ => 'Sehr stark',
+  };
+
   factory PasswordStrength.of(String pw) {
     if (pw.isEmpty) return const PasswordStrength._(0, 0);
     var pool = 0;

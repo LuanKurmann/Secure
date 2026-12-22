@@ -5,7 +5,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
 import '../../core/otp/totp.dart';
+import '../../core/vault/entry.dart';
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
+import '../../theme/minta_theme.dart';
+import '../../widgets/minta_ui.dart';
 import 'widgets.dart';
 
 /// Baut jede Sekunde neu (für laufende 2FA-Codes).
@@ -50,128 +54,127 @@ Future<void> _copy(BuildContext context, String code) async {
   if (context.mounted) showToast(context, 'Code kopiert · wird in 30 s gelöscht');
 }
 
-/// Großer Code mit Countdown-Ring (Detailansicht).
+/// Laufender Code mit Countdown-Ring (Detail und Formular).
 class TotpCard extends StatelessWidget {
   const TotpCard({super.key, required this.uri});
 
   final String uri;
 
   @override
+  Widget build(BuildContext context) => _CodeCard(uri: uri, label: '2FA-Code');
+}
+
+/// Karte im Reiter „2FA“: Name und Konto, Tippen kopiert.
+class TotpListCard extends StatelessWidget {
+  const TotpListCard({super.key, required this.entry, required this.onOpen});
+
+  final VaultEntry entry;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) => _CodeCard(
+    uri: entry.otp,
+    label: [
+      if (entry.title.isEmpty) 'Ohne Titel' else entry.title,
+      entry.username,
+    ].where((s) => s.isNotEmpty).join(' · '),
+    onOpen: onOpen,
+  );
+}
+
+class _CodeCard extends StatelessWidget {
+  const _CodeCard({required this.uri, required this.label, this.onOpen});
+
+  final String uri;
+  final String label;
+  final VoidCallback? onOpen;
+
+  @override
   Widget build(BuildContext context) {
     final c = MintaColors.of(context);
     final cfg = _tryParse(uri);
+    final open = onOpen == null
+        ? null
+        : IconButton(
+            tooltip: 'Eintrag öffnen',
+            onPressed: onOpen,
+            icon: Icon(MintaIcons.chevronRight, size: 20, color: c.textMuted),
+          );
     if (cfg == null) {
-      return Text('2FA-Schlüssel ist beschädigt.', style: TextStyle(color: c.dangerText));
+      return MintaCard(
+        radius: 18,
+        padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                '$label: 2FA-Schlüssel ist beschädigt.',
+                style: TextStyle(color: c.dangerText),
+              ),
+            ),
+            ?open,
+          ],
+        ),
+      );
     }
     return _Ticking(
       builder: (context, now) {
         final code = cfg.codeAt(now);
         final left = cfg.secondsLeft(now);
         final urgent = left <= 5;
-        return Material(
-          color: c.surface,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-            side: BorderSide(color: c.border),
-          ),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(18),
-            onTap: () => _copy(context, code),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('2FA-Code', style: TextStyle(color: c.textMuted, fontSize: 12)),
-                        const SizedBox(height: 2),
-                        AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 250),
-                          transitionBuilder: (child, a) => FadeTransition(
-                            opacity: a,
-                            child: SlideTransition(
-                              position: Tween(
-                                begin: const Offset(0, 0.3),
-                                end: Offset.zero,
-                              ).animate(a),
-                              child: child,
-                            ),
-                          ),
-                          child: Text(
-                            formatOtp(code),
-                            key: ValueKey(code),
-                            style: TextStyle(
-                              fontFamily: 'JetBrainsMono',
-                              fontSize: 30,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 1.5,
-                              color: urgent ? c.warningText : null,
-                            ),
+        return MintaCard(
+          radius: 18,
+          onTap: () => _copy(context, code),
+          padding: EdgeInsets.fromLTRB(16, 14, open == null ? 16 : 4, 14),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: c.textMuted, fontSize: 13),
+                    ),
+                    const SizedBox(height: 4),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 250),
+                        transitionBuilder: (child, a) => FadeTransition(
+                          opacity: a,
+                          child: SlideTransition(
+                            position: Tween(
+                              begin: const Offset(0, 0.3),
+                              end: Offset.zero,
+                            ).animate(a),
+                            child: child,
                           ),
                         ),
-                        if (urgent)
-                          Text(
-                            'Nächster: ${formatOtp(cfg.codeAt(now.add(Duration(seconds: left))))}',
-                            style: TextStyle(color: c.textMuted, fontSize: 12),
+                        child: Text(
+                          formatOtp(code),
+                          key: ValueKey(code),
+                          style: TextStyle(
+                            fontFamily: MintaFonts.mono,
+                            fontSize: 26,
+                            fontWeight: FontWeight.w500,
+                            letterSpacing: 3,
+                            height: 1.25,
+                            color: urgent ? c.dangerText : c.accentText,
                           ),
-                      ],
+                        ),
+                      ),
                     ),
-                  ),
-                  CountdownRing(left: left, period: cfg.period, size: 40),
-                  const SizedBox(width: 4),
-                  IconButton(
-                    tooltip: 'Code kopieren',
-                    icon: const Icon(Icons.copy_rounded),
-                    onPressed: () => _copy(context, code),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// Kleiner Code für Listen.
-class TotpInline extends StatelessWidget {
-  const TotpInline({super.key, required this.uri});
-
-  final String uri;
-
-  @override
-  Widget build(BuildContext context) {
-    final cfg = _tryParse(uri);
-    if (cfg == null) return const SizedBox.shrink();
-    final c = MintaColors.of(context);
-    return _Ticking(
-      builder: (context, now) {
-        final code = cfg.codeAt(now);
-        final left = cfg.secondsLeft(now);
-        return InkWell(
-          borderRadius: BorderRadius.circular(12),
-          onTap: () => _copy(context, code),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  formatOtp(code),
-                  style: TextStyle(
-                    fontFamily: 'JetBrainsMono',
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                    color: left <= 5 ? c.warningText : c.accentText,
-                  ),
+                  ],
                 ),
-                const SizedBox(width: 8),
-                CountdownRing(left: left, period: cfg.period, size: 22, showNumber: false),
-              ],
-            ),
+              ),
+              const SizedBox(width: 10),
+              CountdownRing(left: left, period: cfg.period, size: 38),
+              ?open,
+            ],
           ),
         );
       },
@@ -181,43 +184,35 @@ class TotpInline extends StatelessWidget {
 
 /// Ring, der mit der Restzeit kleiner wird.
 class CountdownRing extends StatelessWidget {
-  const CountdownRing({
-    super.key,
-    required this.left,
-    required this.period,
-    this.size = 40,
-    this.showNumber = true,
-  });
+  const CountdownRing({super.key, required this.left, required this.period, this.size = 38});
 
   final int left;
   final int period;
   final double size;
-  final bool showNumber;
 
   @override
   Widget build(BuildContext context) {
     final c = MintaColors.of(context);
-    final color = left <= 5 ? c.warningText : c.mintStrong;
+    final color = left <= 5 ? c.dangerText : c.mintStrong;
     return TweenAnimationBuilder<double>(
       tween: Tween(end: left / period),
       duration: const Duration(milliseconds: 900),
       builder: (context, v, _) => CustomPaint(
         size: Size.square(size),
-        painter: _RingPainter(value: v, color: color, track: c.divider),
+        painter: _RingPainter(value: v, color: color, track: c.disabled),
         child: SizedBox.square(
           dimension: size,
-          child: showNumber
-              ? Center(
-                  child: Text(
-                    '$left',
-                    style: TextStyle(
-                      fontSize: size * 0.32,
-                      fontWeight: FontWeight.w700,
-                      color: color,
-                    ),
-                  ),
-                )
-              : null,
+          child: Center(
+            child: Text(
+              '$left',
+              textScaler: TextScaler.noScaling,
+              style: TextStyle(
+                fontSize: size * 0.31,
+                fontWeight: FontWeight.w500,
+                color: left <= 5 ? c.dangerText : c.text,
+              ),
+            ),
+          ),
         ),
       ),
     );

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/scan/scan_image.dart';
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
 import 'scan_jobs.dart';
 
 /// Ecken anpassen, Filter wählen, drehen. Gibt die fertige JPEG-Seite zurück.
@@ -51,14 +52,14 @@ class _CropScreenState extends State<CropScreen> {
           IconButton(
             tooltip: 'Ecken zurücksetzen',
             onPressed: () => setState(() => _quad = [...widget.page.quad]),
-            icon: const Icon(Icons.crop_free_rounded),
+            icon: const Icon(MintaIcons.maximize),
           ),
           IconButton(
             tooltip: 'Ganzes Bild',
             onPressed: () => setState(
               () => _quad = const [(x: 0, y: 0), (x: 1, y: 0), (x: 1, y: 1), (x: 0, y: 1)],
             ),
-            icon: const Icon(Icons.fullscreen_rounded),
+            icon: const Icon(MintaIcons.maximize),
           ),
         ],
       ),
@@ -163,7 +164,7 @@ class _CropScreenState extends State<CropScreen> {
                     icon: AnimatedRotation(
                       turns: _turns / 4,
                       duration: const Duration(milliseconds: 200),
-                      child: const Icon(Icons.rotate_90_degrees_cw_rounded),
+                      child: const Icon(MintaIcons.rotate),
                     ),
                   ),
                 ],

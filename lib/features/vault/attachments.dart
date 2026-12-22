@@ -6,7 +6,9 @@ import '../../app.dart';
 import '../../core/files/file_port.dart';
 import '../../core/vault/vault_files.dart';
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
 import 'kinds.dart';
+import 'vault_nav.dart';
 import 'widgets.dart';
 
 /// Entschlüsselte Dateien eines Bildschirms. Wird beim Schließen geleert
@@ -53,7 +55,7 @@ class VaultImage extends StatelessWidget {
         if (snap.hasError) {
           return ColoredBox(
             color: c.dangerBg,
-            child: Center(child: Icon(Icons.broken_image_rounded, color: c.dangerText)),
+            child: Center(child: Icon(MintaIcons.imageOff, color: c.dangerText)),
           );
         }
         final data = snap.data;
@@ -137,12 +139,12 @@ class AttachmentThumb extends StatelessWidget {
 }
 
 IconData fileIcon(String mime) => switch (mime) {
-  'application/pdf' => Icons.picture_as_pdf_rounded,
-  _ when mime.startsWith('image/') => Icons.image_rounded,
-  _ when mime.startsWith('text/') => Icons.article_rounded,
-  _ when mime.startsWith('audio/') => Icons.audio_file_rounded,
-  _ when mime.startsWith('video/') => Icons.video_file_rounded,
-  _ => Icons.insert_drive_file_rounded,
+  'application/pdf' => MintaIcons.document,
+  _ when mime.startsWith('image/') => MintaIcons.photo,
+  _ when mime.startsWith('text/') => MintaIcons.text,
+  _ when mime.startsWith('audio/') => MintaIcons.audio,
+  _ when mime.startsWith('video/') => MintaIcons.video,
+  _ => MintaIcons.file,
 };
 
 /// Speichert neue Anhänge verschlüsselt und liefert die Liste in Reihenfolge.
@@ -192,7 +194,7 @@ Future<void> exportPlain(
   required Future<Uint8List> Function() bytes,
 }) async {
   final ok = await showDialog<bool>(
-    context: context,
+    context: VaultNav.fullContext(context),
     useRootNavigator: false,
     builder: (context) => AlertDialog(
       title: const Text('Unverschlüsselt exportieren?'),

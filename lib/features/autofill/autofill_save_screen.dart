@@ -5,6 +5,7 @@ import '../../core/autofill/autofill_port.dart';
 import '../../core/autofill/autofill_save.dart';
 import '../../core/vault/vault_contents.dart';
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
 import '../vault/widgets.dart';
 
 /// Neu eingetippten Login einer anderen App in Minta speichern.
@@ -128,14 +129,14 @@ class _AutofillSaveScreenState extends State<AutofillSaveScreen> {
     } else if (_missing) {
       body = _message(
         c,
-        icon: Icons.hourglass_empty_rounded,
+        icon: MintaIcons.hourglass,
         title: 'Nichts mehr zu speichern',
         text: 'Der Login wurde schon abgeholt oder ist abgelaufen. Tippe ihn nochmals in der App ein.',
       );
     } else if (_plan?.alreadySaved case final same?) {
       body = _message(
         c,
-        icon: Icons.check_circle_rounded,
+        icon: MintaIcons.checkCircle,
         title: 'Schon gespeichert',
         text:
             'Dieser Login steht bereits unter „${same.title.isEmpty ? 'Ohne Titel' : same.title}“ in Minta.',
@@ -219,9 +220,9 @@ class _AutofillSaveScreenState extends State<AutofillSaveScreen> {
           ),
           const SizedBox(height: 12),
         ],
-        if (isNew) _field(_title, 'Titel', icon: Icons.title_rounded),
-        _field(_user, 'Benutzername / E-Mail', icon: Icons.person_rounded),
-        _field(_password, 'Passwort', icon: Icons.key_rounded, secret: true),
+        if (isNew) _field(_title, 'Titel', icon: MintaIcons.title),
+        _field(_user, 'Benutzername / E-Mail', icon: MintaIcons.person),
+        _field(_password, 'Passwort', icon: MintaIcons.key, secret: true),
         if (!r.isBrowser)
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
@@ -249,7 +250,7 @@ class _AutofillSaveScreenState extends State<AutofillSaveScreen> {
                   dimension: 18,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : const Icon(Icons.lock_rounded),
+              : const Icon(MintaIcons.lock),
           label: Text(isNew ? 'Verschlüsselt speichern' : 'Passwort aktualisieren'),
         ),
         const SizedBox(height: 8),
@@ -279,7 +280,7 @@ class _AutofillSaveScreenState extends State<AutofillSaveScreen> {
           suffixIcon: secret
               ? IconButton(
                   tooltip: _obscure ? 'Anzeigen' : 'Verbergen',
-                  icon: Icon(_obscure ? Icons.visibility_rounded : Icons.visibility_off_rounded),
+                  icon: Icon(_obscure ? MintaIcons.eye : MintaIcons.eyeOff),
                   onPressed: () => setState(() => _obscure = !_obscure),
                 )
               : null,

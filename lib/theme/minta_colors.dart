@@ -25,6 +25,13 @@ class MintaColors extends ThemeExtension<MintaColors> {
     required this.warningText,
     required this.dangerBg,
     required this.dangerText,
+    required this.navActive,
+    required this.dashBorder,
+    required this.dashBg,
+    required this.outline,
+    required this.disabled,
+    required this.payCard,
+    required this.idCard,
   });
 
   final Color background;
@@ -55,6 +62,29 @@ class MintaColors extends ThemeExtension<MintaColors> {
   final Color dangerBg;
   final Color dangerText;
 
+  /// Aktiver Punkt in der Leiste unten.
+  final Color navActive;
+
+  /// Gestrichelte Knöpfe (Rand / Fläche).
+  final Color dashBorder;
+  final Color dashBg;
+
+  /// Rand von Feldern und Umriss-Knöpfen.
+  final Color outline;
+  final Color disabled;
+
+  /// Zahlungskarte bzw. Ausweis als Bild.
+  final Color payCard;
+  final Color idCard;
+
+  /// Farbe je Passwort-Stufe (0 = leer … 4 = sehr stark), wie im Prototyp.
+  static Color strength(int level) => switch (level) {
+    <= 1 => const Color(0xFFE5484D),
+    2 => const Color(0xFFE8A317),
+    3 => const Color(0xFF14B8A6),
+    _ => const Color(0xFF0F766E),
+  };
+
   static const light = MintaColors(
     background: Color(0xFFF7F9F8),
     surface: Color(0xFFFFFFFF),
@@ -75,6 +105,13 @@ class MintaColors extends ThemeExtension<MintaColors> {
     warningText: Color(0xFF8A4B0B),
     dangerBg: Color(0xFFFDECEC),
     dangerText: Color(0xFF8F1D21),
+    navActive: Color(0xFFCCFBF1),
+    dashBorder: Color(0xFF9FD9CF),
+    dashBg: Color(0xFFF2FBF9),
+    outline: Color(0xFFDDE3E6),
+    disabled: Color(0xFFE4E8EB),
+    payCard: Color(0xFF0E1512),
+    idCard: Color(0xFFFFFFFF),
   );
 
   static const dark = MintaColors(
@@ -97,6 +134,13 @@ class MintaColors extends ThemeExtension<MintaColors> {
     warningText: Color(0xFFF5C77E),
     dangerBg: Color(0xFF3B1616),
     dangerText: Color(0xFFF4A3A3),
+    navActive: Color(0xFF134E46),
+    dashBorder: Color(0xFF2F6B61),
+    dashBg: Color(0xFF10221F),
+    outline: Color(0xFF2C3534),
+    disabled: Color(0xFF232B2A),
+    payCard: Color(0xFF1F2B29),
+    idCard: Color(0xFFE8ECEA),
   );
 
   static MintaColors of(BuildContext context) =>
@@ -129,6 +173,13 @@ class MintaColors extends ThemeExtension<MintaColors> {
       warningText: l(warningText, other.warningText),
       dangerBg: l(dangerBg, other.dangerBg),
       dangerText: l(dangerText, other.dangerText),
+      navActive: l(navActive, other.navActive),
+      dashBorder: l(dashBorder, other.dashBorder),
+      dashBg: l(dashBg, other.dashBg),
+      outline: l(outline, other.outline),
+      disabled: l(disabled, other.disabled),
+      payCard: l(payCard, other.payCard),
+      idCard: l(idCard, other.idCard),
     );
   }
 }

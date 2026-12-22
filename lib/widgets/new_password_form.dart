@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/setup/password_strength.dart';
 import '../theme/minta_colors.dart';
+import '../theme/minta_icons.dart';
+import 'minta_ui.dart';
 
 /// Neues Master-Passwort + Wiederholung + Stärke. Ruft [onSubmit] erst auf,
 /// wenn beides passt und das Passwort stark genug ist.
@@ -49,27 +51,13 @@ class _NewPasswordFormState extends State<NewPasswordForm> {
         final strength = PasswordStrength.of(_pw.text);
         final match = _pw.text.isNotEmpty && _pw.text == _pw2.text;
         final ok = strength.acceptable && match && !widget.busy;
-        final color = switch (strength.level) {
-          0 => c.border,
-          1 => c.dangerText,
-          2 => c.warningText,
-          _ => c.mintStrong,
-        };
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ...widget.leading,
             _field(_pw, 'Neues Master-Passwort'),
             const SizedBox(height: 10),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(99),
-              child: LinearProgressIndicator(
-                value: strength.level / 4,
-                minHeight: 6,
-                color: color,
-                backgroundColor: c.divider,
-              ),
-            ),
+            StrengthBars(level: strength.level),
             const SizedBox(height: 6),
             Text(strength.label, style: TextStyle(color: c.textMuted, fontSize: 13)),
             const SizedBox(height: 14),
@@ -103,21 +91,23 @@ class _NewPasswordFormState extends State<NewPasswordForm> {
     );
   }
 
-  Widget _field(TextEditingController controller, String hint, {String? error}) => TextField(
-    controller: controller,
-    obscureText: _obscure,
-    autocorrect: false,
-    enableSuggestions: false,
-    enableIMEPersonalizedLearning: false,
-    keyboardType: TextInputType.visiblePassword,
-    decoration: InputDecoration(
-      hintText: hint,
-      errorText: error,
-      prefixIcon: const Icon(Icons.key_rounded),
-      suffixIcon: IconButton(
-        tooltip: _obscure ? 'Anzeigen' : 'Verbergen',
-        icon: Icon(_obscure ? Icons.visibility_rounded : Icons.visibility_off_rounded),
-        onPressed: () => setState(() => _obscure = !_obscure),
+  Widget _field(TextEditingController controller, String label, {String? error}) => Labeled(
+    label: label,
+    child: TextField(
+      controller: controller,
+      obscureText: _obscure,
+      autocorrect: false,
+      enableSuggestions: false,
+      enableIMEPersonalizedLearning: false,
+      keyboardType: TextInputType.visiblePassword,
+      style: const TextStyle(fontFamily: 'JetBrainsMono', fontSize: 15),
+      decoration: InputDecoration(
+        errorText: error,
+        suffixIcon: IconButton(
+          tooltip: _obscure ? 'Anzeigen' : 'Verbergen',
+          icon: Icon(_obscure ? MintaIcons.eye : MintaIcons.eyeOff, size: 20),
+          onPressed: () => setState(() => _obscure = !_obscure),
+        ),
       ),
     ),
   );

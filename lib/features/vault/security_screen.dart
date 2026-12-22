@@ -5,9 +5,12 @@ import '../../app.dart';
 import '../../core/autofill/autofill_port.dart';
 import '../../core/vault/vault.dart';
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
+import '../../widgets/minta_ui.dart';
 import '../../widgets/new_password_form.dart';
 import 'import_screen.dart';
 import 'stick_care_screen.dart';
+import 'vault_nav.dart';
 import 'widgets.dart';
 
 /// Sicherheit: Backup-Stick, Master-Passwort, Technik.
@@ -16,105 +19,139 @@ class SecurityScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = MintaColors.of(context);
-    final text = Theme.of(context).textTheme;
     final services = MintaScope.of(context);
     final lock = services.lock;
     final kdf = services.kdf;
     final contents = lock.contents;
-    return Scaffold(
-      appBar: AppBar(title: const Text('Sicherheit')),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
-        children: [
-          _Section(
-            icon: Icons.sync_rounded,
-            title: 'Backup-Stick',
-            body:
-                'Gleicht diesen Tresor mit einem zweiten Stick ab. Ein leerer Stick wird zur '
-                'Kopie. Du hast 60 Sekunden für jeden Stick-Wechsel.',
-            child: FilledButton.icon(
-              onPressed: lock.startSync,
-              icon: const Icon(Icons.sync_rounded),
-              label: const Text('Jetzt abgleichen'),
-            ),
-          ),
-          const SizedBox(height: 12),
-          _Section(
-            icon: Icons.health_and_safety_rounded,
-            title: 'Stick-Pflege',
-            body: contents == null
-                ? 'Platz, Backup-Stand und Prüfung aller verschlüsselten Dateien.'
-                : '${backupLabel(contents.meta)}. Platz anzeigen und alle verschlüsselten '
-                      'Dateien prüfen.',
-            child: OutlinedButton(
-              onPressed: () => Navigator.push<void>(
-                context,
-                MaterialPageRoute(builder: (_) => const StickCareScreen()),
+    if (contents == null) return const SizedBox.shrink();
+    void open(Widget page, {bool full = false}) => Navigator.push<void>(
+      full ? VaultNav.fullContext(context) : context,
+      MaterialPageRoute(builder: (_) => page),
+    );
+    return VaultPage(
+      title: 'Sicherheit',
+      child: ListenableBuilder(
+        listenable: contents,
+        builder: (context, _) => ListView(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+          children: [
+            _Section(
+              icon: MintaIcons.stick,
+              title: 'Backup-Stick',
+              body:
+                  '${backupLabel(contents.meta)}. Ein leerer Stick wird zur Kopie; du hast '
+                  '60 s pro Stick-Wechsel.',
+              child: FilledButton(
+                style: cardButton,
+                onPressed: lock.startSync,
+                child: const Text('Jetzt abgleichen'),
               ),
-              child: const Text('Stick-Pflege öffnen'),
             ),
-          ),
-          const SizedBox(height: 12),
-          _Section(
-            icon: Icons.move_to_inbox_rounded,
-            title: 'Importieren',
-            body:
-                'Passwörter aus Bitwarden, 1Password, KeePass, Chrome oder Firefox übernehmen '
-                '(CSV-Export).',
-            child: OutlinedButton(
-              onPressed: () => Navigator.push<void>(
-                context,
-                MaterialPageRoute(builder: (_) => const ImportScreen()),
+            const SizedBox(height: 14),
+            _Section(
+              icon: MintaIcons.health,
+              title: 'Stick-Pflege',
+              body: 'Platz anzeigen und alle verschlüsselten Dateien prüfen',
+              child: OutlinedButton(
+                style: cardButton,
+                onPressed: () => open(const StickCareScreen()),
+                child: const Text('Stick-Pflege öffnen'),
               ),
-              child: const Text('CSV importieren'),
             ),
-          ),
-          const SizedBox(height: 12),
-          _Section(
-            icon: Icons.key_rounded,
-            title: 'Master-Passwort',
-            body:
-                'Neues Passwort festlegen. Die Einträge bleiben, wie sie sind; die 24 '
-                'Notfall-Wörter gelten weiter.',
-            child: OutlinedButton(
-              onPressed: () => Navigator.push<void>(
-                context,
-                MaterialPageRoute(builder: (_) => const ChangePasswordScreen()),
+            const SizedBox(height: 14),
+            const _AutofillSection(),
+            _Section(
+              icon: MintaIcons.key,
+              title: 'Master-Passwort',
+              body: 'Einträge bleiben gleich, die 24 Notfall-Wörter gelten weiter',
+              child: OutlinedButton(
+                style: cardButton,
+                onPressed: () => open(const ChangePasswordScreen(), full: true),
+                child: const Text('Passwort ändern'),
               ),
-              child: const Text('Passwort ändern'),
             ),
-          ),
-          const SizedBox(height: 12),
-          const _AutofillSection(),
-          const SizedBox(height: 24),
-          Text('Technik', style: text.titleMedium),
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: c.surface,
-              border: Border.all(color: c.border),
-              borderRadius: BorderRadius.circular(18),
+            const SizedBox(height: 14),
+            _Section(
+              icon: MintaIcons.import_,
+              title: 'Importieren',
+              body: 'Aus Bitwarden, 1Password, KeePass, Chrome oder Firefox',
+              child: OutlinedButton(
+                style: cardButton,
+                onPressed: () => open(const ImportScreen(), full: true),
+                child: const Text('CSV importieren'),
+              ),
             ),
-            child: DefaultTextStyle.merge(
-              style: const TextStyle(fontFamily: 'JetBrainsMono', fontSize: 12.5, height: 1.7),
+            const SizedBox(height: 14),
+            MintaCard(
+              padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Schlüssel   Argon2id · ${kdf.memoryKiB ~/ 1024} MiB · t=${kdf.iterations}'),
-                  const Text('Daten       XChaCha20-Poly1305'),
-                  const Text('Notfall     24 Wörter (BIP-39, 256 Bit)'),
+                  const Text(
+                    'Verschlüsselung',
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+                  ),
+                  const SizedBox(height: 8),
+                  const KeyValueRow('Inhalt', 'XChaCha20-Poly1305'),
+                  KeyValueRow(
+                    'Schlüsselableitung',
+                    'Argon2id · ${kdf.memoryKiB ~/ 1024} MiB · t=${kdf.iterations}',
+                  ),
+                  const KeyValueRow('Notfall-Wörter', '24 · 256 Bit'),
                   if (lock.lastKdfDuration case final d?)
-                    Text('Entsperren  ${(d.inMilliseconds / 1000).toStringAsFixed(1)} s'),
-                  if (contents != null)
-                    Text(
-                      'Index       Version ${contents.version} · '
-                      '${contents.entries.length} Einträge',
+                    KeyValueRow(
+                      'Entsperren dauerte',
+                      '${(d.inMilliseconds / 1000).toStringAsFixed(1).replaceAll('.', ',')} s',
                     ),
-                  const Text('Netzwerk    keine Berechtigung'),
+                  KeyValueRow(
+                    'Index',
+                    'Version ${contents.version} · ${contents.entries.length} Einträge',
+                  ),
                 ],
               ),
+            ),
+            const SizedBox(height: 14),
+            const GroupCard(
+              children: [
+                _Rule('Stick abziehen sperrt', 'Sofort, auf jeder Seite'),
+                _Rule('App verlassen sperrt', 'Der Schlüssel wird aus dem Speicher gelöscht'),
+                _Rule('Nichts auf dem Handy', 'Alle Daten liegen nur auf dem Stick'),
+                _Rule('Kein Internet', 'Minta hat keine Netzwerk-Berechtigung'),
+                _Rule('Zwischenablage', 'Wird nach 30 s geleert'),
+                _Rule('Keine Screenshots', 'Android sperrt Bildschirmfotos von Minta'),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Feste Regel, die sich nicht abschalten lässt.
+class _Rule extends StatelessWidget {
+  const _Rule(this.label, this.detail);
+
+  final String label;
+  final String detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = MintaColors.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
+      child: Row(
+        children: [
+          Icon(MintaIcons.check, size: 18, color: c.accentText),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+                const SizedBox(height: 2),
+                Text(detail, style: TextStyle(color: c.textMuted, fontSize: 12)),
+              ],
             ),
           ),
         ],
@@ -154,22 +191,27 @@ class _AutofillSectionState extends State<_AutofillSection> {
     final status = _status;
     if (status == null || status == AutofillStatus.unsupported) return const SizedBox.shrink();
     final on = status == AutofillStatus.on;
-    return _Section(
-      icon: Icons.password_rounded,
-      title: on ? 'Autofill ist aktiv' : 'Autofill',
-      body: on
-          ? 'Minta schlägt sich in Login-Feldern anderer Apps vor. Zum Ausfüllen braucht es '
-                'jedes Mal den Stick und dein Master-Passwort.'
-          : 'Logins direkt in anderen Apps und im Browser ausfüllen. Minta merkt sich dafür '
-                'nichts auf dem Handy: jedes Mal Stick und Master-Passwort. Beim Öffnen der '
-                'Android-Einstellung sperrt Minta.',
-      child: on
-          ? OutlinedButton(onPressed: _enable, child: const Text('Einstellung öffnen'))
-          : FilledButton.icon(
-              onPressed: _enable,
-              icon: const Icon(Icons.toggle_on_rounded),
-              label: const Text('Minta als Autofill wählen'),
-            ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: _Section(
+        icon: MintaIcons.password,
+        title: on ? 'Autofill ist aktiv' : 'Autofill',
+        body: on
+            ? 'Zum Ausfüllen braucht es jedes Mal Stick und Master-Passwort'
+            : 'Logins in Apps und Browser ausfüllen – jedes Mal mit Stick und Master-Passwort. '
+                  'Beim Öffnen der Android-Einstellung sperrt Minta.',
+        child: on
+            ? OutlinedButton(
+                style: cardButton,
+                onPressed: _enable,
+                child: const Text('Einstellung öffnen'),
+              )
+            : FilledButton(
+                style: cardButton,
+                onPressed: _enable,
+                child: const Text('Minta als Autofill wählen'),
+              ),
+      ),
     );
   }
 }
@@ -190,33 +232,27 @@ class _Section extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = MintaColors.of(context);
-    return Container(
+    return MintaCard(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: c.surface,
-        border: Border.all(color: c.border),
-        borderRadius: BorderRadius.circular(20),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: c.mintTint,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(icon, color: c.accentText, size: 22),
-              ),
+              IconBox(icon),
               const SizedBox(width: 12),
-              Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+                    const SizedBox(height: 2),
+                    Text(body, style: TextStyle(color: c.textMuted, fontSize: 12.5, height: 1.35)),
+                  ],
+                ),
+              ),
             ],
           ),
-          const SizedBox(height: 10),
-          Text(body, style: TextStyle(color: c.textSecondary, height: 1.45)),
           const SizedBox(height: 14),
           child,
         ],
@@ -293,17 +329,16 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             submitLabel: 'Passwort ändern',
             onSubmit: _change,
             leading: [
-              TextField(
-                controller: _current,
-                obscureText: true,
-                autocorrect: false,
-                enableSuggestions: false,
-                enableIMEPersonalizedLearning: false,
-                keyboardType: TextInputType.visiblePassword,
-                decoration: InputDecoration(
-                  hintText: 'Aktuelles Passwort',
-                  errorText: _error,
-                  prefixIcon: const Icon(Icons.lock_outline_rounded),
+              Labeled(
+                label: 'Aktuelles Passwort',
+                child: TextField(
+                  controller: _current,
+                  obscureText: true,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  enableIMEPersonalizedLearning: false,
+                  keyboardType: TextInputType.visiblePassword,
+                  decoration: InputDecoration(errorText: _error),
                 ),
               ),
               const SizedBox(height: 20),

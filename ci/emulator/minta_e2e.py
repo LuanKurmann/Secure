@@ -280,17 +280,21 @@ def pick_stick_root():
 
 def unlock(pw=None, timeout=ARGON):
     pw = pw or state['pw']
-    see('Tresor entsperren', 30)
+    see('Stick erkannt', 30)
     fill(0, pw, 'Master-Passwort')
     started = time.time()
     tap('Entsperren', exact=True)
     end = time.time() + timeout
+    clear = 0
     while time.time() < end:
-        if not d.xpath(X('Tresor entsperren')).all():
+        # Zweimal hintereinander weder Passwort-Maske noch Fortschritt = offen.
+        busy = d.xpath(X('Stick erkannt')).all() or d.xpath(X('Tresor wird entschlüsselt')).all()
+        clear = 0 if busy else clear + 1
+        if clear >= 2:
             log(f'Entsperrt in {time.time() - started:.1f} s')
             time.sleep(1)
             return
-        if find('Passwort stimmt nicht', 0.5):
+        if busy and find('Passwort stimmt nicht', 0.5):
             snap('entsperren-falsch')
             raise Fail('Passwort abgelehnt')
         time.sleep(1)
@@ -306,7 +310,7 @@ def home():
         if find('Stick freigeben', 1):
             grant_stick()
             continue
-        if find('Tresor entsperren', 1):
+        if find('Stick erkannt', 1):
             unlock()
             continue
         d.press('back')
@@ -319,17 +323,49 @@ def home():
 def lock():
     home()
     tap('Sperren', exact=True)
-    see('Tresor entsperren', 15)
+    see('Stick erkannt', 15)
 
 
-def new_entry(subtitle_part):
+def new_entry(label):
     home()
     tap('Neu', exact=True)
-    tap(subtitle_part)
+    see('Neu hinzufügen', 10)
+    tap(label, exact=True)
+
+
+def scroll_to(text, exact=False, last=False, tries=8):
+    """Element suchen und so weit scrollen, dass es über der unteren Leiste liegt."""
+    height = d.window_size()[1]
+    for _ in range(tries):
+        els = d.xpath(X(text, exact)).all()
+        if els:
+            el = els[-1] if last else els[0]
+            if 0.12 * height < el.center()[1] < 0.82 * height:
+                return el
+        d.swipe_ext('up', scale=0.4)
+        time.sleep(0.8)
+    raise Fail(f'„{text}“ auch nach Scrollen nicht gesehen')
+
+
+def tap_scroll(text, exact=False, last=False):
+    scroll_to(text, exact, last).click()
+    time.sleep(0.6)
+
+
+def security(item=None):
+    """Reiter Sicherheit von oben, dann ein Punkt darin."""
+    home()
+    tap('Sicherheit', exact=True)
+    for _ in range(2):  # der Reiter merkt sich, wohin gescrollt wurde
+        d.swipe_ext('down', scale=0.7)
+        time.sleep(0.4)
+    if item:
+        tap_scroll(item, exact=True)
 
 
 def search(term):
     home()
+    tap('Suche', exact=True)
     fill(0, term, 'Suche')
     time.sleep(1.5)
 
@@ -433,7 +469,7 @@ def t_setup():
         if not fill_id(f'recovery-check-{pos}', words[pos - 1]):
             fill(i, words[pos - 1], f'Wort {pos}')
     tap('Prüfen und speichern')
-    see('Tresor bereit', ARGON)
+    see('Dein Tresor ist bereit', ARGON)
     tap('Tresor öffnen', exact=True)
     time.sleep(2)
     if not on_home():
@@ -459,13 +495,13 @@ def t_leave_locks():
     d.press('home')
     time.sleep(2)
     d.app_start(PKG)
-    see('Tresor entsperren', 15)
+    see('Stick erkannt', 15)
     unlock()
 
 
 @test('05 Login anlegen und finden')
 def t_login():
-    new_entry('Login mit Benutzer')
+    new_entry('Passwort')
     see('Speichern', 10, exact=True)
     snap('05-formular')
     fill(0, 'CI Testbank', 'Titel')
@@ -479,7 +515,7 @@ def t_login():
 
 @test('06 2FA-Code per Schlüssel')
 def t_totp():
-    new_entry('Einmal-Codes')
+    new_entry('2FA-Code')
     snap('06-formular')
     tap('Schlüssel eingeben')
     fill(0, 'jbsw y3dp ehpk 3pxp', 'Schlüssel')
@@ -497,7 +533,7 @@ def t_totp():
 
 @test('07 Karte: Prüfziffer, Kartenart, verdeckte Nummer')
 def t_card():
-    new_entry('Kredit-, Debit-')
+    new_entry('Karte')
     snap('07-formular')
     fill(0, 'CI Visa', 'Titel')
     fill(1, 'Erika Muster', 'Inhaber')
@@ -523,9 +559,7 @@ def t_search():
 @test('09 CSV-Import mit Löschen der Datei')
 def t_import():
     push_file(os.path.join(FIX, 'minta-import.csv'), '/sdcard/Download/minta-import.csv')
-    home()
-    tap('Sicherheit', exact=True)
-    tap('CSV importieren')
+    security('CSV importieren')
     tap('CSV-Datei auswählen')
     pick_document('minta-import.csv')
     see('Erkannt: Bitwarden', 20)
@@ -541,9 +575,7 @@ def t_import():
     see('CI Shop', 10)
     # Nochmals importieren → alles schon vorhanden.
     push_file(os.path.join(FIX, 'minta-import.csv'), '/sdcard/Download/minta-import.csv')
-    home()
-    tap('Sicherheit', exact=True)
-    tap('CSV importieren')
+    security('CSV importieren')
     tap('CSV-Datei auswählen')
     pick_document('minta-import.csv')
     see('Schon vorhanden', 20)
@@ -554,9 +586,7 @@ def t_import():
 def t_ocr():
     push_file(os.path.join(FIX, 'minta-brief.png'), '/sdcard/Download/minta-brief.png')
     adb(f'pm grant {PKG} android.permission.CAMERA')
-    home()
-    tap('Neu', exact=True)
-    tap('Papier scannen')
+    new_entry('Dokument')
     time.sleep(3)
     snap('10-scanner')
     if find('Seite aufnehmen', 5):
@@ -580,14 +610,12 @@ def t_ocr():
 @test('11 Kamera: Erlaubnis und Seite scannen', soft=True)
 def t_camera():
     adb(f'pm revoke {PKG} android.permission.CAMERA')
-    home()
-    tap('Neu', exact=True)
-    tap('Papier scannen')
+    new_entry('Dokument')
     tap_button(['while using the app', 'während der app-nutzung'], timeout=15)
     see('Seite aufnehmen', 20)
     time.sleep(4)  # Virtual Scene braucht einen Moment
     snap('11-kamera')
-    if find('Tresor entsperren', 1):
+    if find('Stick erkannt', 1):
         raise Fail('Erlaubnis-Dialog hat gesperrt')
     tap('Seite aufnehmen')
     see('Zuschneiden', 30)
@@ -600,7 +628,7 @@ def t_camera():
 
 @test('12 2FA per QR-Code (Virtual Scene)', soft=True)
 def t_qr():
-    new_entry('Einmal-Codes')
+    new_entry('2FA-Code')
     tap('QR-Code scannen')
     time.sleep(10)
     snap('12-qr')
@@ -610,14 +638,43 @@ def t_qr():
     save_form()
 
 
+@test('22 Leiste: Reiter, Zurück und Scan-Knopf')
+def t_nav():
+    home()
+    tap('2FA', exact=True)
+    see('CI 2FA', 10)
+    snap('22-2fa')
+    d.press('back')
+    time.sleep(1)
+    if not on_home():
+        raise Fail('Zurück im Reiter 2FA führt nicht zum Tresor')
+    tap('Passwörter')
+    see('CI Testbank', 10)
+    tap('CI Testbank')
+    see('Bearbeiten', 10)
+    see('Sicherheit', 5, exact=True)
+    snap('22-detail')
+    d.press('back')
+    time.sleep(1)
+    d.press('back')
+    time.sleep(1)
+    if not on_home():
+        raise Fail('Zurück aus Detail und Liste führt nicht zum Tresor')
+    snap('22-start')
+    tap('Scannen', exact=True)
+    see('Seite aufnehmen', 20)
+    d.press('back')
+    time.sleep(1)
+    see('Speichern', 10, exact=True)
+    d.press('back')
+
+
 @test('13 Autofill einschalten')
 def t_autofill_on():
     adb(f'settings put secure autofill_service {PKG}/.MintaAutofillService')
     time.sleep(1)
-    home()
-    tap('Sicherheit', exact=True)
-    d.swipe_ext('up', scale=0.6)
-    see('Autofill ist aktiv', 10)
+    security()
+    scroll_to('Autofill ist aktiv')
     d.press('back')
 
 
@@ -675,17 +732,15 @@ def t_unplug():
     if on_home():
         raise Fail('Noch entsperrt nach dem Abziehen')
     stick('stick_a', True)
-    see('Tresor entsperren', 30)
+    see('Stick erkannt', 30)
     unlock()
 
 
 @test('17 Stick-Pflege: Prüfung')
 def t_care():
-    home()
-    tap('Sicherheit', exact=True)
-    tap('Stick-Pflege öffnen')
+    security('Stick-Pflege öffnen')
     see('frei von', 15)
-    tap('Prüfung starten')
+    tap_scroll('Prüfung starten')
     see('Alles in Ordnung', 120)
     snap('17-pflege')
     d.press('back')
@@ -693,9 +748,7 @@ def t_care():
 
 @test('18 Backup abgleichen und Backup-Stick öffnen')
 def t_backup():
-    home()
-    tap('Sicherheit', exact=True)
-    tap('Jetzt abgleichen')
+    security('Jetzt abgleichen')
     see('Backup abgleichen', 15)
     stick('stick_a', False)
     stick('stick_b', True)
@@ -705,7 +758,7 @@ def t_backup():
     see('Backup-Stick ist aktuell', 300)
     snap('18-abgeglichen')
     tap('Fertig – sperren')
-    see('Tresor entsperren', 20)
+    see('Stick erkannt', 20)
     unlock()
     search('Testbank')
     see('CI Testbank', 10)
@@ -714,28 +767,24 @@ def t_backup():
     lock()
     stick('stick_b', False)
     stick('stick_a', True)
-    see('Tresor entsperren', 30)
+    see('Stick erkannt', 30)
 
 
 @test('19 Abgleich-Zeitfenster läuft nach 60 s ab')
 def t_sync_timeout():
-    home()
-    tap('Sicherheit', exact=True)
-    tap('Jetzt abgleichen')
+    security('Jetzt abgleichen')
     see('Backup abgleichen', 15)
     see('Abgleich-Zeit abgelaufen', 90)
 
 
 @test('20 Master-Passwort ändern')
 def t_change_pw():
-    home()
-    tap('Sicherheit', exact=True)
-    tap('Passwort ändern')
+    security('Passwort ändern')
     see('Aktuelles Passwort', 10)
     fill(0, state['pw'], 'aktuell')
     fill(1, PW2, 'neu')
     fill(2, PW2, 'wiederholen')
-    tap('Passwort ändern', last=True)
+    tap_scroll('Passwort ändern', last=True)
     gone('Aktuelles Passwort', ARGON * 2)
     state['pw'] = PW2
     lock()

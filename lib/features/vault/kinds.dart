@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/vault/entry.dart';
+import '../../theme/minta_icons.dart';
+import '../setup/password_strength.dart';
 
 /// Anzeige-Infos je Eintragsart.
 extension KindInfo on EntryKind {
@@ -24,24 +26,14 @@ extension KindInfo on EntryKind {
     EntryKind.file => 'Neue Datei',
   };
 
-  String get addHint => switch (this) {
-    EntryKind.password => 'Login mit Benutzer, Passwort und Webseite',
-    EntryKind.note => 'Geheimer Text, z. B. WLAN, PINs, Codes',
-    EntryKind.totp => 'Einmal-Codes per QR-Code oder Schlüssel',
-    EntryKind.card => 'Kredit-, Debit- oder Kundenkarte',
-    EntryKind.identity => 'ID, Pass, Führerausweis, Versicherung',
-    EntryKind.document => 'Papier scannen – mehrseitig, gerade gezogen',
-    EntryKind.file => 'PDF, Foto oder andere Datei vom Handy',
-  };
-
   IconData get icon => switch (this) {
-    EntryKind.password => Icons.key_rounded,
-    EntryKind.note => Icons.sticky_note_2_rounded,
-    EntryKind.totp => Icons.timer_rounded,
-    EntryKind.card => Icons.credit_card_rounded,
-    EntryKind.identity => Icons.badge_rounded,
-    EntryKind.document => Icons.document_scanner_rounded,
-    EntryKind.file => Icons.attach_file_rounded,
+    EntryKind.password => MintaIcons.key,
+    EntryKind.note => MintaIcons.note,
+    EntryKind.totp => MintaIcons.otp,
+    EntryKind.card => MintaIcons.card,
+    EntryKind.identity => MintaIcons.idCard,
+    EntryKind.document => MintaIcons.document,
+    EntryKind.file => MintaIcons.folder,
   };
 }
 
@@ -52,6 +44,9 @@ final class EntryCategory {
     required this.icon,
     required this.kinds,
     required this.emptyTitle,
+    required this.addLabel,
+    required this.one,
+    required this.many,
     this.includeOtp = false,
   });
 
@@ -62,6 +57,15 @@ final class EntryCategory {
   final List<EntryKind> kinds;
   final String emptyTitle;
 
+  /// Text des Hinzufügen-Knopfs am Ende der Liste.
+  final String addLabel;
+
+  /// Zählwort, z. B. „Notiz“ / „Notizen“.
+  final String one;
+  final String many;
+
+  String count(int n) => '$n ${n == 1 ? one : many}';
+
   /// Zeigt auch Passwörter mit 2FA.
   final bool includeOtp;
 
@@ -69,42 +73,66 @@ final class EntryCategory {
 
   static const passwords = EntryCategory(
     label: 'Passwörter',
-    icon: Icons.key_rounded,
+    icon: MintaIcons.key,
     kinds: [EntryKind.password],
     emptyTitle: 'Noch keine Passwörter',
+    addLabel: 'Passwort hinzufügen',
+    one: 'Eintrag',
+    many: 'Einträge',
   );
   static const notes = EntryCategory(
     label: 'Notizen',
-    icon: Icons.sticky_note_2_rounded,
+    icon: MintaIcons.note,
     kinds: [EntryKind.note],
     emptyTitle: 'Noch keine Notizen',
+    addLabel: 'Notiz hinzufügen',
+    one: 'Notiz',
+    many: 'Notizen',
   );
   static const cards = EntryCategory(
     label: 'Karten & Ausweise',
-    icon: Icons.credit_card_rounded,
+    icon: MintaIcons.card,
     kinds: [EntryKind.card, EntryKind.identity],
     emptyTitle: 'Noch keine Karten oder Ausweise',
+    addLabel: 'Karte oder Ausweis hinzufügen',
+    one: 'Karte',
+    many: 'Karten',
   );
   static const documents = EntryCategory(
     label: 'Dokumente',
-    icon: Icons.description_rounded,
+    icon: MintaIcons.document,
     kinds: [EntryKind.document],
     emptyTitle: 'Noch keine Dokumente',
+    addLabel: 'Dokument scannen',
+    one: 'Dokument',
+    many: 'Dokumente',
   );
   static const files = EntryCategory(
     label: 'Dateien',
-    icon: Icons.folder_rounded,
+    icon: MintaIcons.folder,
     kinds: [EntryKind.file],
     emptyTitle: 'Noch keine Dateien',
+    addLabel: 'Datei importieren',
+    one: 'Datei',
+    many: 'Dateien',
   );
   static const otp = EntryCategory(
-    label: '2FA',
-    icon: Icons.timer_rounded,
+    label: '2FA-Codes',
+    icon: MintaIcons.otp,
     kinds: [EntryKind.totp],
     emptyTitle: 'Noch keine 2FA-Codes',
+    addLabel: 'QR-Code scannen',
+    one: 'Konto',
+    many: 'Konten',
     includeOtp: true,
   );
 }
+
+/// Passwort, das ersetzt werden sollte.
+bool isWeak(VaultEntry e) =>
+    e.kind == EntryKind.password &&
+    e.password.isNotEmpty &&
+    !PasswordStrength.of(e.password).acceptable;
 
 /// `1536000` → `1,5 MB`.
 String formatBytes(int n) {

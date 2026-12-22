@@ -9,7 +9,9 @@ import '../../core/storage/stick_monitor.dart';
 import '../../core/storage/stick_storage.dart';
 import '../../core/vault/vault_repository.dart';
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
 import '../../widgets/minta_logo.dart';
+import '../../widgets/minta_ui.dart';
 
 /// Warte-Bildschirm: Stick anstecken → (einmalig) freigeben.
 class ConnectScreen extends StatefulWidget {
@@ -98,96 +100,119 @@ class _ConnectScreenState extends State<ConnectScreen> {
         final error = _accessError ?? lock.stickError;
 
         return Scaffold(
-          body: SafeArea(
-            // Scrollt nur, wenn der Platz nicht reicht (kleine Fenster, Autofill-Leiste).
-            child: LayoutBuilder(
-              builder: (context, box) => SingleChildScrollView(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: box.maxHeight),
-                  child: IntrinsicHeight(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(28, 24, 28, 28),
-                      child: Column(
-                        children: [
-                          Row(
-                            children: [
-                              Text(
-                                'Minta',
-                                style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-                              ),
-                              const Spacer(),
-                              const _Chip(icon: Icons.wifi_off_rounded, label: 'Offline'),
-                            ],
-                          ),
-                          const Spacer(),
-                          const _PulsingLogo(),
-                          const SizedBox(height: 40),
-                          AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 300),
-                            child: Column(
-                              key: ValueKey(state),
+          body: MintGlow(
+            child: SafeArea(
+              // Scrollt nur, wenn der Platz nicht reicht (kleine Fenster, Autofill-Leiste).
+              child: LayoutBuilder(
+                builder: (context, box) => SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: box.maxHeight),
+                    child: IntrinsicHeight(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(28, 24, 28, 28),
+                        child: Column(
+                          children: [
+                            Row(
                               children: [
+                                const MintaLogo(size: 30),
+                                const SizedBox(width: 9),
                                 Text(
-                                  title,
-                                  style: text.headlineMedium,
-                                  textAlign: TextAlign.center,
-                                ),
-                                const SizedBox(height: 12),
-                                Text(
-                                  body,
-                                  style: text.bodyMedium?.copyWith(height: 1.5),
-                                  textAlign: TextAlign.center,
+                                  'Minta',
+                                  style: text.titleMedium?.copyWith(
+                                    fontFamily: 'SpaceGrotesk',
+                                    fontSize: 19,
+                                  ),
                                 ),
                               ],
                             ),
-                          ),
-                          if (error != null) ...[
+                            const Spacer(),
+                            const _PulsingStick(),
+                            const SizedBox(height: 36),
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 300),
+                              child: Column(
+                                key: ValueKey(state),
+                                children: [
+                                  Text(
+                                    title,
+                                    style: text.headlineMedium,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Text(
+                                    body,
+                                    style: text.bodyMedium?.copyWith(
+                                      height: 1.55,
+                                      fontSize: 15,
+                                      color: c.textMuted,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            if (error != null) ...[
+                              const SizedBox(height: 16),
+                              Text(
+                                error,
+                                style: TextStyle(color: c.dangerText),
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                            const Spacer(),
+                            if (state == VaultLockState.needsAccess) ...[
+                              if (lock.stick != null)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 12),
+                                  child: Text(
+                                    'Erkannt: ${lock.stick!.label}',
+                                    style: text.bodySmall,
+                                  ),
+                                ),
+                              FilledButton.icon(
+                                onPressed: _requesting ? null : _requestAccess,
+                                icon: const Icon(MintaIcons.stick),
+                                label: const Text('Stick auswählen'),
+                              ),
+                            ] else if (state == VaultLockState.noStick &&
+                                services.monitor is StickDiagnostics) ...[
+                              TextButton.icon(
+                                onPressed: () =>
+                                    _showDiagnostics(services.monitor as StickDiagnostics),
+                                icon: const Icon(MintaIcons.bug, size: 18),
+                                label: const Text('Stick wird nicht erkannt? Diagnose'),
+                              ),
+                            ] else if (state == VaultLockState.noStick &&
+                                services.simulation != null) ...[
+                              FilledButton.icon(
+                                onPressed: () => _simulate(withVault: true),
+                                icon: const Icon(MintaIcons.stick),
+                                label: const Text('Tresor-Stick simulieren'),
+                              ),
+                              const SizedBox(height: 10),
+                              OutlinedButton(
+                                onPressed: () => _simulate(withVault: false),
+                                child: const Text('Neuen Stick simulieren'),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                'Simulation · Passwort: ${SimulatedStickStorage.demoPassword}',
+                                style: text.bodySmall?.copyWith(color: c.textMuted),
+                              ),
+                            ],
                             const SizedBox(height: 16),
                             Text(
-                              error,
-                              style: TextStyle(color: c.dangerText),
+                              'DATEN NUR AUF DEM STICK · OFFLINE',
                               textAlign: TextAlign.center,
-                            ),
-                          ],
-                          const Spacer(),
-                          if (state == VaultLockState.needsAccess) ...[
-                            if (lock.stick != null)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 12),
-                                child: Text('Erkannt: ${lock.stick!.label}', style: text.bodySmall),
+                              style: TextStyle(
+                                fontFamily: 'JetBrainsMono',
+                                fontSize: 10.5,
+                                letterSpacing: 0.6,
+                                color: c.textMuted,
                               ),
-                            FilledButton.icon(
-                              onPressed: _requesting ? null : _requestAccess,
-                              icon: const Icon(Icons.usb_rounded),
-                              label: const Text('Stick auswählen'),
-                            ),
-                          ] else if (state == VaultLockState.noStick &&
-                              services.monitor is StickDiagnostics) ...[
-                            TextButton.icon(
-                              onPressed: () =>
-                                  _showDiagnostics(services.monitor as StickDiagnostics),
-                              icon: const Icon(Icons.bug_report_outlined, size: 18),
-                              label: const Text('Stick wird nicht erkannt? Diagnose'),
-                            ),
-                          ] else if (state == VaultLockState.noStick &&
-                              services.simulation != null) ...[
-                            FilledButton.icon(
-                              onPressed: () => _simulate(withVault: true),
-                              icon: const Icon(Icons.usb_rounded),
-                              label: const Text('Tresor-Stick simulieren'),
-                            ),
-                            const SizedBox(height: 10),
-                            OutlinedButton(
-                              onPressed: () => _simulate(withVault: false),
-                              child: const Text('Neuen Stick simulieren'),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'Simulation · Passwort: ${SimulatedStickStorage.demoPassword}',
-                              style: text.bodySmall?.copyWith(color: c.textMuted),
                             ),
                           ],
-                        ],
+                        ),
                       ),
                     ),
                   ),
@@ -231,7 +256,7 @@ class _DiagnosticsSheet extends StatelessWidget {
                   await Clipboard.setData(ClipboardData(text: report));
                   if (context.mounted) Navigator.pop(context);
                 },
-                icon: const Icon(Icons.copy_rounded),
+                icon: const Icon(MintaIcons.copy),
                 label: const Text('Bericht kopieren'),
               ),
             ),
@@ -242,42 +267,17 @@ class _DiagnosticsSheet extends StatelessWidget {
   }
 }
 
-class _Chip extends StatelessWidget {
-  const _Chip({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
+/// Schwebender Stick mit Ringen, die nach aussen laufen.
+class _PulsingStick extends StatefulWidget {
+  const _PulsingStick();
 
   @override
-  Widget build(BuildContext context) {
-    final c = MintaColors.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(color: c.mintTint, borderRadius: BorderRadius.circular(99)),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: c.accentText),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: TextStyle(color: c.accentText, fontSize: 12, fontWeight: FontWeight.w600),
-          ),
-        ],
-      ),
-    );
-  }
+  State<_PulsingStick> createState() => _PulsingStickState();
 }
 
-class _PulsingLogo extends StatefulWidget {
-  const _PulsingLogo();
-
-  @override
-  State<_PulsingLogo> createState() => _PulsingLogoState();
-}
-
-class _PulsingLogoState extends State<_PulsingLogo> with SingleTickerProviderStateMixin {
-  late final _ctrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400))
+class _PulsingStickState extends State<_PulsingStick> with SingleTickerProviderStateMixin {
+  // Gemeinsame Periode: zwei Ring-Durchläufe (2,6 s) je Auf-und-ab.
+  late final _ctrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 5200))
     ..repeat();
 
   @override
@@ -288,53 +288,98 @@ class _PulsingLogoState extends State<_PulsingLogo> with SingleTickerProviderSta
 
   @override
   Widget build(BuildContext context) {
-    final mint = MintaColors.of(context).mint;
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
-    return SizedBox.square(
-      dimension: 220,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          if (!reduceMotion)
-            AnimatedBuilder(
-              animation: _ctrl,
-              builder: (context, _) => CustomPaint(
-                size: const Size.square(220),
-                painter: _RingsPainter(_ctrl.value, mint),
+    final c = MintaColors.of(context);
+    final still = MediaQuery.disableAnimationsOf(context);
+    return ExcludeSemantics(
+      child: RepaintBoundary(
+        child: SizedBox.square(
+          dimension: 250,
+          child: AnimatedBuilder(
+            animation: _ctrl,
+            builder: (context, child) => CustomPaint(
+              painter: _RingsPainter(still ? null : (_ctrl.value * 2) % 1, c.mint),
+              child: Center(
+                child: Container(
+                  width: 134,
+                  height: 134,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: c.surface,
+                    shape: BoxShape.circle,
+                    boxShadow: const [
+                      BoxShadow(color: Color(0x1F0F766E), blurRadius: 40, offset: Offset(0, 18)),
+                    ],
+                  ),
+                  child: Transform.translate(
+                    offset: Offset(0, still ? 0 : -4 * math.sin(_ctrl.value * 2 * math.pi)),
+                    child: child,
+                  ),
+                ),
               ),
             ),
-          const MintaLogo(size: 88),
-        ],
+            child: CustomPaint(size: const Size(64, 104), painter: _StickPainter(c)),
+          ),
+        ),
       ),
     );
   }
 }
 
+class _StickPainter extends CustomPainter {
+  _StickPainter(this.c);
+
+  final MintaColors c;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    Paint line(Color color, [double width = 2]) => Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width
+      ..strokeCap = StrokeCap.round;
+    RRect box(double x, double y, double w, double h, double r) =>
+        RRect.fromRectAndRadius(Rect.fromLTWH(x, y, w, h), Radius.circular(r));
+    canvas
+      ..drawRRect(box(20, 3, 24, 22, 5), line(c.textMuted))
+      ..drawLine(const Offset(27, 13), const Offset(37, 13), line(c.textMuted))
+      ..drawRRect(box(8, 23, 48, 78, 13), Paint()..color = c.surface)
+      ..drawRRect(box(8, 23, 48, 78, 13), line(c.accentText))
+      ..drawLine(const Offset(24, 47), const Offset(40, 47), line(c.outline))
+      ..drawLine(const Offset(24, 55), const Offset(34, 55), line(c.outline))
+      ..drawCircle(const Offset(32, 81), 5, Paint()..color = c.mint);
+  }
+
+  @override
+  bool shouldRepaint(_StickPainter old) => old.c != c;
+}
+
 class _RingsPainter extends CustomPainter {
   _RingsPainter(this.t, this.color);
 
-  final double t;
+  /// `null` = ruhender Ring (reduzierte Bewegung).
+  final double? t;
   final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
-    for (var i = 0; i < 3; i++) {
-      final p = (t + i / 3) % 1.0;
-      final eased = Curves.easeOut.transform(p);
-      final radius = 48 + eased * (size.width / 2 - 48);
-      final opacity = math.max(0.0, 1 - p) * 0.55;
-      canvas.drawCircle(
-        center,
-        radius,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2
-          ..color = color.withValues(alpha: opacity),
-      );
+    final base = size.width / 2;
+    void ring(double scale, double alpha) => canvas.drawCircle(
+      center,
+      base * scale,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..color = color.withValues(alpha: alpha),
+    );
+    final now = t;
+    if (now == null) return ring(1, 0.7);
+    for (final shift in const [0.0, 0.5]) {
+      final p = (now + shift) % 1.0;
+      ring(0.55 + 1.15 * Curves.easeOut.transform(p), 0.8 * (1 - p));
     }
   }
 
   @override
-  bool shouldRepaint(_RingsPainter old) => old.t != t;
+  bool shouldRepaint(_RingsPainter old) => old.t != t || old.color != color;
 }

@@ -5,6 +5,8 @@ import '../../core/autofill/autofill_match.dart';
 import '../../core/autofill/autofill_port.dart';
 import '../../core/vault/entry.dart';
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
+import '../../widgets/minta_ui.dart';
 import '../vault/widgets.dart';
 
 /// Leiste oben im Autofill-Dialog: Für wen wird ausgefüllt? Mit Abbrechen.
@@ -31,7 +33,7 @@ class AutofillFrame extends StatelessWidget {
                 child: Row(
                   children: [
                     Icon(
-                      request.isSave ? Icons.save_alt_rounded : Icons.password_rounded,
+                      request.isSave ? MintaIcons.download : MintaIcons.password,
                       size: 20,
                       color: c.accentText,
                     ),
@@ -138,7 +140,6 @@ class _AutofillPickerScreenState extends State<AutofillPickerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final c = MintaColors.of(context);
     final contents = MintaScope.of(context).lock.contents;
     if (contents == null) return const SizedBox.shrink();
     return Scaffold(
@@ -159,20 +160,19 @@ class _AutofillPickerScreenState extends State<AutofillPickerScreen> {
                   Padding(
                     padding: const EdgeInsets.only(top: 48),
                     child: EmptyState(
-                      icon: Icons.password_rounded,
+                      icon: MintaIcons.password,
                       title: q.isEmpty ? 'Noch keine Logins' : 'Nichts gefunden',
                       body: q.isEmpty
                           ? 'Lege Logins in Minta an, dann kannst du sie hier ausfüllen.'
                           : 'Versuche einen anderen Suchbegriff.',
                     ),
                   ),
-                ..._section('Passend', all.sure, MatchLevel.sure, c),
-                ..._section('Vielleicht passend', all.maybe, MatchLevel.maybe, c),
+                ..._section('Passend', all.sure, MatchLevel.sure),
+                ..._section('Vielleicht passend', all.maybe, MatchLevel.maybe),
                 ..._section(
                   all.sure.isEmpty && all.maybe.isEmpty ? 'Alle Logins' : 'Weitere Logins',
                   all.others,
                   MatchLevel.none,
-                  c,
                 ),
               ],
             );
@@ -182,18 +182,16 @@ class _AutofillPickerScreenState extends State<AutofillPickerScreen> {
     );
   }
 
-  List<Widget> _section(String title, List<VaultEntry> entries, MatchLevel level, MintaColors c) {
+  List<Widget> _section(String title, List<VaultEntry> entries, MatchLevel level) {
     if (entries.isEmpty) return const [];
     return [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(8, 16, 8, 4),
-        child: Text(
-          title,
-          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: c.textSecondary),
-        ),
+      Padding(padding: const EdgeInsets.fromLTRB(4, 18, 4, 10), child: SectionCaption(title)),
+      GroupCard(
+        children: [
+          for (final e in entries)
+            EntryTile(key: ValueKey('af-${e.id}'), entry: e, onTap: () => _pick(e, level)),
+        ],
       ),
-      for (final e in entries)
-        EntryTile(key: ValueKey('af-${e.id}'), entry: e, onTap: () => _pick(e, level)),
     ];
   }
 }

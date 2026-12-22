@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'minta_colors.dart';
+import 'minta_icons.dart';
 
 /// Schriften aus dem Prototyp (variable Fonts, OFL-lizenziert).
 abstract final class MintaFonts {
@@ -43,7 +44,27 @@ ThemeData buildMintaTheme(Brightness brightness) {
     extensions: [c],
   );
 
-  final text = base.textTheme.apply(bodyColor: c.text, displayColor: c.text);
+  // Ohne Ligaturen: In Passwörtern muss jedes Zeichen einzeln lesbar sein
+  // (JetBrains Mono macht sonst aus „==“ oder „!=“ ein einziges Zeichen).
+  TextStyle? plain(TextStyle? s, [double? spacing]) => s?.copyWith(
+    letterSpacing: spacing,
+    fontFeatures: const [FontFeature.disable('calt'), FontFeature.disable('liga')],
+  );
+  final applied = base.textTheme.apply(bodyColor: c.text, displayColor: c.text);
+  final text = applied.copyWith(
+    displaySmall: plain(applied.displaySmall),
+    headlineMedium: plain(applied.headlineMedium),
+    headlineSmall: plain(applied.headlineSmall),
+    titleLarge: plain(applied.titleLarge, 0),
+    titleMedium: plain(applied.titleMedium, 0),
+    titleSmall: plain(applied.titleSmall, 0),
+    bodyLarge: plain(applied.bodyLarge, 0),
+    bodyMedium: plain(applied.bodyMedium, 0),
+    bodySmall: plain(applied.bodySmall, 0),
+    labelLarge: plain(applied.labelLarge, 0),
+    labelMedium: plain(applied.labelMedium, 0),
+    labelSmall: plain(applied.labelSmall, 0),
+  );
 
   return base.copyWith(
     textTheme: text.copyWith(
@@ -54,28 +75,30 @@ ThemeData buildMintaTheme(Brightness brightness) {
       ),
       headlineMedium: text.headlineMedium?.copyWith(
         fontFamily: MintaFonts.display,
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.6,
+        fontWeight: FontWeight.w600,
+        fontSize: 28,
+        letterSpacing: -0.5,
       ),
       headlineSmall: text.headlineSmall?.copyWith(
         fontFamily: MintaFonts.display,
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.4,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.3,
       ),
       titleMedium: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-      bodyMedium: text.bodyMedium?.copyWith(color: c.textSecondary),
       bodySmall: text.bodySmall?.copyWith(color: c.textMuted),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         backgroundColor: c.inverse,
         foregroundColor: c.onInverse,
+        disabledBackgroundColor: c.disabled,
+        disabledForegroundColor: c.textMuted,
         minimumSize: const Size.fromHeight(54),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         textStyle: const TextStyle(
           fontFamily: MintaFonts.body,
           fontWeight: FontWeight.w600,
-          fontSize: 16,
+          fontSize: 15,
         ),
       ),
     ),
@@ -89,27 +112,29 @@ ThemeData buildMintaTheme(Brightness brightness) {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: c.text,
-        side: BorderSide(color: c.border),
+        backgroundColor: c.surface,
+        side: BorderSide(color: c.outline, width: 1.5),
         minimumSize: const Size.fromHeight(54),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         textStyle: const TextStyle(
           fontFamily: MintaFonts.body,
           fontWeight: FontWeight.w600,
-          fontSize: 16,
+          fontSize: 15,
         ),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: c.surface,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+      hintStyle: TextStyle(color: c.textMuted, fontSize: 15),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: c.border),
+        borderSide: BorderSide(color: c.outline, width: 1.5),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: c.border),
+        borderSide: BorderSide(color: c.outline, width: 1.5),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
@@ -132,7 +157,7 @@ ThemeData buildMintaTheme(Brightness brightness) {
       scrolledUnderElevation: 0,
       titleTextStyle: TextStyle(
         fontFamily: MintaFonts.display,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w600,
         fontSize: 20,
         color: c.text,
       ),
@@ -146,6 +171,30 @@ ThemeData buildMintaTheme(Brightness brightness) {
         side: BorderSide(color: c.border),
       ),
     ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: c.surface,
+      surfaceTintColor: Colors.transparent,
+      dragHandleColor: c.outline,
+      dragHandleSize: const Size(40, 4),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: c.surface,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+    ),
+    sliderTheme: SliderThemeData(
+      activeTrackColor: c.mintStrong,
+      thumbColor: c.mintStrong,
+      inactiveTrackColor: c.outline,
+    ),
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (_) => const Icon(MintaIcons.back),
+      closeButtonIconBuilder: (_) => const Icon(MintaIcons.close),
+    ),
+    iconTheme: IconThemeData(color: c.textSecondary, size: 22),
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {TargetPlatform.android: FadeForwardsPageTransitionsBuilder()},
     ),

@@ -144,7 +144,7 @@ class _RecoveryPanelState extends State<RecoveryPanel> {
         Text(
           'Gib die 24 Wörter von deinem Papier ein, in der richtigen Reihenfolge, getrennt '
           'durch Leerzeichen.',
-          style: text.bodyMedium?.copyWith(height: 1.5),
+          style: text.bodyMedium?.copyWith(color: c.textSecondary, height: 1.5),
         ),
         const SizedBox(height: 20),
         ListenableBuilder(
@@ -245,7 +245,7 @@ class _RecoveryPanelState extends State<RecoveryPanel> {
       Text(
         'Die Wörter stimmen. Leg jetzt ein neues Passwort fest – das alte gilt danach nicht '
         'mehr. Die Notfall-Wörter bleiben gültig.',
-        style: text.bodyMedium?.copyWith(height: 1.5),
+        style: text.bodyMedium?.copyWith(color: MintaColors.of(context).textSecondary, height: 1.5),
       ),
       const SizedBox(height: 20),
       NewPasswordForm(busy: _busy, submitLabel: 'Speichern und öffnen', onSubmit: _setPassword),

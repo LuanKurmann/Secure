@@ -5,6 +5,7 @@ import '../../core/files/file_port.dart';
 import '../../core/import/password_import.dart';
 import '../../core/vault/vault_contents.dart';
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
 import 'widgets.dart';
 
 /// Passwörter aus einem anderen Manager übernehmen (CSV).
@@ -154,7 +155,7 @@ class _ImportScreenState extends State<ImportScreen> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.warning_amber_rounded, color: c.warningText),
+              Icon(MintaIcons.warning, color: c.warningText),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -174,7 +175,7 @@ class _ImportScreenState extends State<ImportScreen> {
                   dimension: 18,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : const Icon(Icons.file_open_rounded),
+              : const Icon(MintaIcons.folderOpen),
           label: const Text('CSV-Datei auswählen'),
         ),
         if (_error case final e?)
@@ -248,7 +249,7 @@ class _ImportScreenState extends State<ImportScreen> {
                     dimension: 18,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Icon(Icons.download_done_rounded),
+                : const Icon(MintaIcons.checkCircle),
             label: Text(
               p.entries.length == 1
                   ? '1 Eintrag verschlüsselt speichern'
@@ -285,7 +286,7 @@ class _ImportScreenState extends State<ImportScreen> {
       key: const ValueKey('done'),
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
       children: [
-        Icon(Icons.verified_rounded, size: 56, color: c.mintStrong),
+        Icon(MintaIcons.shieldCheck, size: 56, color: c.mintStrong),
         const SizedBox(height: 12),
         Text(
           p.entries.length == 1
@@ -330,7 +331,7 @@ class _ImportScreenState extends State<ImportScreen> {
                 const SizedBox(height: 12),
                 FilledButton.icon(
                   onPressed: _deleteSource,
-                  icon: const Icon(Icons.delete_forever_rounded),
+                  icon: const Icon(MintaIcons.trash),
                   label: const Text('CSV-Datei jetzt löschen'),
                 ),
               ],

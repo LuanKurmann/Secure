@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/scan/scan_image.dart';
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
 import 'crop_screen.dart';
 import 'scan_jobs.dart';
 
@@ -190,7 +191,7 @@ class _ScanScreenState extends State<ScanScreen> {
               IconButton(
                 tooltip: _torch ? 'Licht aus' : 'Licht an',
                 onPressed: _toggleTorch,
-                icon: Icon(_torch ? Icons.flashlight_on_rounded : Icons.flashlight_off_rounded),
+                icon: Icon(_torch ? MintaIcons.torch : MintaIcons.torchOff),
               ),
           ],
         ),

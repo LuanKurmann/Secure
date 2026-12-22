@@ -65,7 +65,7 @@ void main() {
 
     await _tapAndWait(tester, 'Tresor-Stick simulieren');
     await tester.pumpAndSettle();
-    expect(find.text('Tresor entsperren'), findsOneWidget);
+    expect(find.text('Stick erkannt'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'falsch');
     await _tapAndWait(tester, 'Entsperren');
@@ -115,6 +115,7 @@ void main() {
     await _waitFor(tester, find.text('24 Notfall-Wörter'));
 
     await tester.ensureVisible(find.text('Wörter anzeigen'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Wörter anzeigen'));
     await tester.pump();
 
@@ -127,6 +128,7 @@ void main() {
     expect(words.length, 24);
 
     await tester.ensureVisible(find.text('Alle 24 abgeschrieben'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Alle 24 abgeschrieben'));
     await tester.pumpAndSettle();
     expect(find.text('Kurz prüfen'), findsOneWidget);
@@ -139,7 +141,7 @@ void main() {
     }
     await tester.pump();
     await _tapAndWait(tester, 'Prüfen und speichern', ms: 100);
-    await _waitFor(tester, find.text('Tresor bereit'));
+    await _waitFor(tester, find.text('Dein Tresor ist bereit'));
 
     final header = await e.storage.read(e.services.lock.stick!, VaultRepository.headerPath);
     expect(header, isNotNull);
@@ -174,16 +176,12 @@ void main() {
       await tester.enterText(find.byType(TextField), SimulatedStickStorage.demoPassword);
       await tester.pump();
       await _tapAndWait(tester, 'Entsperren', ms: 300);
-      await _waitFor(
-        tester,
-        find.text('Zuletzt geändert').hitTestable().evaluate().isEmpty
-            ? find.text('Alles durchsuchen')
-            : find.text('Zuletzt geändert'),
-      );
+      await _waitFor(tester, find.byTooltip('Neu'));
     }
 
     await unlock();
-    expect(find.text('0 Einträge'), findsNWidgets(6));
+    expect(find.text('0 Einträge'), findsOneWidget);
+    expect(find.text('0 Dokumente'), findsOneWidget);
 
     // Anlegen über +
     await tester.tap(find.byTooltip('Neu'));
@@ -199,7 +197,7 @@ void main() {
     await tester.enterText(fields.at(3), 'www.hausbank.example');
     await tester.pump();
     await _tapAndWait(tester, 'Speichern', ms: 300);
-    await _waitFor(tester, find.byTooltip('Bearbeiten'));
+    await _waitFor(tester, find.text('Bearbeiten'));
 
     // Detail: Passwort verdeckt, Kopieren geht in die Zwischenablage.
     expect(find.text('Hausbank'), findsOneWidget);
@@ -212,15 +210,17 @@ void main() {
     expect(clipboard, 'Korrekt-Pferd-Batterie-42');
 
     // Zurück zur Startseite: Zähler und „Zuletzt geändert“.
-    await tester.pageBack();
+    await tester.tap(find.byTooltip('Zurück'));
     await tester.pumpAndSettle();
     expect(find.text('1 Eintrag'), findsOneWidget);
-    expect(find.text('Zuletzt geändert'), findsOneWidget);
+    expect(find.text('ZULETZT GEÄNDERT'), findsOneWidget);
 
     // Suche
+    await tester.tap(find.text('Suche'));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'haus');
     await tester.pumpAndSettle();
-    expect(find.text('luan@example.org · hausbank.example'), findsOneWidget);
+    expect(find.text('Passwort · luan@example.org · hausbank.example'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Korrekt');
     await tester.pumpAndSettle();
     expect(find.text('Nichts gefunden'), findsOneWidget);
@@ -228,7 +228,7 @@ void main() {
     // Sperren und wieder entsperren: Eintrag liegt auf dem Stick.
     await tester.tap(find.byTooltip('Sperren'));
     await tester.pumpAndSettle();
-    expect(find.text('Tresor entsperren'), findsOneWidget);
+    expect(find.text('Stick erkannt'), findsOneWidget);
     expect(find.text('Hausbank'), findsNothing);
 
     await unlock();
@@ -259,7 +259,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 200));
     });
     await tester.pumpAndSettle();
-    expect(find.text('Tresor entsperren'), findsOneWidget);
+    expect(find.text('Stick erkannt'), findsOneWidget);
 
     await tester.tap(find.text('Passwort vergessen? Notfall-Wörter verwenden'));
     await tester.pumpAndSettle();
@@ -294,6 +294,7 @@ void main() {
     await tester.pump();
     expect(find.text('24 / 24 Wörter'), findsOneWidget);
     await tester.ensureVisible(find.text('Tresor öffnen'));
+    await tester.pumpAndSettle();
     await _tapAndWait(tester, 'Tresor öffnen', ms: 300);
     await _waitFor(tester, find.text('Neues Master-Passwort'));
 
@@ -303,6 +304,7 @@ void main() {
     await tester.enterText(fields.at(1), pw);
     await tester.pump();
     await tester.ensureVisible(find.text('Speichern und öffnen'));
+    await tester.pumpAndSettle();
     await _tapAndWait(tester, 'Speichern und öffnen', ms: 500);
     await _waitFor(tester, find.text('Passwörter'));
 
@@ -330,7 +332,7 @@ void main() {
     await tester.enterText(find.byType(TextField), SimulatedStickStorage.demoPassword);
     await tester.pump();
     await _tapAndWait(tester, 'Entsperren', ms: 300);
-    await _waitFor(tester, find.text('Alles durchsuchen'));
+    await _waitFor(tester, find.byTooltip('Neu'));
 
     // 2FA-Code über „Schlüssel eingeben“.
     await tester.tap(find.byTooltip('Neu'));
@@ -339,6 +341,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).at(0), 'Beispiel-Dienst');
     await tester.ensureVisible(find.text('Schlüssel eingeben'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Schlüssel eingeben'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, 'jbsw y3dp ehpk 3pxp');
@@ -349,12 +352,12 @@ void main() {
     );
     expect(code, findsOneWidget);
     await _tapAndWait(tester, 'Speichern', ms: 300);
-    await _waitFor(tester, find.byTooltip('Bearbeiten'));
+    await _waitFor(tester, find.text('Bearbeiten'));
     expect(code, findsOneWidget);
     final stored = e.services.lock.contents!.entries.single;
     expect(stored.kind, EntryKind.totp);
     expect(stored.otp, startsWith('otpauth://totp/'));
-    await tester.pageBack();
+    await tester.tap(find.byTooltip('Zurück'));
     await tester.pumpAndSettle();
 
     // Karte
@@ -371,19 +374,21 @@ void main() {
     await tester.pump();
     expect(find.text('Visa'), findsOneWidget);
     await _tapAndWait(tester, 'Speichern', ms: 300);
-    await _waitFor(tester, find.byTooltip('Bearbeiten'));
+    await _waitFor(tester, find.text('Bearbeiten'));
 
-    expect(find.text('•••• 1111'), findsOneWidget);
+    expect(find.text('•••• •••• •••• 1111'), findsOneWidget);
     expect(find.text('4111 1111 1111 1111'), findsNothing);
     expect(find.text('12/30'), findsWidgets);
-    await tester.tap(find.text('•••• 1111'));
+    await tester.tap(find.text('•••• •••• •••• 1111'));
     await tester.pumpAndSettle();
     expect(find.text('4111 1111 1111 1111'), findsWidgets);
     final card = e.services.lock.contents!.entries.firstWhere((x) => x.kind == EntryKind.card);
     expect(card.field('number'), '4111111111111111');
 
     // Suche findet Inhaber, aber nie die Nummer.
-    await tester.pageBack();
+    await tester.tap(find.byTooltip('Zurück'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Suche'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), '4111');
     await tester.pumpAndSettle();
@@ -420,7 +425,7 @@ void main() {
     await tester.enterText(find.byType(TextField), SimulatedStickStorage.demoPassword);
     await tester.pump();
     await _tapAndWait(tester, 'Entsperren', ms: 300);
-    await _waitFor(tester, find.text('Alles durchsuchen'));
+    await _waitFor(tester, find.byTooltip('Neu'));
 
     // --- Datei ---
     await tester.tap(find.byTooltip('Neu'));
@@ -434,7 +439,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Vertrag.pdf'), findsOneWidget);
     await _tapAndWait(tester, 'Speichern', ms: 300);
-    await _waitFor(tester, find.byTooltip('Bearbeiten'));
+    await _waitFor(tester, find.text('Bearbeiten'));
     expect(find.text('Vertrag.pdf'), findsWidgets, reason: 'Titel = Dateiname');
     final fileEntry = e.services.lock.contents!.entries.single;
     expect(fileEntry.kind, EntryKind.file);
@@ -451,7 +456,7 @@ void main() {
     await _tapAndWait(tester, 'Exportieren', ms: 300);
     await tester.pumpAndSettle();
     expect(port.saved.single.data, [1, 2, 3]);
-    await tester.pageBack();
+    await tester.tap(find.byTooltip('Zurück'));
     await tester.pumpAndSettle();
 
     // --- Dokument: Scanner öffnet sich (ohne Kamera), zurück, Foto importieren ---
@@ -467,6 +472,7 @@ void main() {
 
     port.toPick.add(PickedFile(name: 'foto.jpg', mime: 'image/jpeg', data: jpg));
     await tester.ensureVisible(find.text('Foto importieren'));
+    await tester.pumpAndSettle();
     await _tapAndWait(tester, 'Foto importieren', ms: 1500);
     await _waitFor(tester, find.text('Seite übernehmen'));
     await _tapAndWait(tester, 'Seite übernehmen', ms: 1500);
@@ -481,9 +487,11 @@ void main() {
     expect(doc.files.single.text, 'Versicherungsnummer 4711\nPrämie 2027');
     expect(doc.matches('versicherungsnummer'), isTrue);
     await tester.ensureVisible(find.text('Text · Seite 1'));
+    await tester.pumpAndSettle();
     expect(find.textContaining('Versicherungsnummer 4711'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Als PDF exportieren'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Als PDF exportieren'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Exportieren'));
@@ -504,6 +512,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Noch nicht erkannt.'), findsOneWidget);
     await tester.ensureVisible(find.text('Text erkennen'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Text erkennen'));
     for (var i = 0; i < 60 && find.text('Noch nicht erkannt.').evaluate().isNotEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 50));
@@ -527,7 +536,7 @@ void main() {
     await tester.enterText(find.byType(TextField), SimulatedStickStorage.demoPassword);
     await tester.pump();
     await _tapAndWait(tester, 'Entsperren', ms: 300);
-    await _waitFor(tester, find.text('Alles durchsuchen'));
+    await _waitFor(tester, find.byTooltip('Neu'));
 
     await tester.runAsync(() async {
       final now = DateTime.now();
@@ -550,6 +559,7 @@ void main() {
     expect(find.textContaining('frei von 32 GB'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Prüfung starten'));
+    await tester.pumpAndSettle();
     await _tapAndWait(tester, 'Prüfung starten', ms: 300);
     await _waitFor(tester, find.textContaining('Alles in Ordnung'));
     expect(find.textContaining('Davon Minta:'), findsOneWidget);
@@ -569,11 +579,12 @@ void main() {
     await tester.enterText(find.byType(TextField), SimulatedStickStorage.demoPassword);
     await tester.pump();
     await _tapAndWait(tester, 'Entsperren', ms: 300);
-    await _waitFor(tester, find.text('Alles durchsuchen'));
+    await _waitFor(tester, find.byTooltip('Neu'));
 
-    await tester.tap(find.byTooltip('Sicherheit'));
+    await tester.tap(find.text('Sicherheit'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('CSV importieren'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('CSV importieren'));
     await tester.pumpAndSettle();
 
@@ -588,6 +599,7 @@ void main() {
     expect(csv.every((b) => b == 0), isTrue, reason: 'CSV im Speicher überschrieben');
 
     await tester.ensureVisible(find.text('2 Einträge verschlüsselt speichern'));
+    await tester.pumpAndSettle();
     await _tapAndWait(tester, '2 Einträge verschlüsselt speichern', ms: 300);
     await _waitFor(tester, find.text('2 Einträge importiert'));
     expect(

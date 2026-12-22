@@ -9,6 +9,8 @@ import '../../core/vault/entry.dart';
 import '../../core/vault/vault_files.dart';
 import '../../core/vault/vault_contents.dart';
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
+import '../../widgets/minta_ui.dart';
 import '../setup/password_strength.dart';
 import '../scan/crop_screen.dart';
 import '../scan/scan_jobs.dart';
@@ -22,13 +24,22 @@ import 'widgets.dart';
 
 /// Neu anlegen oder bearbeiten – für alle Eintragsarten.
 class EntryFormScreen extends StatefulWidget {
-  const EntryFormScreen({super.key, required this.kind, this.existing, this.initialOtp});
+  const EntryFormScreen({
+    super.key,
+    required this.kind,
+    this.existing,
+    this.initialOtp,
+    this.initialPassword,
+  });
 
   final EntryKind kind;
   final VaultEntry? existing;
 
   /// Vorbelegung, z. B. direkt nach dem Scannen.
   final TotpConfig? initialOtp;
+
+  /// Neu erzeugtes Passwort, das hier geprüft und gespeichert wird.
+  final String? initialPassword;
 
   @override
   State<EntryFormScreen> createState() => _EntryFormScreenState();
@@ -37,7 +48,7 @@ class EntryFormScreen extends StatefulWidget {
 class _EntryFormScreenState extends State<EntryFormScreen> {
   late final _title = TextEditingController(text: widget.existing?.title);
   late final _user = TextEditingController(text: widget.existing?.username);
-  late final _pw = TextEditingController(text: widget.existing?.password);
+  late final _pw = TextEditingController(text: widget.initialPassword ?? widget.existing?.password);
   late final _url = TextEditingController(text: widget.existing?.url);
   late final _notes = TextEditingController(text: widget.existing?.notes);
   late final Map<String, TextEditingController> _f = {
@@ -65,7 +76,7 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
   void initState() {
     super.initState();
     // Beim Bearbeiten verdeckt starten, beim Neuanlegen sichtbar tippen.
-    _obscure = widget.existing != null;
+    _obscure = widget.existing != null && widget.initialPassword == null;
     if (widget.initialOtp case final cfg?) _applyOtp(cfg);
     if (_kind == EntryKind.card) {
       _f[F.number]!.text = formatCardNumber(_f[F.number]!.text);
@@ -273,80 +284,134 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
   @override
   Widget build(BuildContext context) {
     final isNew = widget.existing == null;
+    final c = MintaColors.of(context);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(isNew ? _kind.newTitle : 'Bearbeiten'),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: _saving
-                ? const Padding(
-                    padding: EdgeInsets.all(14),
-                    child: SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2.4),
-                    ),
-                  )
-                : TextButton(onPressed: _save, child: const Text('Speichern')),
-          ),
-        ],
-      ),
-      body: AbsorbPointer(
-        absorbing: _saving,
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+      body: SafeArea(
+        bottom: false,
+        child: Column(
           children: [
-            _field(
-              _title,
-              switch (_kind) {
-                EntryKind.totp => 'Dienst (z. B. Bank, GitHub)',
-                EntryKind.card => 'Name der Karte (z. B. Visa Bank)',
-                EntryKind.identity => 'Titel (z. B. Meine ID)',
-                EntryKind.file => 'Titel (leer = Dateiname)',
-                _ => 'Titel',
-              },
-              icon: Icons.title_rounded,
-              autofocus:
-                  isNew &&
-                  widget.initialOtp == null &&
-                  _kind != EntryKind.document &&
-                  _kind != EntryKind.file,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+              child: Row(
+                children: [
+                  SquareButton(
+                    icon: MintaIcons.close,
+                    tooltip: 'Abbrechen',
+                    radius: 14,
+                    background: c.surface,
+                    onPressed: () => Navigator.maybePop(context),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        isNew ? _kind.newTitle : 'Bearbeiten',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontFamily: 'SpaceGrotesk',
+                          fontWeight: FontWeight.w600,
+                          fontSize: 20,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: c.mint,
+                      foregroundColor: c.onMint,
+                      disabledBackgroundColor: c.mint,
+                      minimumSize: const Size(0, 44),
+                      padding: const EdgeInsets.symmetric(horizontal: 18),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      textStyle: const TextStyle(
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
+                    onPressed: _saving ? null : _save,
+                    child: _saving
+                        ? SizedBox.square(
+                            dimension: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2.4, color: c.onMint),
+                          )
+                        : const Text('Speichern'),
+                  ),
+                ],
+              ),
             ),
-            ...switch (_kind) {
-              EntryKind.password => [
-                _field(
-                  _user,
-                  'Benutzername oder E-Mail',
-                  icon: Icons.person_rounded,
-                  keyboard: TextInputType.emailAddress,
-                ),
-                _passwordField(),
-                _field(_url, 'Webseite', icon: Icons.link_rounded, keyboard: TextInputType.url),
-                _otpSection(optional: true),
-              ],
-              EntryKind.note => const <Widget>[],
-              EntryKind.totp => [
-                _field(
-                  _user,
-                  'Konto (optional)',
-                  icon: Icons.person_rounded,
-                  keyboard: TextInputType.emailAddress,
-                ),
-                _otpSection(optional: false),
-              ],
-              EntryKind.card => _cardFields(),
-              EntryKind.identity => _identityFields(),
-              EntryKind.document => [_pagesSection()],
-              EntryKind.file => [_filesSection()],
-            },
-            _field(
-              _notes,
-              _kind == EntryKind.note ? 'Notiz' : 'Notiz (optional)',
-              icon: _kind == EntryKind.note ? null : Icons.notes_rounded,
-              lines: _kind == EntryKind.note ? 12 : 4,
-            ),
+            Expanded(child: _fields(isNew)),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _fields(bool isNew) {
+    return AbsorbPointer(
+      absorbing: _saving,
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        children: [
+          _field(
+            _title,
+            switch (_kind) {
+              EntryKind.password => 'Name',
+              EntryKind.totp => 'Dienst',
+              EntryKind.card => 'Name der Karte',
+              EntryKind.file => 'Titel (leer = Dateiname)',
+              _ => 'Titel',
+            },
+            hint: switch (_kind) {
+              EntryKind.password => 'z. B. Online-Shop',
+              EntryKind.note => 'z. B. WLAN Gäste',
+              EntryKind.totp => 'z. B. Bank, GitHub',
+              EntryKind.card => 'z. B. Visa Bank',
+              EntryKind.identity => 'z. B. Meine ID',
+              _ => null,
+            },
+            autofocus:
+                isNew &&
+                widget.initialOtp == null &&
+                _kind != EntryKind.document &&
+                _kind != EntryKind.file,
+          ),
+          ...switch (_kind) {
+            EntryKind.password => [
+              _field(_user, 'Benutzername oder E-Mail', keyboard: TextInputType.emailAddress),
+              _passwordField(),
+              _field(
+                _url,
+                'Webseite (für Autofill)',
+                hint: 'z. B. shop.beispiel.ch',
+                keyboard: TextInputType.url,
+              ),
+              _otpSection(optional: true),
+            ],
+            EntryKind.note => const <Widget>[],
+            EntryKind.totp => [
+              _field(_user, 'Konto (optional)', keyboard: TextInputType.emailAddress),
+              _otpSection(optional: false),
+            ],
+            EntryKind.card => _cardFields(),
+            EntryKind.identity => _identityFields(),
+            EntryKind.document => [_pagesSection()],
+            EntryKind.file => [_filesSection()],
+          },
+          _field(
+            _notes,
+            _kind == EntryKind.note ? 'Notiz' : 'Notiz (optional)',
+            lines: _kind == EntryKind.note ? 12 : 4,
+          ),
+          if (_kind == EntryKind.note)
+            Text(
+              'Wird als Ganzes verschlüsselt. Die Tastatur soll nichts davon lernen.',
+              style: TextStyle(color: MintaColors.of(context).textMuted, fontSize: 12.5),
+            ),
+        ],
       ),
     );
   }
@@ -406,16 +471,13 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
             ),
           const SizedBox(height: 12),
           FilledButton.icon(
+            style: mintButton(context),
             onPressed: _scanPages,
-            icon: const Icon(Icons.document_scanner_rounded),
+            icon: const Icon(MintaIcons.scan, size: 20),
             label: Text(_attachments.isEmpty ? 'Scannen' : 'Weitere Seiten scannen'),
           ),
           const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: _importPages,
-            icon: const Icon(Icons.photo_library_rounded),
-            label: const Text('Foto importieren'),
-          ),
+          DashedButton(onPressed: _importPages, icon: MintaIcons.photo, label: 'Foto importieren'),
         ],
       ),
     );
@@ -451,15 +513,15 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
                 ),
                 trailing: IconButton(
                   tooltip: 'Entfernen',
-                  icon: const Icon(Icons.close_rounded),
+                  icon: const Icon(MintaIcons.close),
                   onPressed: () => _removeAt(i),
                 ),
               ),
             ),
-          OutlinedButton.icon(
+          DashedButton(
             onPressed: _addFiles,
-            icon: const Icon(Icons.add_rounded),
-            label: Text(_attachments.isEmpty ? 'Datei auswählen' : 'Weitere Datei'),
+            icon: MintaIcons.plus,
+            label: _attachments.isEmpty ? 'Datei auswählen' : 'Weitere Datei',
           ),
           const SizedBox(height: 6),
           Text(
@@ -476,33 +538,34 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
     final c = MintaColors.of(context);
     final number = _f[F.number]!;
     return [
-      _field(_f[F.holder]!, 'Karteninhaber', icon: Icons.person_rounded),
+      _field(_f[F.holder]!, 'Karteninhaber'),
       Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: ListenableBuilder(
-          listenable: number,
-          builder: (context, _) {
-            final digits = digitsOnly(number.text);
-            final brand = CardBrand.of(digits);
-            final bad = digits.length >= 12 && !luhnValid(digits);
-            return TextField(
-              controller: number,
-              keyboardType: TextInputType.number,
-              autocorrect: false,
-              enableSuggestions: false,
-              enableIMEPersonalizedLearning: false,
-              inputFormatters: [_CardNumberFormatter()],
-              style: const TextStyle(fontFamily: 'JetBrainsMono'),
-              decoration: InputDecoration(
-                labelText: 'Kartennummer',
-                prefixIcon: const Icon(Icons.credit_card_rounded),
-                helperText: bad
-                    ? 'Prüfziffer stimmt nicht – Tippfehler?'
-                    : (brand.label.isEmpty ? null : brand.label),
-                helperStyle: TextStyle(color: bad ? c.warningText : c.textMuted),
-              ),
-            );
-          },
+        padding: const EdgeInsets.only(bottom: 14),
+        child: Labeled(
+          label: 'Kartennummer',
+          child: ListenableBuilder(
+            listenable: number,
+            builder: (context, _) {
+              final digits = digitsOnly(number.text);
+              final brand = CardBrand.of(digits);
+              final bad = digits.length >= 12 && !luhnValid(digits);
+              return TextField(
+                controller: number,
+                keyboardType: TextInputType.number,
+                autocorrect: false,
+                enableSuggestions: false,
+                enableIMEPersonalizedLearning: false,
+                inputFormatters: [_CardNumberFormatter()],
+                style: const TextStyle(fontFamily: 'JetBrainsMono', fontSize: 15),
+                decoration: _decoration(hint: '•••• •••• •••• ••••').copyWith(
+                  helperText: bad
+                      ? 'Prüfziffer stimmt nicht – Tippfehler?'
+                      : (brand.label.isEmpty ? null : brand.label),
+                  helperStyle: TextStyle(color: bad ? c.warningText : c.textMuted),
+                ),
+              );
+            },
+          ),
         ),
       ),
       Row(
@@ -528,7 +591,7 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
   List<Widget> _identityFields() {
     final type = _f[F.docType]!;
     return [
-      _field(type, 'Art', icon: Icons.badge_rounded),
+      _field(type, 'Art'),
       ListenableBuilder(
         listenable: type,
         builder: (context, _) => Padding(
@@ -547,8 +610,8 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
           ),
         ),
       ),
-      _field(_f[F.name]!, 'Name', icon: Icons.person_rounded),
-      _field(_f[F.number]!, 'Ausweisnummer', icon: Icons.numbers_rounded),
+      _field(_f[F.name]!, 'Name'),
+      _field(_f[F.number]!, 'Ausweisnummer'),
       Row(
         children: [
           Expanded(
@@ -578,11 +641,7 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
         keyboard: TextInputType.datetime,
         formatters: [_DateFormatter()],
       ),
-      _field(
-        _f[F.authority]!,
-        'Behörde / Aussteller (optional)',
-        icon: Icons.account_balance_rounded,
-      ),
+      _field(_f[F.authority]!, 'Behörde / Aussteller (optional)'),
     ];
   }
 
@@ -606,7 +665,7 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.timer_rounded, color: c.accentText),
+                        Icon(MintaIcons.otp, color: c.accentText),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
@@ -625,7 +684,7 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
                     const SizedBox(height: 12),
                     FilledButton.icon(
                       onPressed: _scan,
-                      icon: const Icon(Icons.qr_code_scanner_rounded),
+                      icon: const Icon(MintaIcons.qr),
                       label: const Text('QR-Code scannen'),
                     ),
                     const SizedBox(height: 8),
@@ -642,7 +701,7 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
                     child: TextButton.icon(
                       onPressed: () => setState(() => _otp = ''),
                       style: TextButton.styleFrom(foregroundColor: c.dangerText),
-                      icon: const Icon(Icons.remove_circle_outline_rounded, size: 18),
+                      icon: const Icon(MintaIcons.remove, size: 18),
                       label: const Text('2FA entfernen'),
                     ),
                   ),
@@ -655,7 +714,6 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
   Widget _field(
     TextEditingController controller,
     String label, {
-    IconData? icon,
     TextInputType? keyboard,
     int lines = 1,
     bool autofocus = false,
@@ -663,74 +721,106 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
     String? hint,
     List<TextInputFormatter>? formatters,
   }) {
+    final mono = secret || (lines > 1 && _kind == EntryKind.note);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: TextField(
-        controller: controller,
-        autofocus: autofocus,
-        keyboardType: lines > 1 ? TextInputType.multiline : keyboard,
-        minLines: lines > 1 ? 3 : 1,
-        maxLines: lines,
-        obscureText: secret && _obscure,
-        autocorrect: lines > 1,
-        enableSuggestions: lines > 1,
-        enableIMEPersonalizedLearning: false,
-        inputFormatters: formatters,
-        style: secret ? const TextStyle(fontFamily: 'JetBrainsMono') : null,
-        decoration: InputDecoration(
-          labelText: label,
-          hintText: hint,
-          alignLabelWithHint: lines > 1,
-          prefixIcon: icon == null ? null : Icon(icon),
-          suffixIcon: secret
-              ? IconButton(
-                  tooltip: _obscure ? 'Anzeigen' : 'Verbergen',
-                  icon: Icon(_obscure ? Icons.visibility_rounded : Icons.visibility_off_rounded),
-                  onPressed: () => setState(() => _obscure = !_obscure),
-                )
-              : null,
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Labeled(
+        label: label,
+        child: TextField(
+          controller: controller,
+          autofocus: autofocus,
+          keyboardType: lines > 1 ? TextInputType.multiline : keyboard,
+          minLines: lines > 1 ? (lines > 4 ? 10 : 3) : 1,
+          maxLines: lines,
+          obscureText: secret && _obscure,
+          autocorrect: lines > 1,
+          enableSuggestions: lines > 1,
+          enableIMEPersonalizedLearning: false,
+          inputFormatters: formatters,
+          style: TextStyle(fontSize: mono ? 14 : 15, fontFamily: mono ? 'JetBrainsMono' : null),
+          decoration: _decoration(hint: hint, suffix: secret ? _eye() : null),
         ),
       ),
     );
   }
 
+  InputDecoration _decoration({String? hint, Widget? suffix}) => InputDecoration(
+    hintText: hint,
+    isDense: true,
+    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
+    suffixIcon: suffix,
+  );
+
+  Widget _eye() => IconButton(
+    tooltip: _obscure ? 'Anzeigen' : 'Verbergen',
+    icon: Icon(_obscure ? MintaIcons.eye : MintaIcons.eyeOff, size: 20),
+    onPressed: () => setState(() => _obscure = !_obscure),
+  );
+
   Widget _passwordField() {
+    final c = MintaColors.of(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: ListenableBuilder(
-        listenable: _pw,
-        builder: (context, _) {
-          final strength = PasswordStrength.of(_pw.text);
-          return TextField(
-            controller: _pw,
-            obscureText: _obscure,
-            autocorrect: false,
-            enableSuggestions: false,
-            enableIMEPersonalizedLearning: false,
-            keyboardType: TextInputType.visiblePassword,
-            style: const TextStyle(fontFamily: 'JetBrainsMono'),
-            decoration: InputDecoration(
-              labelText: 'Passwort',
-              helperText: _pw.text.isEmpty ? null : strength.label,
-              prefixIcon: const Icon(Icons.key_rounded),
-              suffixIcon: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  IconButton(
-                    tooltip: _obscure ? 'Anzeigen' : 'Verbergen',
-                    icon: Icon(_obscure ? Icons.visibility_rounded : Icons.visibility_off_rounded),
-                    onPressed: () => setState(() => _obscure = !_obscure),
-                  ),
-                  IconButton(
-                    tooltip: 'Erzeugen',
-                    icon: const Icon(Icons.auto_awesome_rounded),
-                    onPressed: _generate,
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Labeled(
+        label: 'Passwort',
+        child: ListenableBuilder(
+          listenable: _pw,
+          builder: (context, _) {
+            final strength = PasswordStrength.of(_pw.text);
+            return Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _pw,
+                        obscureText: _obscure,
+                        autocorrect: false,
+                        enableSuggestions: false,
+                        enableIMEPersonalizedLearning: false,
+                        keyboardType: TextInputType.visiblePassword,
+                        style: const TextStyle(fontFamily: 'JetBrainsMono', fontSize: 14),
+                        decoration: _decoration(suffix: _eye()),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    SquareButton(
+                      icon: MintaIcons.refresh,
+                      tooltip: 'Erzeugen',
+                      size: 50,
+                      radius: 14,
+                      color: c.accentText,
+                      background: c.mintTint,
+                      onPressed: _generate,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(child: StrengthBars(level: strength.level)),
+                    SizedBox(
+                      width: 84,
+                      child: Text(
+                        _pw.text.isEmpty ? '' : strength.short,
+                        textAlign: TextAlign.end,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: switch (strength.level) {
+                            <= 1 => c.dangerText,
+                            2 => c.warningText,
+                            _ => c.accentText,
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -870,21 +960,13 @@ class _PageTile extends StatelessWidget {
           Positioned(
             right: 2,
             top: 2,
-            child: _MiniButton(
-              icon: Icons.close_rounded,
-              tooltip: 'Seite entfernen',
-              onTap: onRemove,
-            ),
+            child: _MiniButton(icon: MintaIcons.close, tooltip: 'Seite entfernen', onTap: onRemove),
           ),
           if (onMoveLeft != null)
             Positioned(
               right: 2,
               bottom: 2,
-              child: _MiniButton(
-                icon: Icons.arrow_back_rounded,
-                tooltip: 'Nach vorne',
-                onTap: onMoveLeft!,
-              ),
+              child: _MiniButton(icon: MintaIcons.back, tooltip: 'Nach vorne', onTap: onMoveLeft!),
             ),
         ],
       ),

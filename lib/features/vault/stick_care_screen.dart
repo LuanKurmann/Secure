@@ -5,8 +5,11 @@ import '../../core/storage/stick_storage.dart';
 import '../../core/vault/vault_contents.dart';
 import '../../core/vault/vault_index.dart';
 import '../../theme/minta_colors.dart';
+import '../../theme/minta_icons.dart';
 import 'kinds.dart';
 import 'widgets.dart';
+import '../../widgets/minta_ui.dart';
+import 'vault_nav.dart';
 
 /// Ab hier erinnert Minta an ein Backup.
 const backupMaxAge = Duration(days: 30);
@@ -119,9 +122,9 @@ class _StickCareScreenState extends State<StickCareScreen> {
     final lock = MintaScope.of(context).lock;
     final contents = lock.contents;
     if (contents == null) return const SizedBox.shrink();
-    return Scaffold(
-      appBar: AppBar(title: const Text('Stick-Pflege')),
-      body: ListenableBuilder(
+    return VaultPage(
+      title: 'Stick-Pflege',
+      child: ListenableBuilder(
         listenable: contents,
         builder: (context, _) => ListView(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
@@ -143,7 +146,7 @@ class _StickCareScreenState extends State<StickCareScreen> {
     final minta = _report?.mintaBytes;
     final low = s != null && s.free < lowSpace;
     return _Card(
-      icon: Icons.sd_storage_rounded,
+      icon: MintaIcons.storage,
       title: 'Speicherplatz',
       warn: low,
       children: [
@@ -190,7 +193,7 @@ class _StickCareScreenState extends State<StickCareScreen> {
     final meta = contents.meta;
     final due = backupDue(contents);
     return _Card(
-      icon: Icons.sync_rounded,
+      icon: MintaIcons.refresh,
       title: 'Backup',
       warn: due,
       children: [
@@ -211,7 +214,7 @@ class _StickCareScreenState extends State<StickCareScreen> {
         const SizedBox(height: 10),
         FilledButton.icon(
           onPressed: MintaScope.of(context).lock.startSync,
-          icon: const Icon(Icons.sync_rounded),
+          icon: const Icon(MintaIcons.refresh),
           label: const Text('Jetzt abgleichen'),
         ),
       ],
@@ -223,7 +226,7 @@ class _StickCareScreenState extends State<StickCareScreen> {
     final r = _report;
     final p = _progress;
     return _Card(
-      icon: Icons.fact_check_rounded,
+      icon: MintaIcons.checklist,
       title: 'Stick prüfen',
       warn: r != null && !r.ok,
       children: [
@@ -243,7 +246,7 @@ class _StickCareScreenState extends State<StickCareScreen> {
         ] else
           OutlinedButton.icon(
             onPressed: _cleaning ? null : _check,
-            icon: const Icon(Icons.play_arrow_rounded),
+            icon: const Icon(MintaIcons.play),
             label: Text(r == null ? 'Prüfung starten' : 'Erneut prüfen'),
           ),
         if (_error case final e?)
@@ -273,7 +276,7 @@ class _StickCareScreenState extends State<StickCareScreen> {
     return [
       if (r.ok)
         line(
-          Icons.verified_rounded,
+          MintaIcons.shieldCheck,
           c.mintStrong,
           r.checked == 0
               ? 'Alles in Ordnung. Index geprüft, keine Dateien vorhanden.'
@@ -282,20 +285,20 @@ class _StickCareScreenState extends State<StickCareScreen> {
         ),
       if (!r.indexOk)
         line(
-          Icons.error_rounded,
+          MintaIcons.error,
           c.dangerText,
           'Der Index auf dem Stick weicht vom offenen Stand ab. Sperre Minta und entsperre neu; '
           'bleibt es so, gleiche mit dem Backup-Stick ab.',
         ),
       for (final x in r.missing)
         line(
-          Icons.help_rounded,
+          MintaIcons.help,
           c.dangerText,
           'Fehlt: ${x.file.name} in „${x.entry.title}“ (${x.entry.kind.label})',
         ),
       for (final x in r.damaged)
         line(
-          Icons.broken_image_rounded,
+          MintaIcons.imageOff,
           c.dangerText,
           'Beschädigt: ${x.file.name} in „${x.entry.title}“ (${x.entry.kind.label})',
         ),
@@ -311,7 +314,7 @@ class _StickCareScreenState extends State<StickCareScreen> {
         ),
       if (r.junk > 0) ...[
         line(
-          Icons.cleaning_services_rounded,
+          MintaIcons.clean,
           c.warningText,
           '${r.junk} ${r.junk == 1 ? 'Rest' : 'Reste'} ohne Eintrag (z. B. nach Abziehen '
           'beim Speichern). Sie sind verschlüsselt und nutzlos.',
@@ -320,7 +323,7 @@ class _StickCareScreenState extends State<StickCareScreen> {
           alignment: Alignment.centerLeft,
           child: TextButton.icon(
             onPressed: _cleaning ? null : _cleanUp,
-            icon: const Icon(Icons.delete_sweep_rounded),
+            icon: const Icon(MintaIcons.trash),
             label: const Text('Reste entfernen'),
           ),
         ),
@@ -346,25 +349,29 @@ class _Card extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = MintaColors.of(context);
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 250),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: c.surface,
-        border: Border.all(color: warn ? c.warningText : c.border),
-        borderRadius: BorderRadius.circular(18),
-      ),
+    return MintaCard(
+      padding: const EdgeInsets.all(18),
+      borderColor: warn ? c.warningText : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Icon(icon, size: 20, color: warn ? c.warningText : c.accentText),
-              const SizedBox(width: 10),
-              Text(title, style: Theme.of(context).textTheme.titleMedium),
+              IconBox(
+                icon,
+                color: warn ? c.warningText : null,
+                background: warn ? c.warningBg : null,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+                ),
+              ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 14),
           ...children,
         ],
       ),
@@ -401,7 +408,6 @@ class _StickCareHintState extends State<StickCareHint> {
   @override
   Widget build(BuildContext context) {
     _maybeLoadSpace();
-    final c = MintaColors.of(context);
     final low = _space != null && _space!.free < lowSpace;
     final due = backupDue(widget.contents);
     final String? text = low
@@ -415,42 +421,14 @@ class _StickCareHintState extends State<StickCareHint> {
       child: text == null
           ? const SizedBox(width: double.infinity)
           : Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Material(
-                color: low ? c.dangerBg : c.warningBg,
-                borderRadius: BorderRadius.circular(16),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(16),
-                  onTap: () => Navigator.push<void>(
-                    context,
-                    MaterialPageRoute(builder: (_) => const StickCareScreen()),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
-                    child: Row(
-                      children: [
-                        Icon(
-                          low ? Icons.sd_storage_rounded : Icons.sync_problem_rounded,
-                          color: low ? c.dangerText : c.warningText,
-                          size: 20,
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            text,
-                            style: TextStyle(
-                              color: low ? c.dangerText : c.warningText,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        Icon(
-                          Icons.chevron_right_rounded,
-                          color: low ? c.dangerText : c.warningText,
-                        ),
-                      ],
-                    ),
-                  ),
+              padding: const EdgeInsets.only(top: 12),
+              child: NoticeBar(
+                text: text,
+                icon: low ? MintaIcons.storage : MintaIcons.refresh,
+                danger: low,
+                onTap: () => Navigator.push<void>(
+                  context,
+                  MaterialPageRoute(builder: (_) => const StickCareScreen()),
                 ),
               ),
             ),
