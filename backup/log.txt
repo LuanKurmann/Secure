@@ -5,56 +5,46 @@ disk:7,304
 [run.sh] Formatiere disk:7,304 als Wechseldatenträger
 [run.sh] Volumes:
 private mounted null
-public:7,305 mounted CBEF-190F
+public:7,305 mounted 8BAC-191F
 emulated;0 mounted null
-public:253,81 mounted 4BEF-190F
-[run.sh] Ordner minta-stick auf CBEF-190F
-[run.sh] Ordner minta-stick auf 4BEF-190F
+public:253,81 mounted 28A4-191F
+[run.sh] Ordner minta-stick auf 8BAC-191F
+[run.sh] Ordner minta-stick auf 28A4-191F
 Performing Streamed Install
 Success
 Performing Streamed Install
 Success
-[17:38:29] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
-[17:38:29] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '4BEF-190F'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': 'CBEF-190F'}]
-[17:38:30] Stick stick_b (public:7,305) → unmounted
-[17:38:30] ▶ 01 Stick erkannt und freigegeben  [frei 5338 MB, Emulator 4852 MB]
-[17:38:50]   → ok (19 s) 
-[17:38:50] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern  [frei 5110 MB, Emulator 5095 MB]
-[17:39:44]   → ok (54 s) 
-[17:39:44] ▶ 07 Karte: Prüfziffer, Kartenart, verdeckte Nummer  [frei 4973 MB, Emulator 5225 MB]
-[17:39:57]   → ok (13 s) 
-[17:39:57] ▶ 10 Dokument aus Foto, Texterkennung, Suche  [frei 4949 MB, Emulator 5244 MB]
-[17:40:41]   → ok (44 s) 
-[17:40:41] ▶ 18 Backup abgleichen und Backup-Stick öffnen  [frei 4945 MB, Emulator 5255 MB]
-[17:40:57] Stick stick_a (public:253,81) → unmounted
-[17:40:58] Stick stick_b (public:7,305) → mounted
-[17:41:26] Entsperrt in 15.1 s
-[17:41:41] Traceback (most recent call last):
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 919, in main
-    fn()
-    ~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 737, in t_backup
-    see('CI Testbank', 10)
-    ~~~^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 167, in see
-    raise Fail(f'„{text}“ nicht gesehen (nach {timeout} s)')
-Fail: „CI Testbank“ nicht gesehen (nach 10 s)
-
-[17:41:42]   → fehler (60 s) Fail: „CI Testbank“ nicht gesehen (nach 10 s)
-[17:41:45] Stick stick_a (public:253,81) → mounted
-[17:41:45] ▶ 19 Abgleich-Zeitfenster läuft nach 60 s ab  [frei 4815 MB, Emulator 5384 MB]
-[17:42:04] Entsperrt in 14.0 s
-[17:43:10]   → ok (85 s) 
-[17:43:10] ▶ 20 Master-Passwort ändern  [frei 4753 MB, Emulator 5434 MB]
-[17:43:32] Entsperrt in 19.0 s
-[17:44:32] Entsperrt in 15.9 s
-[17:44:33]   → ok (84 s) 
-[17:44:33] ▶ 21 Notfall-Wörter: neues Passwort setzen  [frei 4751 MB, Emulator 5445 MB]
-[17:45:16] Entsperrt in 15.8 s
-[17:45:17]   → ok (44 s) 
+[17:54:30] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
+[17:54:31] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '28A4-191F'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': '8BAC-191F'}]
+[17:54:32] Stick stick_b (public:7,305) → unmounted
+[17:54:32] ▶ 01 Stick erkannt und freigegeben  [frei 5536 MB, Emulator 4957 MB]
+[17:54:57]   → ok (24 s) 
+[17:54:57] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern  [frei 5295 MB, Emulator 5212 MB]
+[17:56:17]   → ok (80 s) 
+[17:56:17] ▶ 05 Login anlegen und finden  [frei 5060 MB, Emulator 5424 MB]
+[17:56:40]   → ok (22 s) 
+[17:56:40] ▶ 10 Dokument aus Foto, Texterkennung, Suche  [frei 5062 MB, Emulator 5424 MB]
+[17:57:34]   → ok (54 s) 
+[17:57:34] ▶ 18 Backup abgleichen und Backup-Stick öffnen  [frei 5089 MB, Emulator 5425 MB]
+[17:57:50] Stick stick_a (public:253,81) → unmounted
+[17:57:52] Stick stick_b (public:7,305) → mounted
+[17:58:33] Entsperrt in 25.0 s
+[17:59:05] Stick stick_b (public:7,305) → unmounted
+[17:59:09] Stick stick_a (public:253,81) → mounted
+[17:59:09]   → ok (96 s) 
+[17:59:09] ▶ 19 Abgleich-Zeitfenster läuft nach 60 s ab  [frei 4966 MB, Emulator 5523 MB]
+[17:59:43] Entsperrt in 30.1 s
+[18:00:50]   → ok (101 s) 
+[18:00:50] ▶ 20 Master-Passwort ändern  [frei 4993 MB, Emulator 5523 MB]
+[18:01:20] Entsperrt in 26.6 s
+[18:02:53] Entsperrt in 24.4 s
+[18:02:54]   → ok (123 s) 
+[18:02:54] ▶ 21 Notfall-Wörter: neues Passwort setzen  [frei 4975 MB, Emulator 5522 MB]
+[18:04:00] Entsperrt in 23.8 s
+[18:04:01]   → ok (68 s) 
 [run.sh] Emulator-Prozess und Gerät am Ende:
-   3814 Sl         08:47 5575548 qemu-system-x86
+   4021 Sl         11:57 5655200 qemu-system-x86
 List of devices attached
 emulator-5554	device
 
-[run.sh] Testskript beendet mit 1
+[run.sh] Testskript beendet mit 0

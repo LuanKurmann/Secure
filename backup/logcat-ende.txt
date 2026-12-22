@@ -1,400 +1,400 @@
-12-22 17:45:01.076 I/ImeTracker( 6097): dev.minta.minta:deb059f9: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
-12-22 17:45:01.082 I/GoogleInputMethodService( 1562): GoogleInputMethodService.onFinishInputView():2241 
-12-22 17:45:01.085 W/TooltipLifecycleManager( 1562): TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
-12-22 17:45:01.149 D/AudioFlinger(  399): mixer(0x79748e7f5930) throttle end: throttle time(8)
-12-22 17:45:01.156 I/AndroidIME( 1562): AbstractIme.onDeactivate():207 PasswordIme.onDeactivate()
-12-22 17:45:01.159 W/WindowOnBackDispatcher( 6097): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@160000340 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@98d6f04
-12-22 17:45:01.172 D/CoreBackPreview(  519): Window{b3b8dcd u0 dev.minta.minta/dev.minta.minta.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a257f47, mPriority=0, mIsAnimationCallback=false}
-12-22 17:45:01.299 D/audioserver(  399): FGS Logger Transaction failed
-12-22 17:45:01.299 D/audioserver(  399): -129
-12-22 17:45:01.361 I/ImeTracker( 6097): dev.minta.minta:6bfef51d: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
-12-22 17:45:01.366 I/ImeTracker(  519): dev.minta.minta:6bfef51d: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-22 17:45:01.371 I/ImeTracker( 6097): dev.minta.minta:deb059f9: onHidden
-12-22 17:45:01.398 D/EGL_emulation( 6097): app_time_stats: avg=830.04ms min=44.48ms max=1615.60ms count=2
-12-22 17:45:01.512 I/GoogleInputMethodService( 1562): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=dev.minta.minta fieldId=0 fieldName=null extras=null}, true)
-12-22 17:45:01.513 I/GoogleInputMethodService( 1562): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
-12-22 17:45:01.514 I/GoogleInputMethodService( 1562): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
-12-22 17:45:01.514 W/SessionManager( 1562): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
-12-22 17:45:01.599 I/HardKeyTracker( 1562): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@58bf166, lastModifier=0, keyCodes=[57, 57], actions=[1, 0]}
-12-22 17:45:01.603 I/HardKeyTracker( 1562): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@70abcfd, lastModifier=0, keyCodes=[58, 58], actions=[1, 0]}
-12-22 17:45:01.684 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:01.709 D/EGL_emulation( 6097): app_time_stats: avg=132.12ms min=45.74ms max=301.03ms count=8
-12-22 17:45:01.802 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:01.813 E/IPCThreadState(  519): Binder transaction failure: 1059944/29201/-28
-12-22 17:45:01.813 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:01.814 E/IPCThreadState(  519): Binder transaction failure: 1059965/29201/-28
-12-22 17:45:01.814 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:01.818 I/MediaProvider( 1669): Open with lower FS for /storage/CBEF-190F/minta-stick/MINTA/vault.hdr. Uid: 10084
-12-22 17:45:01.818 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:01.819 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:01.885 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:01.932 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:01.933 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:01.933 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:02.139 W/binder_debug(    0): 74 callbacks suppressed
-12-22 17:45:02.139 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:02.140 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1060158/29201/-28, size 136-0 line 3406
-12-22 17:45:01.945 E/IPCThreadState(  519): Binder transaction failure: 1060158/29201/-28
-12-22 17:45:01.945 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:02.157 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:02.157 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1060191/29201/-28, size 136-0 line 3406
-12-22 17:45:01.956 E/IPCThreadState(  519): Binder transaction failure: 1060191/29201/-28
-12-22 17:45:01.965 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:02.013 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:02.080 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:02.081 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:02.081 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:02.290 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:02.290 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1060272/29201/-28, size 136-0 line 3406
-12-22 17:45:02.101 E/IPCThreadState(  519): Binder transaction failure: 1060272/29201/-28
-12-22 17:45:02.101 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:02.309 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:02.309 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1060320/29201/-28, size 136-0 line 3406
-12-22 17:45:02.112 E/IPCThreadState(  519): Binder transaction failure: 1060320/29201/-28
-12-22 17:45:02.113 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:02.268 I/dev.minta.minta( 6097): NativeAlloc concurrent copying GC freed 59677(2373KB) AllocSpace objects, 4(80KB) LOS objects, 49% free, 2957KB/5915KB, paused 14us,27us total 432.904ms
-12-22 17:45:02.346 W/LatinCommonCountersMetricsProcessor( 1562): LatinCommonCountersMetricsProcessor$DelightProblemReporter.run():741 Missing LM for 'en'
-12-22 17:45:02.413 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:02.466 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:02.466 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:02.467 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:02.676 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:02.676 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1060485/29201/-28, size 136-0 line 3406
-12-22 17:45:02.478 E/IPCThreadState(  519): Binder transaction failure: 1060485/29201/-28
-12-22 17:45:02.478 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:02.478 E/IPCThreadState(  519): Binder transaction failure: 1060507/29201/-28
-12-22 17:45:02.478 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:02.523 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:02.573 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:02.574 E/IPCThreadState(  519): Binder transaction failure: 1060599/29201/-28
-12-22 17:45:02.574 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:02.574 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:02.574 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:02.575 E/IPCThreadState(  519): Binder transaction failure: 1060629/29201/-28
-12-22 17:45:02.575 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:02.741 D/EGL_emulation( 6097): app_time_stats: avg=87.82ms min=57.77ms max=106.71ms count=11
-12-22 17:45:02.815 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:02.861 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:02.861 E/IPCThreadState(  519): Binder transaction failure: 1060746/29201/-28
-12-22 17:45:02.861 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:02.862 E/IPCThreadState(  519): Binder transaction failure: 1060766/29201/-28
-12-22 17:45:02.862 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:02.863 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:02.864 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:02.962 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:03.053 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:03.053 E/IPCThreadState(  519): Binder transaction failure: 1060985/29201/-28
-12-22 17:45:03.053 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:03.053 E/IPCThreadState(  519): Binder transaction failure: 1061005/29201/-28
-12-22 17:45:03.053 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:03.059 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:03.059 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:03.821 D/EGL_emulation( 6097): app_time_stats: avg=94.37ms min=69.31ms max=115.89ms count=11
-12-22 17:45:04.114 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:04.158 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:04.161 E/IPCThreadState(  519): Binder transaction failure: 1061378/29201/-28
-12-22 17:45:04.161 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:04.163 E/IPCThreadState(  519): Binder transaction failure: 1061398/29201/-28
-12-22 17:45:04.163 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:04.202 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:04.203 D/android.hardware.audio@7.1-impl.ranchu(  343): threadLoop: entering standby, frames: 4983040
-12-22 17:45:04.204 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:04.400 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:04.409 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:04.409 E/IPCThreadState(  519): Binder transaction failure: 1061535/29201/-28
-12-22 17:45:04.409 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:04.409 E/IPCThreadState(  519): Binder transaction failure: 1061555/29201/-28
-12-22 17:45:04.409 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:04.410 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:04.410 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:04.611 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:04.654 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:04.654 E/IPCThreadState(  519): Binder transaction failure: 1061654/29201/-28
-12-22 17:45:04.654 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:04.658 E/IPCThreadState(  519): Binder transaction failure: 1061675/29201/-28
-12-22 17:45:04.658 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:04.658 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:04.658 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:04.833 D/EGL_emulation( 6097): app_time_stats: avg=89.19ms min=60.87ms max=132.19ms count=11
-12-22 17:45:04.975 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:05.055 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:05.055 E/IPCThreadState(  519): Binder transaction failure: 1061905/29201/-28
-12-22 17:45:05.055 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:05.056 E/IPCThreadState(  519): Binder transaction failure: 1061925/29201/-28
-12-22 17:45:05.056 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:05.056 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:05.056 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:05.285 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:05.332 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:05.332 E/IPCThreadState(  519): Binder transaction failure: 1062041/29201/-28
-12-22 17:45:05.332 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:05.333 E/IPCThreadState(  519): Binder transaction failure: 1062062/29201/-28
-12-22 17:45:05.338 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:05.339 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:05.339 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:05.479 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:05.531 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:05.531 E/IPCThreadState(  519): Binder transaction failure: 1062253/29201/-28
-12-22 17:45:05.531 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:05.532 E/IPCThreadState(  519): Binder transaction failure: 1062274/29201/-28
-12-22 17:45:05.532 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:05.532 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:05.544 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:05.596 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:05.640 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:05.640 E/IPCThreadState(  519): Binder transaction failure: 1062407/29201/-28
-12-22 17:45:05.640 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:05.641 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:05.642 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:05.647 E/IPCThreadState(  519): Binder transaction failure: 1062437/29201/-28
-12-22 17:45:05.647 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:05.739 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:05.934 D/EGL_emulation( 6097): app_time_stats: avg=99.29ms min=66.79ms max=123.30ms count=11
-12-22 17:45:05.938 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:05.938 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:05.938 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:05.942 E/IPCThreadState(  519): Binder transaction failure: 1062665/29201/-28
-12-22 17:45:05.942 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:05.942 E/IPCThreadState(  519): Binder transaction failure: 1062685/29201/-28
-12-22 17:45:05.942 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:06.964 D/EGL_emulation( 6097): app_time_stats: avg=91.61ms min=72.49ms max=120.94ms count=11
-12-22 17:45:07.136 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:07.167 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:07.170 E/IPCThreadState(  519): Binder transaction failure: 1063015/29201/-28
-12-22 17:45:07.171 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:07.373 W/binder_debug(    0): 46 callbacks suppressed
-12-22 17:45:07.373 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:07.374 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1063015/29201/-28, size 136-0 line 3406
-12-22 17:45:07.378 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:07.378 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1063036/29201/-28, size 136-0 line 3406
-12-22 17:45:07.175 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:07.175 E/IPCThreadState(  519): Binder transaction failure: 1063036/29201/-28
-12-22 17:45:07.175 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:07.176 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:07.231 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:07.299 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:07.508 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:07.508 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1063127/29201/-28, size 136-0 line 3406
-12-22 17:45:07.307 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:07.308 E/IPCThreadState(  519): Binder transaction failure: 1063127/29201/-28
-12-22 17:45:07.308 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:07.308 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:07.518 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:07.518 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1063157/29201/-28, size 136-0 line 3406
-12-22 17:45:07.320 E/IPCThreadState(  519): Binder transaction failure: 1063157/29201/-28
-12-22 17:45:07.321 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:07.431 E/FrameTracker( 6097): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@dev.minta.minta>
-12-22 17:45:07.448 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:07.797 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:07.797 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1063271/29201/-28, size 136-0 line 3406
-12-22 17:45:07.591 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:07.596 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:07.596 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:07.596 E/IPCThreadState(  519): Binder transaction failure: 1063271/29201/-28
-12-22 17:45:07.600 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:07.601 E/IPCThreadState(  519): Binder transaction failure: 1063316/29201/-28
-12-22 17:45:07.601 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:07.928 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:07.967 D/EGL_emulation( 6097): app_time_stats: avg=87.92ms min=64.35ms max=108.49ms count=11
-12-22 17:45:07.980 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:07.981 E/IPCThreadState(  519): Binder transaction failure: 1063577/29201/-28
-12-22 17:45:07.981 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:07.982 E/IPCThreadState(  519): Binder transaction failure: 1063597/29201/-28
-12-22 17:45:07.982 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:07.982 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:07.987 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:08.088 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:08.136 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:08.136 E/IPCThreadState(  519): Binder transaction failure: 1063797/29201/-28
-12-22 17:45:08.136 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:08.136 E/IPCThreadState(  519): Binder transaction failure: 1063817/29201/-28
-12-22 17:45:08.136 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:08.138 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:08.138 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:08.143 D/WifiNl80211Manager(  519): Scan result ready event
-12-22 17:45:08.143 D/WifiNative(  519): Scan result ready event
-12-22 17:45:08.247 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:08.256 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:08.256 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:08.256 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:08.257 E/IPCThreadState(  519): Binder transaction failure: 1063920/29201/-28
-12-22 17:45:08.257 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:08.257 E/IPCThreadState(  519): Binder transaction failure: 1063943/29201/-28
-12-22 17:45:08.257 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:08.470 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:08.517 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:08.517 E/IPCThreadState(  519): Binder transaction failure: 1064087/29201/-28
-12-22 17:45:08.517 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:08.517 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:08.517 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:08.520 E/IPCThreadState(  519): Binder transaction failure: 1064119/29201/-28
-12-22 17:45:08.520 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:08.984 D/EGL_emulation( 6097): app_time_stats: avg=88.00ms min=67.22ms max=113.80ms count=11
-12-22 17:45:09.572 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:09.646 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:09.646 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:09.647 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:09.647 E/IPCThreadState(  519): Binder transaction failure: 1064397/29201/-28
-12-22 17:45:09.647 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:09.649 E/IPCThreadState(  519): Binder transaction failure: 1064417/29201/-28
-12-22 17:45:09.649 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:09.858 E/FrameTracker( 6097): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@dev.minta.minta>
-12-22 17:45:09.921 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:10.007 D/StatusBarIconController(  842): ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-22 17:45:10.008 D/EGL_emulation( 6097): app_time_stats: avg=88.81ms min=60.87ms max=118.08ms count=11
-12-22 17:45:10.010 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:10.010 E/IPCThreadState(  519): Binder transaction failure: 1064571/29201/-28
-12-22 17:45:10.010 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:10.011 E/IPCThreadState(  519): Binder transaction failure: 1064592/29201/-28
-12-22 17:45:10.011 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:10.012 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:10.012 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:10.179 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:10.215 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:10.215 E/IPCThreadState(  519): Binder transaction failure: 1064799/29201/-28
-12-22 17:45:10.215 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:10.215 E/IPCThreadState(  519): Binder transaction failure: 1064819/29201/-28
-12-22 17:45:10.215 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:10.219 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:10.219 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:10.515 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:10.565 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:10.565 E/IPCThreadState(  519): Binder transaction failure: 1065113/29201/-28
-12-22 17:45:10.565 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:10.570 E/IPCThreadState(  519): Binder transaction failure: 1065134/29201/-28
-12-22 17:45:10.570 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:10.571 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:10.571 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:10.963 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:10.981 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:10.981 E/IPCThreadState(  519): Binder transaction failure: 1065426/29201/-28
-12-22 17:45:10.981 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:10.981 E/IPCThreadState(  519): Binder transaction failure: 1065446/29201/-28
-12-22 17:45:10.981 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:10.990 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:10.990 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:11.052 D/EGL_emulation( 6097): app_time_stats: avg=91.83ms min=57.39ms max=129.08ms count=11
-12-22 17:45:11.251 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:11.256 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:11.256 E/IPCThreadState(  519): Binder transaction failure: 1065575/29201/-28
-12-22 17:45:11.256 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:11.256 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:11.256 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:11.257 E/IPCThreadState(  519): Binder transaction failure: 1065606/29201/-28
-12-22 17:45:11.257 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:11.479 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:11.524 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:11.524 E/IPCThreadState(  519): Binder transaction failure: 1065836/29201/-28
-12-22 17:45:11.524 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:11.524 E/IPCThreadState(  519): Binder transaction failure: 1065857/29201/-28
-12-22 17:45:11.524 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:11.539 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:11.540 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:11.636 E/FrameTracker( 6097): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@dev.minta.minta>
-12-22 17:45:11.752 I/netd    (  337): tetherGetStats() -> {[]} <0.44ms>
-12-22 17:45:11.855 I/netd    (  337): bandwidthSetGlobalAlert(2097152) <0.13ms>
-12-22 17:45:12.146 D/EGL_emulation( 6097): app_time_stats: avg=95.51ms min=60.69ms max=126.70ms count=11
-12-22 17:45:12.432 D/OomAdjuster(  519): Not killing cached processes
-12-22 17:45:12.433 W/ProcessStats(  519): Tracking association SourceState{9a38c98 com.google.android.gms/10128 ImpBg #14662} whose proc state 6 is better than process ProcessState{57d23fa com.google.android.gms.persistent/10128 pkg=com.google.android.gms} proc state 9 (330 skipped)
-12-22 17:45:12.587 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:12.683 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:12.684 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:12.684 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:12.896 W/binder_debug(    0): 46 callbacks suppressed
-12-22 17:45:12.896 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:12.907 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1066192/29201/-28, size 136-0 line 3406
-12-22 17:45:12.708 E/IPCThreadState(  519): Binder transaction failure: 1066192/29201/-28
-12-22 17:45:12.708 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:12.716 E/IPCThreadState(  519): Binder transaction failure: 1066226/29201/-28
-12-22 17:45:12.716 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:12.915 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:12.915 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1066226/29201/-28, size 136-0 line 3406
-12-22 17:45:12.795 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:13.047 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:13.047 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1066343/29201/-28, size 136-0 line 3406
-12-22 17:45:12.841 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:12.851 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:12.851 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:12.851 E/IPCThreadState(  519): Binder transaction failure: 1066343/29201/-28
-12-22 17:45:12.851 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:13.058 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:13.058 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1066372/29201/-28, size 136-0 line 3406
-12-22 17:45:12.871 E/IPCThreadState(  519): Binder transaction failure: 1066372/29201/-28
-12-22 17:45:12.871 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:12.949 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:13.201 I/binder  (    0): cannot allocate buffer: no space left
-12-22 17:45:13.201 I/binder  (    0): 519:519 transaction async to 1795:0 failed 1066501/29201/-28, size 136-0 line 3406
-12-22 17:45:12.995 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:13.001 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:13.004 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:13.010 E/IPCThreadState(  519): Binder transaction failure: 1066501/29201/-28
-12-22 17:45:13.010 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:13.011 E/IPCThreadState(  519): Binder transaction failure: 1066540/29201/-28
-12-22 17:45:13.011 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:13.199 D/EGL_emulation( 6097): app_time_stats: avg=92.35ms min=63.93ms max=122.52ms count=11
-12-22 17:45:13.329 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:13.377 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:13.377 E/IPCThreadState(  519): Binder transaction failure: 1066752/29201/-28
-12-22 17:45:13.377 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:13.377 E/IPCThreadState(  519): Binder transaction failure: 1066772/29201/-28
-12-22 17:45:13.377 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:13.379 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:13.379 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:13.545 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:13.555 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:13.555 E/IPCThreadState(  519): Binder transaction failure: 1066973/29201/-28
-12-22 17:45:13.555 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:13.555 E/IPCThreadState(  519): Binder transaction failure: 1066993/29201/-28
-12-22 17:45:13.555 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:13.559 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:13.559 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:13.639 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:13.693 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:13.693 E/IPCThreadState(  519): Binder transaction failure: 1067190/29201/-28
-12-22 17:45:13.693 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:13.693 E/IPCThreadState(  519): Binder transaction failure: 1067210/29201/-28
-12-22 17:45:13.693 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:13.697 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:13.697 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:13.761 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:13.796 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:13.796 E/IPCThreadState(  519): Binder transaction failure: 1067416/29201/-28
-12-22 17:45:13.796 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:13.797 E/IPCThreadState(  519): Binder transaction failure: 1067437/29201/-28
-12-22 17:45:13.797 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:13.798 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:13.798 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:14.151 I/MediaProvider( 1669): Open with lower FS for /storage/CBEF-190F/minta-stick/MINTA/index.bin. Uid: 10084
-12-22 17:45:14.249 D/EGL_emulation( 6097): app_time_stats: avg=89.79ms min=62.56ms max=122.05ms count=11
-12-22 17:45:14.940 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:14.983 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:14.983 E/IPCThreadState(  519): Binder transaction failure: 1067783/29201/-28
-12-22 17:45:14.983 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:14.983 E/IPCThreadState(  519): Binder transaction failure: 1067803/29201/-28
-12-22 17:45:14.983 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:14.984 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:14.984 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:15.005 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:15.047 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:15.047 E/IPCThreadState(  519): Binder transaction failure: 1067922/29201/-28
-12-22 17:45:15.048 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:15.048 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:15.048 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:15.049 E/IPCThreadState(  519): Binder transaction failure: 1067955/29201/-28
-12-22 17:45:15.049 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:16.073 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:16.115 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:16.115 E/IPCThreadState(  519): Binder transaction failure: 1068077/29201/-28
-12-22 17:45:16.115 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:16.116 E/IPCThreadState(  519): Binder transaction failure: 1068097/29201/-28
-12-22 17:45:16.116 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:16.116 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:16.117 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:16.139 D/TrafficStats( 5999): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
-12-22 17:45:16.181 W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 17:45:16.182 E/IPCThreadState(  519): Binder transaction failure: 1068220/29201/-28
-12-22 17:45:16.182 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:16.182 E/IPCThreadState(  519): Binder transaction failure: 1068240/29201/-28
-12-22 17:45:16.182 E/JavaBinder(  519): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-22 17:45:16.182 W/QueryController( 5999): Could not detect idle state.
-12-22 17:45:16.183 W/QueryController( 5999): Could not detect idle state.
+12-22 18:03:35.480 D/EGL_emulation( 6156): app_time_stats: avg=351.96ms min=85.55ms max=890.80ms count=4
+12-22 18:03:35.663 D/AutofillInlineSuggestionsRequestSession(  521): onInlineSuggestionsSessionInvalidated() called.
+12-22 18:03:35.669 D/InsetsController( 6156): show(ime(), fromIme=true)
+12-22 18:03:35.691 D/AutofillInlineSuggestionsRequestSession(  521): onInlineSuggestionsRequest() received: InlineSuggestionsRequest { maxSuggestionCount = 9, inlinePresentationSpecs = [InlinePresentationSpec { minSize = 110x116, maxSize = 630x116, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 110x116, maxSize = 630x116, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 110x116, maxSize = 630x116, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 110x116, maxSize = 630x116, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 110x116, maxSize = 630x116, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 110x116, maxSize = 630x116, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 110x116, maxSize = 630x116, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 110x116, maxSize = 630x116, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 110x116, maxSize = 630x116, style = Bundle[mParcelledData.dataSize=2816] }], hostPackageName = com.google.android.inputmethod.latin, supportedLocales = [en_US], extras = Bundle[EMPTY_PARCEL], hostInputToken = android.os.BinderProxy@5679f65, hostDisplayId = 0, inlineTooltipPresentationSpec = null }
+12-22 18:03:35.775 I/ImeTracker( 6156): dev.minta.minta:c9ddb51d: onShown
+12-22 18:03:35.785 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:35.790 D/EGL_emulation( 6156): app_time_stats: avg=2244.09ms min=55.45ms max=4432.73ms count=2
+12-22 18:03:35.797 D/UiObject( 6048): Waiting 2000ms for UiSelector[CLASS=android.widget.EditText, INSTANCE=0].
+12-22 18:03:35.803 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:35.893 W/Looper  (  851): Slow delivery took 82ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.phone.PipController$PipImpl$$ExternalSyntheticLambda0@cf09c84 m=0
+12-22 18:03:35.893 W/Looper  (  851): Drained
+12-22 18:03:35.921 W/AccessibilityManagerService(  521):  wait for adding window timeout: 0
+12-22 18:03:36.071 I/QueryController( 6048): Matched selector: UiSelector[CLASS=android.widget.EditText, INSTANCE=0, COUNT=1] <<==>> [android.view.accessibility.AccessibilityNodeInfo@d491; boundsInParent: Rect(63, 688 - 1017, 832); boundsInScreen: Rect(63, 816 - 1017, 960); boundsInWindow: Rect(63, 816 - 1017, 960); packageName: dev.minta.minta; className: android.widget.EditText; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: ; uniqueId: null; checkable: false; checked: false; focusable: true; focused: true; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: true; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SET_TEXT - null]; isTextSelectable: false]
+12-22 18:03:36.087 D/BoundBrokerSvc( 5748): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-22 18:03:36.087 D/BoundBrokerSvc( 5748): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-22 18:03:36.106 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:36.194 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:36.223 I/QueryController( 6048): Matched selector: UiSelector[CLASS=android.widget.EditText, INSTANCE=0, COUNT=1] <<==>> [android.view.accessibility.AccessibilityNodeInfo@d491; boundsInParent: Rect(63, 688 - 1017, 832); boundsInScreen: Rect(63, 816 - 1017, 960); boundsInWindow: Rect(63, 816 - 1017, 960); packageName: dev.minta.minta; className: android.widget.EditText; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: ; uniqueId: null; checkable: false; checked: false; focusable: true; focused: true; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: true; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SET_TEXT - null]; isTextSelectable: false]
+12-22 18:03:36.223 D/UiObject( 6048): Setting text to 'Notfall-Test-2026!neu'.
+12-22 18:03:36.239 D/BoundBrokerSvc( 5748): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-22 18:03:36.252 D/BoundBrokerSvc( 5748): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-22 18:03:36.257 D/BoundBrokerSvc( 5748): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-22 18:03:36.264 W/AutofillChimeraService( 5680): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+12-22 18:03:36.270 D/BoundBrokerSvc( 5748): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-22 18:03:36.284 W/FillRequestEventLogger(  521): Shouldn't be logging AutofillFillRequestReported again for same event
+12-22 18:03:36.284 W/FillResponseEventLogger(  521): Shouldn't be logging AutofillFillRequestReported again for same event
+12-22 18:03:36.284 D/AutofillSession(  521): clearPendingIntentLocked
+12-22 18:03:36.285 D/AutofillInlineSuggestionsRequestSession(  521): onInlineSuggestionsResponseLocked called for:1073741824:1002579101@1078307927
+12-22 18:03:36.285 D/AutofillInlineSuggestionsRequestSession(  521): maybeNotifyFillUiEventLoked(): hasSuggestionToShow=false, mPreviousHasNonPinSuggestionShow=false
+12-22 18:03:36.285 D/AutofillInlineSuggestionsRequestSession(  521): Send inline response: 0
+12-22 18:03:36.286 V/InlineSuggestionRenderService( 1572): handleDestroySuggestionViews called for 0:1078307927
+12-22 18:03:36.288 D/AutofillUI(  521): destroySaveUiUiThread(): already destroyed
+12-22 18:03:36.513 I/NetworkScheduler.Stats( 5680): Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 690 [CONTEXT service_id=218 ]
+12-22 18:03:36.514 V/NFC     ( 5680): this device does not have NFC support
+12-22 18:03:36.515 W/TapAndPay( 5680): NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-22 18:03:36.515 W/TapAndPay( 5680): java.lang.NullPointerException: NfcAdapter is null
+12-22 18:03:36.515 W/TapAndPay( 5680): 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-22 18:03:36.515 W/TapAndPay( 5680): 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 18:03:36.515 W/TapAndPay( 5680): 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-22 18:03:36.515 W/TapAndPay( 5680): 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-22 18:03:36.515 W/TapAndPay( 5680): 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-22 18:03:36.515 W/TapAndPay( 5680): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-22 18:03:36.515 W/TapAndPay( 5680): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-22 18:03:36.515 W/TapAndPay( 5680): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-22 18:03:36.515 W/TapAndPay( 5680): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-22 18:03:36.515 W/TapAndPay( 5680): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-22 18:03:36.515 W/TapAndPay( 5680): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 18:03:36.515 W/TapAndPay( 5680): 	at java.lang.Thread.run(Thread.java:1012)
+12-22 18:03:36.520 I/NetworkScheduler.Stats( 5680): Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 16 uptime_millis: 16 exec_start_elapsed_seconds: 690 [CONTEXT service_id=218 ]
+12-22 18:03:36.526 I/ChimeraConfigurator( 5748): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-22 18:03:36.554 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:36.601 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:36.604 I/ChimeraConfigurator( 5748): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-22 18:03:36.605 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:36.605 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:36.623 I/GmsDebugLogger( 5748): [73] 1801
+12-22 18:03:36.627 W/ZappDownloader( 5748): No successful module downloads for requested features [vision.ocr].
+12-22 18:03:36.627 I/GmsDebugLogger( 5748): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-22 18:03:36.634 W/ChimeraConfigService( 5748): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-22 18:03:36.634 I/ChimeraConfigurator( 5748): Update complete: success
+12-22 18:03:36.635 V/AccessibilityNodeInfoHelper( 6048): No overlap between Rect(0, 1494 - 1080, 1517) and Rect(0, 1517 - 1080, 2400). Ignoring.
+12-22 18:03:36.667 I/GmsModuleFndr( 5748): Beginning GMS chimera module scan
+12-22 18:03:36.675 I/ModuleSetMgr( 5748): Computing pending module set with APKs: [[AdsFdrDynamite.integ:231004600100000], [Cronetdynamite:231818190800], [Dynamiteloader:231818190000], [Dynamitemodulesa:231818190000], [Dynamitemodulesc:231818190000], [Googlecertificates:231818190000], [Mapsdynamite:231818190000], [Measurementdynamite:231818190000]]
+12-22 18:03:36.682 I/AccessibilityNodeInfoDumper( 6048): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@17745; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 2274 - 1080, 2274); boundsInWindow: Rect(0, 2274 - 1080, 2274); packageName: com.google.android.inputmethod.latin; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.inputmethod.latin:id/0_resource_name_obfuscated; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:03:36.683 I/AccessibilityNodeInfoDumper( 6048): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@17b06; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 2274 - 1080, 2274); boundsInWindow: Rect(0, 2274 - 1080, 2274); packageName: com.google.android.inputmethod.latin; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.inputmethod.latin:id/0_resource_name_obfuscated; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:03:36.696 I/ModuleSetMgr( 5748): Pending container module APKs: []
+12-22 18:03:36.698 I/ModuleSetMgr( 5748): Pending non-container module APKs: []
+12-22 18:03:36.706 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:36.709 W/PackageParser( 5748): Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.apk Binary XML file line #15
+12-22 18:03:36.715 W/PackageParser( 5748): Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000004/DynamiteModulesC.apk Binary XML file line #15
+12-22 18:03:36.721 I/ChimeraConfigurator( 5748): Checking 1 listeners. All downloaded: false
+12-22 18:03:36.722 I/GmsDebugLogger( 5748): [83] 1 [vision.ocr]
+12-22 18:03:36.723 W/Vision  ( 5748): Request for optional module download of ocr failed. Request again.
+12-22 18:03:36.723 W/Vision  ( 5748): Would have logged:
+12-22 18:03:36.723 W/Vision  ( 5748): # dsae@37884fe7
+12-22 18:03:36.724 I/Vision  ( 5748): Schedule retrying download ocr at 690646 with backoff 320 seconds
+12-22 18:03:36.750 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:36.751 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:36.751 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:36.793 D/EGL_emulation( 6156): app_time_stats: avg=183.34ms min=88.08ms max=354.04ms count=7
+12-22 18:03:36.819 V/AccessibilityNodeInfoHelper( 6048): No overlap between Rect(0, 1494 - 1080, 1517) and Rect(0, 1517 - 1080, 2400). Ignoring.
+12-22 18:03:36.888 I/AccessibilityNodeInfoDumper( 6048): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@17745; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 2274 - 1080, 2274); boundsInWindow: Rect(0, 2274 - 1080, 2274); packageName: com.google.android.inputmethod.latin; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.inputmethod.latin:id/0_resource_name_obfuscated; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:03:36.890 I/AccessibilityNodeInfoDumper( 6048): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@17b06; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 2274 - 1080, 2274); boundsInWindow: Rect(0, 2274 - 1080, 2274); packageName: com.google.android.inputmethod.latin; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.inputmethod.latin:id/0_resource_name_obfuscated; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:03:36.914 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:36.959 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:36.961 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:36.962 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:36.973 V/AccessibilityNodeInfoHelper( 6048): No overlap between Rect(0, 1494 - 1080, 1517) and Rect(0, 1517 - 1080, 2400). Ignoring.
+12-22 18:03:37.002 I/AccessibilityNodeInfoDumper( 6048): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@17745; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 2274 - 1080, 2274); boundsInWindow: Rect(0, 2274 - 1080, 2274); packageName: com.google.android.inputmethod.latin; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.inputmethod.latin:id/0_resource_name_obfuscated; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:03:37.003 I/AccessibilityNodeInfoDumper( 6048): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@17b06; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 2274 - 1080, 2274); boundsInWindow: Rect(0, 2274 - 1080, 2274); packageName: com.google.android.inputmethod.latin; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.inputmethod.latin:id/0_resource_name_obfuscated; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:03:37.028 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:37.051 D/android.hardware.audio@7.1-impl.ranchu(  341): threadLoop: entering standby, frames: 4824192
+12-22 18:03:37.073 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:37.076 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:37.077 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:37.090 V/AccessibilityNodeInfoHelper( 6048): No overlap between Rect(0, 1494 - 1080, 1517) and Rect(0, 1517 - 1080, 2400). Ignoring.
+12-22 18:03:37.127 I/AccessibilityNodeInfoDumper( 6048): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@17745; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 2274 - 1080, 2274); boundsInWindow: Rect(0, 2274 - 1080, 2274); packageName: com.google.android.inputmethod.latin; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.inputmethod.latin:id/0_resource_name_obfuscated; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:03:37.128 I/AccessibilityNodeInfoDumper( 6048): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@17b06; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 2274 - 1080, 2274); boundsInWindow: Rect(0, 2274 - 1080, 2274); packageName: com.google.android.inputmethod.latin; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.inputmethod.latin:id/0_resource_name_obfuscated; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:03:37.151 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:37.169 D/WifiNl80211Manager(  521): Scan result ready event
+12-22 18:03:37.169 D/WifiNative(  521): Scan result ready event
+12-22 18:03:37.219 D/TaplEvents( 3382): TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1391.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=691117, downTime=691117, deviceId=-1, source=0x1002, displayId=0, eventId=-790617454 }
+12-22 18:03:37.328 D/TaplEvents( 3382): TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1391.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=691248, downTime=691117, deviceId=-1, source=0x1002, displayId=0, eventId=-990948599 }
+12-22 18:03:37.423 D/audioserver(  397): FGS Logger Transaction failed
+12-22 18:03:37.423 D/audioserver(  397): -129
+12-22 18:03:37.428 D/AudioFlinger(  397): mixer(0x707234553930) throttle end: throttle time(43)
+12-22 18:03:37.474 I/MediaProvider( 1651): Open with lower FS for /storage/28A4-191F/minta-stick/MINTA/vault.hdr. Uid: 10084
+12-22 18:03:37.598 D/audioserver(  397): FGS Logger Transaction failed
+12-22 18:03:37.598 D/audioserver(  397): -129
+12-22 18:03:37.620 I/ImeTracker( 6156): dev.minta.minta:9ba9fe49: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-22 18:03:37.662 I/GoogleInputMethodService( 1555): GoogleInputMethodService.onFinishInputView():2241 
+12-22 18:03:37.666 W/TooltipLifecycleManager( 1555): TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-22 18:03:37.668 I/AndroidIME( 1555): AbstractIme.onDeactivate():207 PasswordIme.onDeactivate()
+12-22 18:03:37.710 I/netd    (  335): tetherGetStats() -> {[]} <0.53ms>
+12-22 18:03:37.717 I/netd    (  335): bandwidthSetGlobalAlert(2097152) <0.17ms>
+12-22 18:03:37.722 I/netd    (  335): bandwidthRemoveInterfaceQuota(eth0) <0.70ms>
+12-22 18:03:37.723 I/netd    (  335): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.74ms>
+12-22 18:03:37.734 W/WindowOnBackDispatcher( 6156): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@28514404 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@94216
+12-22 18:03:37.739 D/CoreBackPreview(  521): Window{7860092 u0 dev.minta.minta/dev.minta.minta.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@547de40, mPriority=0, mIsAnimationCallback=false}
+12-22 18:03:37.790 W/Looper  (  851): Slow dispatch took 46ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.PinnedStackListenerForwarder$PinnedTaskListenerImpl$$ExternalSyntheticLambda2@43b0c6d m=0
+12-22 18:03:37.825 D/EGL_emulation( 6156): app_time_stats: avg=201.87ms min=84.66ms max=523.03ms count=5
+12-22 18:03:37.851 D/EGL_emulation( 6156): app_time_stats: avg=1029.93ms min=264.96ms max=1794.90ms count=2
+12-22 18:03:38.072 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:38.125 I/ImeTracker( 6156): dev.minta.minta:77ba0fdf: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-22 18:03:38.126 I/ImeTracker(  521): dev.minta.minta:77ba0fdf: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-22 18:03:38.126 I/ImeTracker( 6156): dev.minta.minta:9ba9fe49: onHidden
+12-22 18:03:38.175 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:38.177 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:38.181 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:38.423 I/GoogleInputMethodService( 1555): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=dev.minta.minta fieldId=0 fieldName=null extras=null}, true)
+12-22 18:03:38.427 I/GoogleInputMethodService( 1555): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-22 18:03:38.560 I/GoogleInputMethodService( 1555): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-22 18:03:38.561 W/SessionManager( 1555): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-22 18:03:38.563 I/HardKeyTracker( 1555): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@afabe6b, lastModifier=0, keyCodes=[57, 57], actions=[1, 0]}
+12-22 18:03:38.563 I/HardKeyTracker( 1555): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@8625d86, lastModifier=0, keyCodes=[58, 58], actions=[1, 0]}
+12-22 18:03:38.591 W/AccessibilityNodeInfoDumper( 6048): Skipping null root node for window: AccessibilityWindowInfo[title=Password keyboard, displayId=0, id=0, taskId=-1, type=TYPE_INPUT_METHOD, layer=1, region=SkRegion((0,1517,1080,2400)), bounds=Rect(0, 1517 - 1080, 2400), focused=false, active=false, pictureInPicture=false, transitionTime=690131, hasParent=false, isAnchored=false, hasChildren=false]
+12-22 18:03:38.837 D/EGL_emulation( 6156): app_time_stats: avg=166.83ms min=111.93ms max=248.17ms count=6
+12-22 18:03:39.009 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:39.097 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:39.100 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:39.101 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:39.231 I/dev.minta.minta( 6156): NativeAlloc concurrent copying GC freed 55523(2159KB) AllocSpace objects, 4(80KB) LOS objects, 49% free, 2918KB/5837KB, paused 5.147ms,31us total 256.255ms
+12-22 18:03:39.357 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:39.393 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:39.397 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:39.398 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:39.679 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:39.751 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:39.757 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:39.758 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:39.893 D/EGL_emulation( 6156): app_time_stats: avg=128.02ms min=79.03ms max=175.15ms count=8
+12-22 18:03:40.070 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:40.185 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:40.187 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:40.188 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:40.236 D/StatusBarIconController(  851): ignoring old pipeline callback because the new wifi icon is enabled
+12-22 18:03:40.474 D/android.hardware.audio@7.1-impl.ranchu(  341): threadLoop: entering standby, frames: 4955840
+12-22 18:03:40.515 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:40.682 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:40.701 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:40.707 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:40.943 D/TrafficStats( 6048): tagSocket(69) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:40.977 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:40.979 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:40.979 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:41.014 D/EGL_emulation( 6156): app_time_stats: avg=120.95ms min=96.46ms max=162.98ms count=9
+12-22 18:03:41.162 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:41.237 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:41.252 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:41.289 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:41.840 E/FrameTracker( 6156): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@dev.minta.minta>
+12-22 18:03:42.060 D/EGL_emulation( 6156): app_time_stats: avg=128.53ms min=109.36ms max=151.12ms count=8
+12-22 18:03:42.373 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:42.426 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:42.430 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:42.430 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:42.511 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:42.561 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:42.565 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:42.565 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:42.855 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:42.900 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:42.902 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:42.904 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:43.087 D/EGL_emulation( 6156): app_time_stats: avg=127.99ms min=72.40ms max=167.45ms count=8
+12-22 18:03:43.209 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:43.259 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:43.267 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:43.267 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:43.525 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:43.625 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:43.627 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:43.627 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:43.734 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:43.836 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:43.847 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:43.847 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:43.904 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:43.930 D/StatusBarIconController(  851): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-22 18:03:43.953 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:43.958 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:43.959 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:44.088 D/EGL_emulation( 6156): app_time_stats: avg=122.68ms min=95.56ms max=154.92ms count=8
+12-22 18:03:44.999 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:45.054 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:45.082 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:45.095 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:45.201 D/EGL_emulation( 6156): app_time_stats: avg=121.28ms min=90.58ms max=151.37ms count=9
+12-22 18:03:45.297 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:45.354 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:45.356 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:45.357 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:45.402 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:45.453 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:45.460 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:45.460 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:45.858 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:45.969 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:45.983 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:45.985 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:46.184 E/FrameTracker( 6156): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@dev.minta.minta>
+12-22 18:03:46.225 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:46.229 D/EGL_emulation( 6156): app_time_stats: avg=122.01ms min=88.62ms max=157.42ms count=8
+12-22 18:03:46.279 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:46.286 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:46.286 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:46.575 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:46.643 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:46.650 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:46.709 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:46.806 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:46.854 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:46.858 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:46.859 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:46.985 D/ActivityManager(  521): freezing 3341 com.google.android.gms.unstable
+12-22 18:03:47.229 D/EGL_emulation( 6156): app_time_stats: avg=116.47ms min=83.45ms max=134.92ms count=8
+12-22 18:03:47.966 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:48.034 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:48.035 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:48.038 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:48.101 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:48.149 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:48.150 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:48.151 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:48.244 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:48.269 D/EGL_emulation( 6156): app_time_stats: avg=126.41ms min=95.25ms max=170.80ms count=8
+12-22 18:03:48.295 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:48.296 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:48.296 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:48.574 E/FrameTracker( 6156): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@dev.minta.minta>
+12-22 18:03:48.601 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:48.653 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:48.657 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:48.658 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:48.933 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:48.979 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:48.985 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:48.989 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:49.206 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:49.299 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:49.301 D/EGL_emulation( 6156): app_time_stats: avg=128.30ms min=94.77ms max=177.26ms count=8
+12-22 18:03:49.302 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:49.307 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:49.351 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:49.394 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:49.396 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:49.396 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:49.463 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:49.518 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:49.520 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:49.521 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:50.401 D/EGL_emulation( 6156): app_time_stats: avg=120.21ms min=102.34ms max=147.33ms count=9
+12-22 18:03:50.645 W/DeviceIdleController(  521): motion timeout went off and device isn't stationary
+12-22 18:03:50.746 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:50.803 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:50.807 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:50.808 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:50.968 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:51.020 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:51.027 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:51.032 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:51.171 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:51.190 I/ndroid.systemui(  851): Background young concurrent copying GC freed 335016(13MB) AllocSpace objects, 10(200KB) LOS objects, 36% free, 23MB/36MB, paused 49us,42us total 119.185ms
+12-22 18:03:51.217 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:51.218 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:51.219 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:51.437 D/EGL_emulation( 6156): app_time_stats: avg=124.53ms min=82.52ms max=148.58ms count=8
+12-22 18:03:51.453 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:51.505 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:51.509 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:51.510 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:51.793 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:51.912 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:51.925 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:51.926 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:52.038 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:52.082 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:52.085 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:52.090 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:52.266 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:52.327 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:52.331 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:52.332 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:52.442 D/EGL_emulation( 6156): app_time_stats: avg=116.55ms min=82.68ms max=142.14ms count=8
+12-22 18:03:52.570 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:52.632 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:52.638 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:52.638 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:53.459 D/EGL_emulation( 6156): app_time_stats: avg=125.59ms min=110.70ms max=149.82ms count=8
+12-22 18:03:53.720 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:53.776 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:53.778 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:53.779 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:53.886 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:53.940 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:53.941 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:53.942 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:53.947 D/StatusBarIconController(  851): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-22 18:03:54.010 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:54.081 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:54.095 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:54.096 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:54.373 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:54.427 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:54.431 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:54.437 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:54.528 D/EGL_emulation( 6156): app_time_stats: avg=130.48ms min=97.19ms max=176.45ms count=8
+12-22 18:03:54.858 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:54.926 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:54.934 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:54.937 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:54.996 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:55.042 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:55.043 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:55.044 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:55.182 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:55.223 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:55.225 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:55.229 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:55.264 I/app_process( 6048): Background young concurrent copying GC freed 28703(1929KB) AllocSpace objects, 62(1632KB) LOS objects, 45% free, 3927KB/7251KB, paused 31us,13us total 161.128ms
+12-22 18:03:55.604 D/EGL_emulation( 6156): app_time_stats: avg=115.74ms min=84.83ms max=146.12ms count=9
+12-22 18:03:55.861 I/netd    (  335): tetherGetStats() -> {[]} <0.36ms>
+12-22 18:03:55.869 I/netd    (  335): bandwidthSetGlobalAlert(2097152) <0.11ms>
+12-22 18:03:56.345 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:56.396 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:56.397 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:56.398 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:56.559 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:56.602 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:56.613 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:56.614 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:56.679 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:56.765 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:56.767 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:56.767 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:56.769 D/EGL_emulation( 6156): app_time_stats: avg=128.26ms min=92.62ms max=175.32ms count=9
+12-22 18:03:57.168 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:57.233 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:57.241 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:57.244 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:57.327 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:57.371 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:57.372 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:57.373 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:57.584 D/TrafficStats( 6048): tagSocket(69) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:57.632 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:57.637 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:57.637 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:57.697 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:57.741 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:57.743 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:57.752 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:57.896 D/EGL_emulation( 6156): app_time_stats: avg=116.46ms min=74.49ms max=162.13ms count=9
+12-22 18:03:58.314 I/MediaProvider( 1651): Open with lower FS for /storage/28A4-191F/minta-stick/MINTA/index.bin. Uid: 10084
+12-22 18:03:58.858 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:58.930 D/EGL_emulation( 6156): app_time_stats: avg=127.81ms min=36.36ms max=269.08ms count=8
+12-22 18:03:58.939 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:58.940 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:58.940 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:59.067 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:03:59.118 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:03:59.122 W/QueryController( 6048): Could not detect idle state.
+12-22 18:03:59.123 W/QueryController( 6048): Could not detect idle state.
+12-22 18:04:00.025 I/AiAiEcho( 3712): Predicting[0]: 
+12-22 18:04:00.026 I/AiAiEcho( 3712): EchoTargets: 
+12-22 18:04:00.026 I/AiAiEcho( 3712): Filtered by AiAi flag check: 
+12-22 18:04:00.027 I/AiAiEcho( 3712): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-22 18:04:00.028 I/AiAiEcho( 3712): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-22 18:04:00.045 D/EGL_emulation(  851): app_time_stats: avg=59503.86ms min=59503.86ms max=59503.86ms count=1
+12-22 18:04:00.045 W/PageIndicator(  851): Total number of pages invalid: 0. Assuming 1 page.
+12-22 18:04:00.156 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:04:00.205 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:04:00.206 W/QueryController( 6048): Could not detect idle state.
+12-22 18:04:00.207 W/QueryController( 6048): Could not detect idle state.
+12-22 18:04:00.233 D/TrafficStats( 6048): tagSocket(59) with statsTag=0xffffffff, statsUid=-1
+12-22 18:04:00.277 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:04:00.279 W/QueryController( 6048): Could not detect idle state.
+12-22 18:04:00.279 W/QueryController( 6048): Could not detect idle state.
+12-22 18:04:00.790 W/ProcessStats(  521): Tracking association SourceState{a7797f1 com.google.android.gms.persistent/10128 BFgs #15743} whose proc state 4 is better than process ProcessState{bcca933 com.google.android.gms/10128 pkg=com.google.android.gms} proc state 9 (363 skipped)
+12-22 18:04:00.799 I/GmscoreIpa( 5748): Starting mediastore instant index [CONTEXT service_id=255 ]
