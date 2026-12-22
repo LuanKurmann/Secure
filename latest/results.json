@@ -2,13 +2,13 @@
   {
     "test": "01 Stick erkannt und freigegeben",
     "status": "ok",
-    "sekunden": 12.1,
+    "sekunden": 16.6,
     "fehler": ""
   },
   {
     "test": "02 Tresor einrichten mit 24 Notfall-Wörtern",
     "status": "ok",
-    "sekunden": 46.8,
+    "sekunden": 53.4,
     "fehler": ""
   },
   {
@@ -20,109 +20,115 @@
   {
     "test": "04 Verlassen sperrt, Entsperren klappt",
     "status": "ok",
-    "sekunden": 18.2,
+    "sekunden": 22.0,
     "fehler": ""
   },
   {
     "test": "05 Login anlegen und finden",
     "status": "ok",
-    "sekunden": 18.4,
+    "sekunden": 20.2,
     "fehler": ""
   },
   {
     "test": "06 2FA-Code per Schlüssel",
     "status": "ok",
-    "sekunden": 12.3,
+    "sekunden": 21.0,
     "fehler": ""
   },
   {
     "test": "07 Karte: Prüfziffer, Kartenart, verdeckte Nummer",
     "status": "ok",
-    "sekunden": 17.0,
+    "sekunden": 17.5,
     "fehler": ""
   },
   {
     "test": "08 Suche findet Inhaber, nie Kartennummern",
     "status": "ok",
-    "sekunden": 13.6,
+    "sekunden": 25.1,
     "fehler": ""
   },
   {
     "test": "09 CSV-Import mit Löschen der Datei",
     "status": "ok",
-    "sekunden": 36.5,
+    "sekunden": 63.5,
     "fehler": ""
   },
   {
     "test": "10 Dokument aus Foto, Texterkennung, Suche",
-    "status": "ok",
-    "sekunden": 31.7,
-    "fehler": ""
+    "status": "fehler",
+    "sekunden": 29.3,
+    "fehler": "Fail: Keiner von ['downloads'] gesehen"
   },
   {
     "test": "11 Kamera: Erlaubnis und Seite scannen",
     "status": "ok",
-    "sekunden": 49.9,
+    "sekunden": 57.4,
     "fehler": ""
   },
   {
     "test": "12 2FA per QR-Code (Virtual Scene)",
     "status": "unsicher",
-    "sekunden": 40.7,
+    "sekunden": 41.9,
     "fehler": "Fail: QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)"
+  },
+  {
+    "test": "22 Leiste: Reiter, Zurück und Scan-Knopf",
+    "status": "ok",
+    "sekunden": 34.3,
+    "fehler": ""
   },
   {
     "test": "13 Autofill einschalten",
     "status": "ok",
-    "sekunden": 23.6,
+    "sekunden": 6.3,
     "fehler": ""
   },
   {
     "test": "14 Autofill: neuen Login in Minta speichern",
     "status": "ok",
-    "sekunden": 28.7,
+    "sekunden": 32.1,
     "fehler": ""
   },
   {
     "test": "15 Autofill: mit Minta ausfüllen",
     "status": "ok",
-    "sekunden": 27.4,
+    "sekunden": 32.4,
     "fehler": ""
   },
   {
     "test": "16 Stick abziehen sperrt sofort",
     "status": "ok",
-    "sekunden": 33.5,
+    "sekunden": 45.1,
     "fehler": ""
   },
   {
     "test": "17 Stick-Pflege: Prüfung",
     "status": "ok",
-    "sekunden": 4.1,
+    "sekunden": 7.8,
     "fehler": ""
   },
   {
     "test": "18 Backup abgleichen und Backup-Stick öffnen",
-    "status": "ok",
-    "sekunden": 43.8,
-    "fehler": ""
+    "status": "fehler",
+    "sekunden": 68.5,
+    "fehler": "Fail: „CI Brief“ nicht gesehen (nach 10 s)"
   },
   {
     "test": "19 Abgleich-Zeitfenster läuft nach 60 s ab",
     "status": "ok",
-    "sekunden": 77.3,
+    "sekunden": 85.9,
     "fehler": ""
   },
   {
     "test": "20 Master-Passwort ändern",
     "status": "ok",
-    "sekunden": 52.9,
+    "sekunden": 78.4,
     "fehler": ""
   },
   {
     "test": "21 Notfall-Wörter: neues Passwort setzen",
     "status": "ok",
-    "sekunden": 33.0,
+    "sekunden": 40.8,
     "fehler": ""
   }
 ]
