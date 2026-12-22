@@ -50,6 +50,8 @@ adb install -r "$LOGIN_APK" | tee -a "$OUT/log.txt"
 python3 "$(dirname "$0")/minta_e2e.py"
 STATUS=$?
 
+log "Emulator-Prozess und Gerät am Ende:"
+{ ps -eo pid,stat,etime,rss,comm | grep -i qemu; adb devices; } | tee -a "$OUT/log.txt"
 sudo dmesg 2>/dev/null | grep -iE "oom|killed process|segfault|qemu" | tail -10 | tee -a "$OUT/log.txt"
 kill "$LOGCAT" 2>/dev/null || true
 log "Testskript beendet mit $STATUS"

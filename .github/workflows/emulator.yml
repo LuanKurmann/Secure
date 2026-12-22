@@ -61,7 +61,7 @@ jobs:
           sdcard-path-or-size: 512M
           disable-animations: true
           emulator-options: >-
-            -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+            -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -show-kernel
             -camera-back virtualscene
             -virtualscene-poster wall=${{ github.workspace }}/ci/emulator/fixtures/qr-poster.png
           script: bash ci/emulator/run.sh
@@ -91,6 +91,7 @@ jobs:
           # Logcat kürzen, damit der Branch klein bleibt.
           if [ -f res/latest/logcat.txt ]; then
             grep -E "flutter|minta|Minta|AndroidRuntime|Autofill|DocumentsUI|StorageManager|vold" res/latest/logcat.txt | tail -n 4000 > res/latest/logcat-kurz.txt || true
+            tail -n 400 res/latest/logcat.txt > res/latest/logcat-ende.txt || true
             rm res/latest/logcat.txt
           fi
           echo "${GITHUB_SHA} run ${GITHUB_RUN_ID} $(date -u +%FT%TZ)" > res/latest/COMMIT
