@@ -147,8 +147,10 @@ Zwei GitHub-Workflows (Repo ist öffentlich, daher kostenlose Runner):
   - Autofill: kleine Test-Login-App (`ci/loginapp`) – Speichern und Ausfüllen.
   - Test-Build mit `MINTA_CI=1`: ohne FLAG_SECURE (für Bildschirmfotos bei Fehlern), Version
     endet auf „-ci“. Nie an Nutzer weitergeben.
-  - Ergebnis: Tabelle in der Zusammenfassung des Laufs, Annotationen, Artefakt `e2e-out` und
-    Branch `ci-results` (Ordner `latest/`: Bericht, Log, Fotos, UI-Bäume).
+  - Ergebnis: Tabelle in der Zusammenfassung des Laufs, Annotationen, Artefakte `e2e-out-app` und
+    `e2e-out-backup`, Branch `ci-results` (Ordner `app/` und `backup/`: Bericht, Log, Fotos, UI-Bäume).
+  - Die Tests laufen in zwei frischen Emulatoren (Backup/Passwort getrennt vom Rest), weil sich der
+    Emulator im langen Dauerlauf gelegentlich ohne Meldung beendete. Ursache ungeklärt.
   - Tests mit ⚠️ („unsicher“) hängen von der virtuellen Kamera ab und lassen den Lauf nicht
     scheitern.
   - Die Kamera läuft mit dem Emulator-Makro `Walk_to_image_room` zum QR-Poster.
