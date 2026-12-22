@@ -5,44 +5,44 @@ disk:7,304
 [run.sh] Formatiere disk:7,304 als Wechseldatenträger
 [run.sh] Volumes:
 private mounted null
-public:7,305 mounted 8A02-1703
+public:7,305 mounted F964-171A
 emulated;0 mounted null
-public:253,81 mounted 39EB-1703
-[run.sh] Ordner minta-stick auf 8A02-1703
-[run.sh] Ordner minta-stick auf 39EB-1703
+public:253,81 mounted B69D-171A
+[run.sh] Ordner minta-stick auf F964-171A
+[run.sh] Ordner minta-stick auf B69D-171A
 Performing Streamed Install
 Success
 Performing Streamed Install
 Success
-[15:26:14] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
-[15:26:14] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '39EB-1703'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': '8A02-1703'}]
-[15:26:14] Stick stick_b (public:7,305) → unmounted
-[15:26:14] ▶ 01 Stick erkannt und freigegeben
-[15:26:31]   → ok (17 s) 
-[15:26:31] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern
-[15:27:25]   → ok (53 s) 
-[15:27:25] ▶ 03 Nur Kamera-Berechtigung
-[15:27:25] Berechtigungen: ['android.permission.CAMERA', 'dev.minta.minta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
-[15:27:25]   → ok (0 s) 
-[15:27:25] ▶ 04 Verlassen sperrt, Entsperren klappt
-[15:27:46] Entsperrt in 15.4 s
-[15:27:47]   → ok (22 s) 
-[15:27:47] ▶ 05 Login anlegen und finden
-[15:28:07]   → ok (20 s) 
-[15:28:07] ▶ 06 2FA-Code per Schlüssel
-[15:28:28]   → ok (21 s) 
-[15:28:28] ▶ 07 Karte: Prüfziffer, Kartenart, verdeckte Nummer
-[15:28:45]   → ok (18 s) 
-[15:28:45] ▶ 08 Suche findet Inhaber, nie Kartennummern
-[15:29:10]   → ok (25 s) 
-[15:29:10] ▶ 09 CSV-Import mit Löschen der Datei
-[15:30:14]   → ok (64 s) 
-[15:30:14] ▶ 10 Dokument aus Foto, Texterkennung, Suche
-[15:30:43] Traceback (most recent call last):
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 848, in main
+[15:49:10] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
+[15:49:10] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': 'B69D-171A'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': 'F964-171A'}]
+[15:49:11] Stick stick_b (public:7,305) → unmounted
+[15:49:11] ▶ 01 Stick erkannt und freigegeben
+[15:49:26]   → ok (15 s) 
+[15:49:26] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern
+[15:50:12]   → ok (47 s) 
+[15:50:12] ▶ 03 Nur Kamera-Berechtigung
+[15:50:12] Berechtigungen: ['android.permission.CAMERA', 'dev.minta.minta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
+[15:50:12]   → ok (0 s) 
+[15:50:12] ▶ 04 Verlassen sperrt, Entsperren klappt
+[15:50:29] Entsperrt in 12.3 s
+[15:50:30]   → ok (18 s) 
+[15:50:30] ▶ 05 Login anlegen und finden
+[15:50:49]   → ok (19 s) 
+[15:50:49] ▶ 06 2FA-Code per Schlüssel
+[15:51:09]   → ok (20 s) 
+[15:51:09] ▶ 07 Karte: Prüfziffer, Kartenart, verdeckte Nummer
+[15:51:26]   → ok (17 s) 
+[15:51:26] ▶ 08 Suche findet Inhaber, nie Kartennummern
+[15:51:50]   → ok (24 s) 
+[15:51:50] ▶ 09 CSV-Import mit Löschen der Datei
+[15:52:50]   → ok (60 s) 
+[15:52:50] ▶ 10 Dokument aus Foto, Texterkennung, Suche
+[15:53:21] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 864, in main
     fn()
     ~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 596, in t_ocr
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 598, in t_ocr
     pick_document('minta-brief.png')
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 393, in pick_document
@@ -52,66 +52,193 @@ Success
     raise Fail(f'Keiner von {texts} gesehen')
 Fail: Keiner von ['downloads'] gesehen
 
-[15:30:43]   → fehler (29 s) Fail: Keiner von ['downloads'] gesehen
-[15:30:46] Stick stick_a (public:253,81) → mounted
-[15:30:46] ▶ 11 Kamera: Erlaubnis und Seite scannen
-[15:31:09] Entsperrt in 18.5 s
-[15:31:43]   → ok (57 s) 
-[15:31:43] ▶ 12 2FA per QR-Code (Virtual Scene)
-[15:32:24] Traceback (most recent call last):
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 848, in main
+[15:53:22]   → fehler (32 s) Fail: Keiner von ['downloads'] gesehen
+[15:53:24] Stick stick_a (public:253,81) → mounted
+[15:53:24] ▶ 11 Kamera: Erlaubnis und Seite scannen
+[15:53:42] Entsperrt in 12.7 s
+[15:54:16]   → ok (52 s) 
+[15:54:16] ▶ 12 2FA per QR-Code (Virtual Scene)
+[15:54:56] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 864, in main
     fn()
     ~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 637, in t_qr
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 639, in t_qr
     raise Fail('QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)')
 Fail: QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)
 
-[15:32:25]   → unsicher (42 s) Fail: QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)
-[15:32:27] Stick stick_a (public:253,81) → mounted
-[15:32:27] ▶ 22 Leiste: Reiter, Zurück und Scan-Knopf
-[15:32:48] Entsperrt in 15.2 s
-[15:33:01]   → ok (34 s) 
-[15:33:01] ▶ 13 Autofill einschalten
-[15:33:08]   → ok (6 s) 
-[15:33:08] ▶ 14 Autofill: neuen Login in Minta speichern
-[15:33:34] Entsperrt in 13.6 s
-[15:33:40]   → ok (32 s) 
-[15:33:40] ▶ 15 Autofill: mit Minta ausfüllen
-[15:34:02] Entsperrt in 15.8 s
-[15:34:12]   → ok (32 s) 
-[15:34:12] ▶ 16 Stick abziehen sperrt sofort
-[15:34:32] Entsperrt in 14.9 s
-[15:34:35] Stick stick_a (public:253,81) → unmounted
-[15:34:39] Stick stick_a (public:253,81) → mounted
-[15:34:56] Entsperrt in 15.9 s
-[15:34:57]   → ok (45 s) 
-[15:34:57] ▶ 17 Stick-Pflege: Prüfung
-[15:35:05]   → ok (8 s) 
-[15:35:05] ▶ 18 Backup abgleichen und Backup-Stick öffnen
-[15:35:15] Stick stick_a (public:253,81) → unmounted
-[15:35:17] Stick stick_b (public:7,305) → mounted
-[15:35:45] Entsperrt in 15.3 s
-[15:36:13] Traceback (most recent call last):
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 848, in main
+[15:54:57]   → unsicher (41 s) Fail: QR-Code auf dem Poster nicht erkannt (Kamera blickt evtl. nicht auf die Wand)
+[15:54:59] Stick stick_a (public:253,81) → mounted
+[15:54:59] ▶ 22 Leiste: Reiter, Zurück und Scan-Knopf
+[15:55:14] Entsperrt in 10.1 s
+[15:55:47]   → ok (48 s) 
+[15:55:47] ▶ 13 Autofill einschalten
+[15:55:52]   → ok (6 s) 
+[15:55:52] ▶ 14 Autofill: neuen Login in Minta speichern
+[15:56:16] Entsperrt in 12.2 s
+[15:56:22]   → ok (30 s) 
+[15:56:22] ▶ 15 Autofill: mit Minta ausfüllen
+[15:56:40] Entsperrt in 12.3 s
+[15:56:50]   → ok (28 s) 
+[15:56:50] ▶ 16 Stick abziehen sperrt sofort
+[15:57:08] Entsperrt in 13.4 s
+[15:57:10] Stick stick_a (public:253,81) → unmounted
+[15:57:13] Stick stick_a (public:253,81) → mounted
+[15:57:28] Entsperrt in 12.6 s
+[15:57:29]   → ok (39 s) 
+[15:57:29] ▶ 17 Stick-Pflege: Prüfung
+[15:57:36]   → ok (7 s) 
+[15:57:36] ▶ 18 Backup abgleichen und Backup-Stick öffnen
+[15:57:46] Stick stick_a (public:253,81) → unmounted
+[15:57:47] Stick stick_b (public:7,305) → mounted
+[15:58:12] Entsperrt in 12.9 s
+[15:58:39] Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 864, in main
     fn()
     ~~^^
-  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 766, in t_backup
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 782, in t_backup
     see('CI Brief', 10)
     ~~~^^^^^^^^^^^^^^^^
   File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 135, in see
     raise Fail(f'„{text}“ nicht gesehen (nach {timeout} s)')
 Fail: „CI Brief“ nicht gesehen (nach 10 s)
 
-[15:36:13]   → fehler (69 s) Fail: „CI Brief“ nicht gesehen (nach 10 s)
-[15:36:17] Stick stick_a (public:253,81) → mounted
-[15:36:17] ▶ 19 Abgleich-Zeitfenster läuft nach 60 s ab
-[15:36:36] Entsperrt in 14.4 s
-[15:37:43]   → ok (86 s) 
-[15:37:43] ▶ 20 Master-Passwort ändern
-[15:38:02] Entsperrt in 15.8 s
-[15:39:00] Entsperrt in 14.2 s
-[15:39:01]   → ok (78 s) 
-[15:39:01] ▶ 21 Notfall-Wörter: neues Passwort setzen
-[15:39:41] Entsperrt in 14.4 s
-[15:39:42]   → ok (41 s) 
+[15:58:40]   → fehler (64 s) Fail: „CI Brief“ nicht gesehen (nach 10 s)
+[15:58:43] Stick stick_a (public:253,81) → mounted
+[15:58:43] ▶ 19 Abgleich-Zeitfenster läuft nach 60 s ab
+[15:59:00] Entsperrt in 11.8 s
+[16:00:06]   → ok (83 s) 
+[16:00:06] ▶ 20 Master-Passwort ändern
+[16:00:21] Entsperrt in 12.0 s
+[16:02:12] Traceback (most recent call last):
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 230, in connect
+    self.sock = self.__device.create_connection(adbutils.Network.TCP, self.__port)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/adbutils/_device_base.py", line 610, in create_connection
+    return _connect(c)
+  File "/home/runner/.local/lib/python3.14/site-packages/adbutils/_device_base.py", line 591, in _connect
+    c.check_okay()
+    ~~~~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/adbutils/_adb.py", line 192, in check_okay
+    raise AdbError(self.read_string_block())
+adbutils.errors.AdbError: closed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 519, in jsonrpc_call
+    return _jsonrpc_call(self._dev, self._device_server_port, method, params, timeout, self._debug)
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 307, in _jsonrpc_call
+    r = _http_request(dev, device_port, "POST", "/jsonrpc/0", payload, timeout=timeout, print_request=print_request)
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 275, in _http_request
+    conn.request(method, path, json.dumps(data), headers=headers)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 232, in connect
+    raise HTTPError(f"Unable to connect to uiautomator2 server: {e}") from e
+uiautomator2.exceptions.HTTPError: Unable to connect to uiautomator2 server: closed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 381, in start_uiautomator
+    self._start_uiautomator(dev)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 402, in _start_uiautomator
+    self._setup_apk(dev)
+    ~~~~~~~~~~~~~~~^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 426, in _setup_apk
+    if dev.sync.stat(target_path).mode & stat.S_IFDIR:
+       ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/adbutils/sync.py", line 55, in stat
+    with self._prepare_sync(path, "STAT") as c:
+         ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/runner/.local/lib/python3.14/site-packages/adbutils/sync.py", line 40, in _prepare_sync
+    with self._device.open_transport(timeout=None) as c:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 64, in open_transport
+    return super().open_transport(command=command, timeout=self._bound_timeout(timeout))
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/adbutils/_device_base.py", line 92, in open_transport
+    c.check_okay()
+    ~~~~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/adbutils/_adb.py", line 192, in check_okay
+    raise AdbError(self.read_string_block())
+adbutils.errors.AdbError: device offline
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 864, in main
+    fn()
+    ~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 806, in t_change_pw
+    lock()
+    ~~~~^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 326, in lock
+    see('Stick erkannt', 15)
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 133, in see
+    el = find(text, timeout, exact, ci)
+  File "/home/runner/work/Secure/Secure/ci/emulator/minta_e2e.py", line 123, in find
+    if sel.wait(timeout=min(3, max(0.1, end - time.time()))):
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/xpath.py", line 532, in wait
+    if self.exists:
+       ^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/xpath.py", line 478, in exists
+    return len(self.all()) > 0
+               ~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/xpath.py", line 471, in all
+    source = self._get_page_source()
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/xpath.py", line 465, in _get_page_source
+    return self._parent.get_page_source()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/xpath.py", line 215, in get_page_source
+    return PageSource.parse(self._d.dump_hierarchy())
+                            ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/__init__.py", line 282, in dump_hierarchy
+    content = self._do_dump_hierarchy(compressed, max_depth, root_in_active, display_id)
+  File "/home/runner/.local/lib/python3.14/site-packages/decorator/__init__.py", line 340, in sync_fun
+    return caller(func, *(extras + args), **kw)
+  File "/home/runner/.local/lib/python3.14/site-packages/retry/api.py", line 90, in retry_decorator
+    return __retry_internal(partial(f, *args, **kwargs), exceptions, tries, delay, max_delay, backoff, jitter,
+                            logger, log_traceback, on_exception)
+  File "/home/runner/.local/lib/python3.14/site-packages/retry/api.py", line 35, in __retry_internal
+    return f()
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/__init__.py", line 301, in _do_dump_hierarchy
+    content = self.jsonrpc.dumpWindowHierarchy(compressed, max_depth)
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/base.py", line 146, in __call__
+    return self.server.jsonrpc_call(self.method, params, http_timeout)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 523, in jsonrpc_call
+    self.start_uiautomator()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 388, in start_uiautomator
+    self._dev = self._reconnect_device(force=True)
+                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 396, in _reconnect_device
+    return reconnect_device(self._dev.serial, timeout=self._connect_timeout, force=True)
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 154, in reconnect_device
+    raise ConnectError(f"device {serial} not online")
+uiautomator2.exceptions.ConnectError: device emulator-5554 not online
+
+[16:02:22] Screenshot fehlgeschlagen: device emulator-5554 not online
+[16:02:33] UI-Baum fehlgeschlagen: device emulator-5554 not online
+[16:02:33]   → fehler (147 s) ConnectError: device emulator-5554 not online
 [run.sh] Testskript beendet mit 1
