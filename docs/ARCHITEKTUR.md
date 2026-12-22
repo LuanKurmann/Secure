@@ -335,7 +335,11 @@ Desktop-Dateisystem.
 ```
 lib/
   main.dart, app.dart          Einstieg, Theme, Bildschirmwechsel
-  theme/                       Design-Tokens aus dem Prototyp (hell/dunkel), Schriften
+  theme/                       Design-Tokens aus dem Prototyp (hell/dunkel), Schriften, Icons
+  widgets/minta_ui.dart        gemeinsame Bausteine (Karten, Knöpfe, Balken, Meldungen)
+  features/vault/vault_shell   untere Leiste: je Reiter ein eigener Navigator; Formulare,
+                               Scanner und Blätter liegen in einem äusseren Navigator darüber.
+                               Sperren entfernt beide samt Meldungen aus dem Baum.
   core/crypto/                 VaultCrypto-Schnittstelle + Dart-Implementierung, SecretBytes
   core/vault/                  Header-Format, Einrichten/Entsperren, Notfall-Wörter
   core/security/               LockController (Sperren bei App-Wechsel/Stick ab)

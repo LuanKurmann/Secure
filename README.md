@@ -36,5 +36,7 @@ lib/features/        Bildschirme: Stick anstecken/freigeben, Einrichtung, Entspe
 android/…/StickPlugin.kt  USB-Erkennung und Dateizugriff (Kotlin)
 ```
 
+Icons: eigene Schrift `MintaIcons` (Formen aus dem Prototyp und aus Lucide, ISC-Lizenz, siehe
+`assets/fonts/ISC-Lucide.txt`), erzeugt mit `tool/icons/build.js`.
 Schriften: Inter, Space Grotesk und JetBrains Mono, alle unter der SIL Open Font License (siehe
 `assets/fonts/`).

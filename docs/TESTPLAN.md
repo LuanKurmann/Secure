@@ -1,4 +1,4 @@
-# Minta – Testplan Handy (Stand 0.11.1)
+# Minta – Testplan Handy (Stand 0.12.0)
 
 Gilt für die neueste Test-APK (enthält Test 4–10). Nur Testdaten verwenden, bis Phase 6 geklappt hat.
 
@@ -101,6 +101,16 @@ Spalte **Emu** – lässt sich der Schritt später auf einem Android-Emulator au
 | 27h | „CSV-Datei jetzt löschen“ | „gelöscht“ – in der Dateien-App prüfen, dass sie weg ist | T |
 | 27i | Dieselbe CSV nochmals importieren | Alles „Schon vorhanden (übersprungen)“ | A |
 | 27j | Stichproben: Sonderzeichen/Umlaute im Passwort, Login mit 2FA | Stimmen exakt | H |
+
+## Phase 5d – Neue Oberfläche (0.12.0)
+
+| # | Schritt | Erwartet | Emu |
+|---|---------|----------|-----|
+| 27q | Untere Leiste: Tresor, Suche, 2FA, Sicherheit antippen | Reiter wechselt, Zurück führt zum Tresor | A |
+| 27r | Mint-Knopf in der Mitte | Scanner öffnet sich für ein neues Dokument | A |
+| 27s | Dunkelmodus und grosse Schrift einschalten | Alles lesbar, nichts abgeschnitten | H |
+| 27t | Schwaches Passwort speichern → Hinweis auf der Startseite → „Neues Passwort generieren“ | Neues Passwort gilt erst nach „Speichern“ | A |
+| 27u | Neuer Stick: „Passphrase vorschlagen“ | 6 Wörter ganz sichtbar, müssen wiederholt werden | H |
 
 ## Phase 6 – Sicherheitsnetz (am Schluss, ändert das Passwort)
 
