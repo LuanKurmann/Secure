@@ -5,7 +5,7 @@ import 'package:minta/features/vault/qr_scanner_screen.dart';
 import 'package:zxing2/qrcode.dart';
 
 void main() {
-  test('QR aus einem Graustufen-Bild mit Zeilenabstand (stride) lesen', () {
+  test('QR aus einem Graustufen-Bild mit Zeilenabstand (stride) lesen', () async {
     const text = 'otpauth://totp/Demo:demo?secret=JBSWY3DPEHPK3PXP&issuer=Demo';
     final qr = Encoder.encode(text, ErrorCorrectionLevel.m);
     final m = qr.matrix!;
@@ -25,6 +25,7 @@ void main() {
         }
       }
     }
+    expect(await decodeInBackground((bytes: bytes, stride: stride, width: w, height: w)), text);
     expect(decodeYPlane(bytes: bytes, stride: stride, width: w, height: w), text);
   });
 }

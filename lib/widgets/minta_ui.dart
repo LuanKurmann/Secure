@@ -115,7 +115,13 @@ class MintaCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(radius),
           side: BorderSide(color: borderColor ?? c.border),
         ),
-        child: onTap == null ? body : InkWell(onTap: onTap, child: body),
+        child: onTap == null
+            ? body
+            : Semantics(
+                container: true,
+                button: true,
+                child: InkWell(onTap: onTap, child: body),
+              ),
       ),
     );
   }
@@ -236,38 +242,42 @@ class DashedButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = MintaColors.of(context);
-    return TapScale(
-      child: CustomPaint(
-        foregroundPainter: _DashPainter(c.dashBorder),
-        child: Material(
-          color: c.dashBg,
-          borderRadius: BorderRadius.circular(16),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onPressed,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 50),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (icon != null) ...[
-                      Icon(icon, size: 18, color: c.accentText),
-                      const SizedBox(width: 8),
-                    ],
-                    Flexible(
-                      child: Text(
-                        label,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: c.accentText,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 14,
+    return Semantics(
+      container: true,
+      button: true,
+      child: TapScale(
+        child: CustomPaint(
+          foregroundPainter: _DashPainter(c.dashBorder),
+          child: Material(
+            color: c.dashBg,
+            borderRadius: BorderRadius.circular(16),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onPressed,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 50),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (icon != null) ...[
+                        Icon(icon, size: 18, color: c.accentText),
+                        const SizedBox(width: 8),
+                      ],
+                      Flexible(
+                        child: Text(
+                          label,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: c.accentText,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 14,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -444,6 +454,7 @@ class Segments<T> extends StatelessWidget {
           for (final MapEntry(key: k, value: label) in options.entries)
             Expanded(
               child: Semantics(
+                container: true,
                 button: true,
                 selected: k == value,
                 child: GestureDetector(
@@ -497,28 +508,32 @@ class NoticeBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = MintaColors.of(context);
     final fg = danger ? c.dangerText : c.warningText;
-    return TapScale(
-      enabled: onTap != null,
-      child: Material(
-        color: danger ? c.dangerBg : c.warningBg,
-        borderRadius: BorderRadius.circular(14),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Row(
-              children: [
-                Icon(icon, size: 18, color: fg),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    text,
-                    style: TextStyle(color: fg, fontSize: 13, fontWeight: FontWeight.w500),
+    return Semantics(
+      container: true,
+      button: onTap != null,
+      child: TapScale(
+        enabled: onTap != null,
+        child: Material(
+          color: danger ? c.dangerBg : c.warningBg,
+          borderRadius: BorderRadius.circular(14),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              child: Row(
+                children: [
+                  Icon(icon, size: 18, color: fg),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      text,
+                      style: TextStyle(color: fg, fontSize: 13, fontWeight: FontWeight.w500),
+                    ),
                   ),
-                ),
-                if (onTap != null) Icon(MintaIcons.chevronRight, size: 18, color: fg),
-              ],
+                  if (onTap != null) Icon(MintaIcons.chevronRight, size: 18, color: fg),
+                ],
+              ),
             ),
           ),
         ),

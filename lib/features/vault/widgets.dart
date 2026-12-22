@@ -90,27 +90,31 @@ class EntryRow extends StatelessWidget {
     final detail = entry.kind == EntryKind.note
         ? ''
         : entrySubtitle(entry).replaceFirst(RegExp('^${entry.kind.label} · '), '');
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        child: Row(
-          children: [
-            IconBox(
-              entry.kind.icon,
-              size: 38,
-              radius: 12,
-              color: muted ? c.textSecondary : null,
-              background: muted ? c.surfaceMuted : null,
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: _TitleAndDetail(
-                title: entry.title,
-                detail: detail.isEmpty ? entry.kind.label : '${entry.kind.label} · $detail',
+    return Semantics(
+      container: true,
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Row(
+            children: [
+              IconBox(
+                entry.kind.icon,
+                size: 38,
+                radius: 12,
+                color: muted ? c.textSecondary : null,
+                background: muted ? c.surfaceMuted : null,
               ),
-            ),
-          ],
+              const SizedBox(width: 14),
+              Expanded(
+                child: _TitleAndDetail(
+                  title: entry.title,
+                  detail: detail.isEmpty ? entry.kind.label : '${entry.kind.label} · $detail',
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -127,34 +131,38 @@ class EntryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strength = PasswordStrength.of(entry.password);
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-        child: Row(
-          children: [
-            Hero(
-              tag: 'avatar-${entry.id}',
-              child: EntryAvatar(entry: entry),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: _TitleAndDetail(title: entry.title, detail: entrySubtitle(entry)),
-            ),
-            if (entry.kind == EntryKind.password && strength.level > 0)
-              Semantics(
-                label: 'Stärke: ${strength.short}',
-                child: Container(
-                  width: 8,
-                  height: 8,
-                  margin: const EdgeInsets.only(left: 12),
-                  decoration: BoxDecoration(
-                    color: MintaColors.strength(strength.level),
-                    shape: BoxShape.circle,
+    return Semantics(
+      container: true,
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+          child: Row(
+            children: [
+              Hero(
+                tag: 'avatar-${entry.id}',
+                child: EntryAvatar(entry: entry),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: _TitleAndDetail(title: entry.title, detail: entrySubtitle(entry)),
+              ),
+              if (entry.kind == EntryKind.password && strength.level > 0)
+                Semantics(
+                  label: 'Stärke: ${strength.short}',
+                  child: Container(
+                    width: 8,
+                    height: 8,
+                    margin: const EdgeInsets.only(left: 12),
+                    decoration: BoxDecoration(
+                      color: MintaColors.strength(strength.level),
+                      shape: BoxShape.circle,
+                    ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );

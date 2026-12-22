@@ -90,7 +90,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> with SingleTickerProv
       width: img.width,
       height: img.height,
     );
-    Isolate.run(() => _decode(frame))
+    decodeInBackground(frame)
         .then((text) {
           if (text != null && !_done && mounted) {
             _done = true;
@@ -193,6 +193,12 @@ class _QrScannerScreenState extends State<QrScannerScreen> with SingleTickerProv
 typedef _Frame = ({Uint8List bytes, int stride, int width, int height});
 
 /// Läuft in einem eigenen Isolate.
+/// Bewusst ausserhalb der Seite: Eine Funktion in `_onFrame` nähme die ganze Seite mit in
+/// den Isolate, und Dart bricht dann bei jedem Bild ab.
+@visibleForTesting
+Future<String?> decodeInBackground(({Uint8List bytes, int stride, int width, int height}) frame) =>
+    Isolate.run(() => _decode(frame));
+
 String? _decode(_Frame f) =>
     decodeYPlane(bytes: f.bytes, stride: f.stride, width: f.width, height: f.height);
 

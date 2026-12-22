@@ -178,4 +178,18 @@ void main() {
     await _tap(tester, find.byTooltip('Neu'));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Knöpfe sind für TalkBack eigene Knöpfe', (tester) async {
+    final handle = tester.ensureSemantics();
+    await _open(tester);
+    await _tap(tester, find.byTooltip('Neu'));
+    await _tap(tester, find.text('Dokument'));
+    await tester.binding.handlePopRoute(); // Scanner (hier ohne Kamera) schliessen
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSemantics(find.text('Foto importieren')),
+      isSemantics(label: 'Foto importieren', isButton: true, hasTapAction: true),
+    );
+    handle.dispose();
+  });
 }

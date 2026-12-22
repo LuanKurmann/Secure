@@ -178,6 +178,7 @@ class _GeneratorSheetState extends State<_GeneratorSheet> {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 3),
         child: Semantics(
+          container: true,
           button: true,
           selected: selected,
           label: semantics,

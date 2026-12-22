@@ -8,6 +8,7 @@ Autofill: kleine Test-Login-App (ci/loginapp).
 Nur Testdaten. Ergebnisse, Bildschirmfotos und UI-Bäume landen in $MINTA_OUT.
 """
 
+import glob
 import json
 import os
 import re
@@ -71,6 +72,25 @@ def stick(which, mounted):
             return
         time.sleep(0.5)
     log(f'WARNUNG: Stick {which} ({vid}) nicht {want}: {volumes()}')
+
+
+_seen_errors = 0
+
+
+def app_errors():
+    """Neue unbehandelte Fehler der App – auch solche, die man auf dem Bildschirm nicht sieht."""
+    global _seen_errors
+    lines = []
+    try:
+        with open(os.path.join(OUT, 'logcat.txt'), errors='replace') as f:
+            for line in f:
+                if 'Unhandled Exception' in line or 'FATAL EXCEPTION' in line:
+                    lines.append(line.strip())
+    except FileNotFoundError:
+        return []
+    new = lines[_seen_errors:]
+    _seen_errors = len(lines)
+    return [line.split('): ', 1)[-1][:250] for line in new]
 
 
 # ---------------------------------------------------------------- UI-Helfer
@@ -628,11 +648,30 @@ def t_camera():
     see('CI Kamera-Scan', 15)
 
 
+def walk_to_poster():
+    """Virtuelle Kamera mit dem mitgelieferten Makro des Emulators vor das Wandbild führen."""
+    root = os.environ.get('ANDROID_HOME') or os.environ.get('ANDROID_SDK_ROOT') or ''
+    macros = sorted(glob.glob(os.path.join(root, 'emulator', 'resources', 'macros', '*')))
+    log(f'Makros: {[os.path.basename(m) for m in macros]}')
+    for m in macros:
+        if 'image' in os.path.basename(m).lower():
+            r = subprocess.run(['adb', 'emu', 'automation', 'play', m],
+                               capture_output=True, text=True, timeout=60)
+            log(f'Makro {os.path.basename(m)}: {(r.stdout + r.stderr).strip()}')
+            for i in range(10):
+                if d.xpath(X('Minta CI')).all():
+                    return
+                snap(f'12-weg-{i}')
+                time.sleep(2)
+            return
+
+
 @test('12 2FA per QR-Code (Virtual Scene)', soft=True)
 def t_qr():
     new_entry('2FA-Code')
     tap('QR-Code scannen')
-    time.sleep(10)
+    time.sleep(6)
+    walk_to_poster()
     snap('12-qr')
     if not find('Minta CI', 20):
         d.press('back')
@@ -861,7 +900,11 @@ def main():
         log(f'▶ {name}')
         started = time.time()
         try:
+            app_errors()  # Altes verwerfen
             fn()
+            errors = app_errors()
+            if errors:
+                raise Fail('Fehler in der App: ' + errors[0])
             status = 'ok'
             err = ''
         except Exception as e:  # noqa: BLE001
