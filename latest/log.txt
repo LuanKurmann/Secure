@@ -5,60 +5,60 @@ disk:7,304
 [run.sh] Formatiere disk:7,304 als Wechseldatenträger
 [run.sh] Volumes:
 private mounted null
-public:7,305 mounted 7BD7-18EB
+public:7,305 mounted B3C1-18FD
 emulated;0 mounted null
-public:253,81 mounted 6BC1-18EB
-[run.sh] Ordner minta-stick auf 7BD7-18EB
-[run.sh] Ordner minta-stick auf 6BC1-18EB
+public:253,81 mounted 4398-18FD
+[run.sh] Ordner minta-stick auf B3C1-18FD
+[run.sh] Ordner minta-stick auf 4398-18FD
 Performing Streamed Install
 Success
 Performing Streamed Install
 Success
-[17:02:32] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
-[17:02:32] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '6BC1-18EB'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': '7BD7-18EB'}]
-[17:02:34] Stick stick_b (public:7,305) → unmounted
-[17:02:34] ▶ 01 Stick erkannt und freigegeben  [frei 5247 MB, Emulator 4941 MB]
-[17:02:52]   → ok (19 s) 
-[17:02:52] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern  [frei 4975 MB, Emulator 5211 MB]
-[17:03:41]   → ok (49 s) 
-[17:03:42] ▶ 03 Nur Kamera-Berechtigung  [frei 4764 MB, Emulator 5402 MB]
-[17:03:42] Berechtigungen: ['android.permission.CAMERA', 'dev.minta.minta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
-[17:03:42]   → ok (0 s) 
-[17:03:42] ▶ 04 Verlassen sperrt, Entsperren klappt  [frei 4764 MB, Emulator 5402 MB]
-[17:04:03] Entsperrt in 16.7 s
-[17:04:04]   → ok (23 s) 
-[17:04:04] ▶ 05 Login anlegen und finden  [frei 4714 MB, Emulator 5451 MB]
-[17:04:24]   → ok (19 s) 
-[17:04:24] ▶ 06 2FA-Code per Schlüssel  [frei 4719 MB, Emulator 5451 MB]
-[17:04:44]   → ok (20 s) 
-[17:04:44] ▶ 07 Karte: Prüfziffer, Kartenart, verdeckte Nummer  [frei 4702 MB, Emulator 5451 MB]
-[17:05:01]   → ok (17 s) 
-[17:05:01] ▶ 08 Suche findet Inhaber, nie Kartennummern  [frei 4722 MB, Emulator 5451 MB]
-[17:05:25]   → ok (24 s) 
-[17:05:25] ▶ 09 CSV-Import mit Löschen der Datei  [frei 4717 MB, Emulator 5451 MB]
-[17:06:27]   → ok (62 s) 
-[17:06:27] ▶ 10 Dokument aus Foto, Texterkennung, Suche  [frei 4705 MB, Emulator 5451 MB]
-[17:07:06]   → ok (38 s) 
-[17:07:06] ▶ 13 Autofill einschalten  [frei 4717 MB, Emulator 5451 MB]
-[17:07:19]   → ok (14 s) 
-[17:07:19] ▶ 14 Autofill: neuen Login in Minta speichern  [frei 4716 MB, Emulator 5451 MB]
-[17:07:48] Entsperrt in 15.1 s
-[17:07:54]   → ok (34 s) 
-[17:07:54] ▶ 15 Autofill: mit Minta ausfüllen  [frei 4552 MB, Emulator 5611 MB]
-[17:08:16] Entsperrt in 15.1 s
-[17:08:26]   → ok (33 s) 
-[17:08:26] ▶ 16 Stick abziehen sperrt sofort  [frei 4524 MB, Emulator 5641 MB]
-[17:08:47] Entsperrt in 15.4 s
-[17:08:49] Stick stick_a (public:253,81) → unmounted
-[17:08:52] Stick stick_a (public:253,81) → mounted
-[17:09:10] Entsperrt in 15.8 s
-[17:09:11]   → ok (44 s) 
-[17:09:11] ▶ 17 Stick-Pflege: Prüfung  [frei 4346 MB, Emulator 5809 MB]
-[17:09:17]   → ok (7 s) 
-[17:09:17] ▶ 18 Backup abgleichen und Backup-Stick öffnen  [frei 4342 MB, Emulator 5809 MB]
-[17:09:28] Stick stick_a (public:253,81) → unmounted
-[17:09:29] Stick stick_b (public:7,305) → mounted
-[17:11:29] Traceback (most recent call last):
+[17:20:34] Gerät: {'currentPackageName': 'com.google.android.apps.nexuslauncher', 'displayHeight': 2400, 'displayRotation': 0, 'displaySizeDpX': 411, 'displaySizeDpY': 914, 'displayWidth': 1080, 'productName': 'sdk_gphone64_x86_64', 'screenOn': True, 'sdkInt': 34, 'naturalOrientation': True}
+[17:20:35] Wechseldatenträger: [{'id': 'public:253,81', 'state': 'mounted', 'uuid': '4398-18FD'}, {'id': 'public:7,305', 'state': 'mounted', 'uuid': 'B3C1-18FD'}]
+[17:20:35] Stick stick_b (public:7,305) → unmounted
+[17:20:35] ▶ 01 Stick erkannt und freigegeben  [frei 5334 MB, Emulator 4992 MB]
+[17:20:51]   → ok (16 s) 
+[17:20:51] ▶ 02 Tresor einrichten mit 24 Notfall-Wörtern  [frei 5088 MB, Emulator 5234 MB]
+[17:21:34]   → ok (43 s) 
+[17:21:34] ▶ 03 Nur Kamera-Berechtigung  [frei 4963 MB, Emulator 5358 MB]
+[17:21:34] Berechtigungen: ['android.permission.CAMERA', 'dev.minta.minta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
+[17:21:34]   → ok (0 s) 
+[17:21:34] ▶ 04 Verlassen sperrt, Entsperren klappt  [frei 4961 MB, Emulator 5358 MB]
+[17:21:50] Entsperrt in 10.2 s
+[17:21:51]   → ok (16 s) 
+[17:21:51] ▶ 05 Login anlegen und finden  [frei 4961 MB, Emulator 5358 MB]
+[17:22:09]   → ok (19 s) 
+[17:22:09] ▶ 06 2FA-Code per Schlüssel  [frei 4922 MB, Emulator 5397 MB]
+[17:22:29]   → ok (20 s) 
+[17:22:30] ▶ 07 Karte: Prüfziffer, Kartenart, verdeckte Nummer  [frei 4922 MB, Emulator 5397 MB]
+[17:22:46]   → ok (16 s) 
+[17:22:46] ▶ 08 Suche findet Inhaber, nie Kartennummern  [frei 4922 MB, Emulator 5397 MB]
+[17:23:10]   → ok (24 s) 
+[17:23:10] ▶ 09 CSV-Import mit Löschen der Datei  [frei 4907 MB, Emulator 5397 MB]
+[17:24:12]   → ok (62 s) 
+[17:24:12] ▶ 10 Dokument aus Foto, Texterkennung, Suche  [frei 4891 MB, Emulator 5407 MB]
+[17:24:47]   → ok (35 s) 
+[17:24:47] ▶ 13 Autofill einschalten  [frei 4886 MB, Emulator 5424 MB]
+[17:25:02]   → ok (14 s) 
+[17:25:02] ▶ 14 Autofill: neuen Login in Minta speichern  [frei 4884 MB, Emulator 5424 MB]
+[17:25:26] Entsperrt in 12.3 s
+[17:25:32]   → ok (30 s) 
+[17:25:32] ▶ 15 Autofill: mit Minta ausfüllen  [frei 4665 MB, Emulator 5649 MB]
+[17:25:51] Entsperrt in 12.4 s
+[17:26:01]   → ok (30 s) 
+[17:26:01] ▶ 16 Stick abziehen sperrt sofort  [frei 4526 MB, Emulator 5798 MB]
+[17:26:19] Entsperrt in 12.9 s
+[17:26:21] Stick stick_a (public:253,81) → unmounted
+[17:26:25] Stick stick_a (public:253,81) → mounted
+[17:26:37] Entsperrt in 10.3 s
+[17:26:38]   → ok (37 s) 
+[17:26:38] ▶ 17 Stick-Pflege: Prüfung  [frei 4360 MB, Emulator 5956 MB]
+[17:26:44]   → ok (7 s) 
+[17:26:44] ▶ 18 Backup abgleichen und Backup-Stick öffnen  [frei 4360 MB, Emulator 5956 MB]
+[17:26:54] Stick stick_a (public:253,81) → unmounted
+[17:26:56] Stick stick_b (public:7,305) → mounted
+[17:28:24] Traceback (most recent call last):
   File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 230, in connect
     self.sock = self.__device.create_connection(adbutils.Network.TCP, self.__port)
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -184,7 +184,10 @@ Traceback (most recent call last):
     raise ConnectError(f"device {serial} not online")
 uiautomator2.exceptions.ConnectError: device emulator-5554 not online
 
-[17:11:39] Screenshot fehlgeschlagen: device emulator-5554 not online
-[17:11:49] UI-Baum fehlgeschlagen: device emulator-5554 not online
-[17:11:49]   → fehler (152 s) ConnectError: device emulator-5554 not online
+[17:28:34] Screenshot fehlgeschlagen: device emulator-5554 not online
+[17:28:44] UI-Baum fehlgeschlagen: device emulator-5554 not online
+[17:28:44]   → fehler (120 s) ConnectError: device emulator-5554 not online
+[run.sh] Emulator-Prozess und Gerät am Ende:
+List of devices attached
+
 [run.sh] Testskript beendet mit 1
