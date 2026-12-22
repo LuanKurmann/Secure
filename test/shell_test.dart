@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:minta/app.dart';
+import 'package:minta/core/autofill/autofill_port.dart';
 import 'package:minta/core/crypto/dart_vault_crypto.dart';
 import 'package:minta/core/crypto/vault_crypto.dart';
 import 'package:minta/core/storage/stick_monitor.dart';
@@ -26,7 +27,7 @@ VaultEntry _entry(String id, EntryKind kind, String title, {Map<String, String>?
     );
 
 /// Offener Tresor mit je einem Eintrag, ohne Umweg über Stick und Passwort-Maske.
-Future<MintaServices> _open(WidgetTester tester) async {
+Future<MintaServices> _open(WidgetTester tester, {AutofillPort? autofill}) async {
   tester.view.physicalSize = const Size(390 * 3, 844 * 3);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
@@ -37,6 +38,7 @@ Future<MintaServices> _open(WidgetTester tester) async {
     storage: storage,
     keys: VaultKeys(DartVaultCrypto()),
     kdf: KdfParams.insecureTestOnly,
+    autofill: autofill,
     simulation: storage,
   );
   addTearDown(services.dispose);
@@ -191,5 +193,16 @@ void main() {
       isSemantics(label: 'Foto importieren', isButton: true, hasTapAction: true),
     );
     handle.dispose();
+  });
+
+  testWidgets('Sicherheit zeigt den Autofill-Stand bei jedem Öffnen neu', (tester) async {
+    final port = FakeAutofillPort(current: AutofillStatus.off);
+    await _open(tester, autofill: port);
+    await _tap(tester, find.text('Sicherheit'));
+    expect(find.text('Autofill'), findsOneWidget);
+    await _tap(tester, find.text('Tresor'));
+    port.current = AutofillStatus.on;
+    await _tap(tester, find.text('Sicherheit'));
+    expect(find.text('Autofill ist aktiv'), findsOneWidget);
   });
 }

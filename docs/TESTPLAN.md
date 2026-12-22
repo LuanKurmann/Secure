@@ -151,11 +151,12 @@ Zwei GitHub-Workflows (Repo ist öffentlich, daher kostenlose Runner):
     Branch `ci-results` (Ordner `latest/`: Bericht, Log, Fotos, UI-Bäume).
   - Tests mit ⚠️ („unsicher“) hängen von der virtuellen Kamera ab und lassen den Lauf nicht
     scheitern.
-  - Stand 21.12.2026 (0.11.1): alle 20 festen Tests grün, QR über die virtuelle Kamera ⚠️ (Poster
-    nicht im Bild) – QR-Scan bleibt Handarbeit.
+  - Die Kamera läuft mit dem Emulator-Makro `Walk_to_image_room` zum QR-Poster.
+  - Jeder unbehandelte Fehler der App lässt den laufenden Test scheitern.
   - Gefundene echte Fehler: Speichern-Dialog von Autofill wurde ab Android 14 blockiert; Bytes aus
     der Dateiauswahl waren schreibgeschützt (CSV-Import, Foto-Import, Anhänge scheiterten);
-    Autofill-Leiste fehlte für TalkBack.
+    Autofill-Leiste fehlte für TalkBack; QR-Scanner erkannte bis 0.11.1 nie einen Code; Kamera
+    startete nach schnellem Zu und Auf nicht.
 
 Abgedeckt: Phase 1–2, 3 (Ablauf), 3b, 5, 5b, 5c, 6 (ausser Schritt 33). Weiterhin nur von Hand:
 alles mit **H** in der Tabelle.

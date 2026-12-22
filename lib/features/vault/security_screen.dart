@@ -174,7 +174,8 @@ class _AutofillSectionState extends State<_AutofillSection> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _refresh();
+    // Der Reiter bleibt im Hintergrund bestehen: bei jedem Zeigen neu nachsehen.
+    if (TickerMode.of(context)) _refresh();
   }
 
   Future<void> _refresh() async {
