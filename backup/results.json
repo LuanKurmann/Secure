@@ -1,0 +1,50 @@
+[
+  {
+    "test": "01 Stick erkannt und freigegeben",
+    "status": "ok",
+    "sekunden": 19.4,
+    "fehler": ""
+  },
+  {
+    "test": "02 Tresor einrichten mit 24 Notfall-Wörtern",
+    "status": "ok",
+    "sekunden": 54.0,
+    "fehler": ""
+  },
+  {
+    "test": "07 Karte: Prüfziffer, Kartenart, verdeckte Nummer",
+    "status": "ok",
+    "sekunden": 13.1,
+    "fehler": ""
+  },
+  {
+    "test": "10 Dokument aus Foto, Texterkennung, Suche",
+    "status": "ok",
+    "sekunden": 44.4,
+    "fehler": ""
+  },
+  {
+    "test": "18 Backup abgleichen und Backup-Stick öffnen",
+    "status": "fehler",
+    "sekunden": 60.3,
+    "fehler": "Fail: „CI Testbank“ nicht gesehen (nach 10 s)"
+  },
+  {
+    "test": "19 Abgleich-Zeitfenster läuft nach 60 s ab",
+    "status": "ok",
+    "sekunden": 84.7,
+    "fehler": ""
+  },
+  {
+    "test": "20 Master-Passwort ändern",
+    "status": "ok",
+    "sekunden": 83.6,
+    "fehler": ""
+  },
+  {
+    "test": "21 Notfall-Wörter: neues Passwort setzen",
+    "status": "ok",
+    "sekunden": 43.8,
+    "fehler": ""
+  }
+]
